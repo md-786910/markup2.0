@@ -400,6 +400,11 @@ async function tryFallback(url) {
   return null;
 }
 
+const NEXT_REQUEST_HEADERS = [
+  'rsc', 'next-router-state-tree', 'next-router-prefetch', 'next-router-segment-prefetch',
+  'next-url', 'next-action',
+];
+
 exports.proxyPage = asyncHandler(async (req, res) => {
   // Handle CORS preflight for cross-origin font/asset requests
   if (req.method === 'OPTIONS') {
@@ -462,9 +467,16 @@ exports.proxyPage = asyncHandler(async (req, res) => {
     /\/$/.test(new URL(url, 'http://localhost').pathname) ||
     !/\.\w{1,5}(\?|$)/.test(url);
 
+  // Next.js router/server-action requests (client navigation, prefetch, form actions)
+  // only get RSC data back when these headers reach the site; without them it sends
+  // the HTML page and Next falls back to full reloads. The relay doesn't forward
+  // request headers, so these go direct.
+  const nextHeaders = NEXT_REQUEST_HEADERS.filter((h) => req.headers[h] !== undefined);
+  const isNextRequest = !!(req.headers['rsc'] || req.headers['next-action']);
+
   // --- Primary path: CF Worker fetch (fast, edge) when available ---
   let workerBlocked = false;
-  if (workerBase && req.method === 'GET' && !isRelayBypassDomain(url)) {
+  if (workerBase && req.method === 'GET' && !isNextRequest && !isRelayBypassDomain(url)) {
     try {
       const workerResp = await axios({
         method: 'GET',
@@ -517,6 +529,11 @@ exports.proxyPage = asyncHandler(async (req, res) => {
       .join('; ');
     if (upstreamCookies) {
       axiosConfig.headers['Cookie'] = upstreamCookies;
+    }
+
+    if (isNextRequest) {
+      for (const h of nextHeaders) axiosConfig.headers[h] = req.headers[h];
+      if (req.headers.accept) axiosConfig.headers['Accept'] = req.headers.accept;
     }
 
     // Forward Authorization header from proxied app's requests

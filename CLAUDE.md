@@ -35,6 +35,7 @@ Run: `cd server && npm run dev` (port 5000); `cd client && DISABLE_ESLINT_PLUGIN
 - The iframe src is `/api/proxy?url=…&projectId=…&token=…[&guest=true]`. The handlers are `controllers/proxy.controller.js`, `middleware/proxyAuth.js` and `utils/proxyRewriter.js`.
 - The server fetches through the Cloudflare relay (`FALLBACK_RELAY_URL`) first, then directly (with optional `OUTBOUND_PROXY`). It strips XFO/CSP and rewrites cookies.
 - It sets the `__markup_proxy_ctx` cookie. A catch-all in `app.js` 307-redirects stray non-API requests that carry this cookie back into the proxy.
+- **Next.js**: root-relative `/_next/` script srcs and link hrefs are never rewritten (`NEXT_CHUNK_SRC` in `proxyRewriter.js`, server side and in the injected MutationObserver): Turbopack registers chunks by their `src` attribute and React 19 finds stylesheets by `href`, so a proxy URL there stops hydration. They load via the catch-all. `rewriteJsUrls` only rewrites quoted paths that end in a file name (never prefixes like `"/_next/"`). Requests with an `RSC`/`Next-Action` header skip the relay and forward Next's router headers + `Accept`; the injected fetch/XHR patch maps `URL` objects and API-origin URLs back to the site's origin (Next builds them from `location.origin`).
 - `proxyRewriter.js` rewrites the HTML with cheerio (links, srcset, CSS `url()`, strips `integrity`). It then **injects a script** that:
   - patches fetch/XHR/history;
   - draws the pin overlay;

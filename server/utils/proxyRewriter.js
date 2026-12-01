@@ -7,6 +7,14 @@ const { URL } = require('url');
 // CSS/JS fetch; the explicit query flag avoids that race.
 function guestQuery(isGuest) { return isGuest ? '&guest=true' : ''; }
 
+// Root-relative Next.js asset paths ("/_next/…", or "/<basePath>/_next/…"). Turbopack's
+// runtime identifies each loaded chunk by its <script> tag's src attribute and waits for
+// every chunk of a page to register under "/_next/<chunk path>". A proxy URL in src makes
+// every chunk register under the wrong name, so the page never hydrates (no clicks, hover
+// or forms). React 19 and Turbopack also look up stylesheet <link>s by href. Keep these
+// script srcs and link hrefs as they are, here and in the injected MutationObserver.
+const NEXT_CHUNK_SRC = /^\/(?!\/)(?:[^?#]*\/)?_next\//;
+
 // rewriteUrl: routes through Express (for page navigations that need script injection)
 function rewriteUrl(href, baseUrl, projectId, serverBase, isGuest) {
   if (!href || href.startsWith('data:') || href.startsWith('#') || href.startsWith('javascript:')) {
@@ -98,8 +106,12 @@ function rewriteJsUrls(js, pageUrl, projectId, serverBase, workerBase, isGuest) 
       try { return `${prefix}${quote}${buildRelProxy(relPath)}${quote}${suffix}`; }
       catch { return match; }
     })
-    // Quoted absolute paths under known asset directories
-    .replace(/(["'])(\/(?:assets|static|_next|__next|build|dist|chunks?|js|css|media|fonts)\/.+?)\1/g, (match, quote, path) => {
+    // Quoted absolute paths to files under known asset directories. The path must stay
+    // inside its own quotes and end in a file name with an extension: prefixes that code
+    // concatenates onto (Turbopack's chunk base "/_next/", next/image's "/_next/image")
+    // must stay as they are, since a proxy URL can't take a suffix. Those resolve
+    // against the API origin and come back through the stray-request catch-all.
+    .replace(/(["'])(\/(?:assets|static|_next|__next|build|dist|chunks?|js|css|media|fonts)\/[^"'\\\r\n]*\.[A-Za-z0-9]{1,8}(?:[?#][^"'\\\r\n]*)?)\1/g, (match, quote, path) => {
       if (path.indexOf('/api/proxy?') !== -1 || path.indexOf('?url=') !== -1) return match;
       try { return `${quote}${buildProxy(path)}${quote}`; }
       catch { return match; }
@@ -124,10 +136,19 @@ function rewriteHtml(html, pageUrl, projectId, serverBase, workerBase, isGuest) 
   // Module scripts + modulepreload → Express (so relative imports get rewritten through the chain)
   $('script[type="module"][src]').each((_, el) => { $(el).attr('src', nav($(el).attr('src'))); });
   $('link[rel="modulepreload"][href]').each((_, el) => { $(el).attr('href', nav($(el).attr('href'))); });
-  // Non-module scripts → CF Worker
-  $('script[src]:not([type="module"])').each((_, el) => { $(el).attr('src', asset($(el).attr('src'))); });
-  // Non-modulepreload links (stylesheets, preconnect, etc.) → CF Worker
-  $('link[href]:not([rel="modulepreload"])').each((_, el) => { $(el).attr('href', asset($(el).attr('href'))); });
+  // Non-module scripts → CF Worker. Next.js chunk scripts keep their own root-relative
+  // src (see NEXT_CHUNK_SRC): they load from the API origin and the stray-request
+  // catch-all in app.js sends them through the proxy.
+  $('script[src]:not([type="module"])').each((_, el) => {
+    const src = $(el).attr('src');
+    if (!NEXT_CHUNK_SRC.test(src)) $(el).attr('src', asset(src));
+  });
+  // Non-modulepreload links (stylesheets, preconnect, etc.) → CF Worker, except Next.js
+  // assets: React 19 and Turbopack find their stylesheet <link>s by href (see NEXT_CHUNK_SRC).
+  $('link[href]:not([rel="modulepreload"])').each((_, el) => {
+    const href = $(el).attr('href');
+    if (!NEXT_CHUNK_SRC.test(href)) $(el).attr('href', asset(href));
+  });
   $('img[src]').each((_, el) => { $(el).attr('src', asset($(el).attr('src'))); });
   $('img[srcset]').each((_, el) => { $(el).attr('srcset', rewriteSrcset($(el).attr('srcset'), asset)); });
   $('source[src]').each((_, el) => { $(el).attr('src', asset($(el).attr('src'))); });
@@ -218,12 +239,26 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
         rawUrl.startsWith('mailto:') || rawUrl.startsWith('tel:');
   }
 
+  // Absolute URL on the proxied site. The iframe document lives on the API origin, so
+  // code that builds URLs from location.origin (Next.js: new URL(path, location.origin))
+  // produces API-origin URLs; those are the site's own paths. Our own /api/vendor files
+  // stay as they are (null).
+  function _toPageUrl(rawUrl) {
+    var abs = new URL(rawUrl, __markupPageOrigin);
+    if (abs.origin === location.origin && abs.origin !== __markupPageOrigin) {
+      if (abs.pathname.indexOf('/api/vendor/') === 0) return null;
+      abs = new URL(abs.pathname + abs.search + abs.hash, __markupPageOrigin);
+    }
+    return abs.href;
+  }
+
   // --- toProxy: routes through Express (for page nav + XHR/fetch with auth) ---
   function toProxy(rawUrl) {
     if (_skipUrl(rawUrl)) return rawUrl;
     if (rawUrl.indexOf('/api/proxy?') !== -1 || rawUrl.indexOf('?url=') !== -1) return rawUrl;
     try {
-      var abs = new URL(rawUrl, __markupPageOrigin).href;
+      var abs = _toPageUrl(rawUrl);
+      if (!abs) return rawUrl;
       var url = __markupServerBase + '/api/proxy?url=' + encodeURIComponent(abs) + '&projectId=' + __markupProjectId + '&token=' + encodeURIComponent(__markupToken);
       if (__markupIsGuest) url += '&guest=true';
       return url;
@@ -236,7 +271,8 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
     if (rawUrl.indexOf('/api/proxy?') !== -1 || rawUrl.indexOf('?url=') !== -1) return rawUrl;
     if (!__markupWorkerBase) return toProxy(rawUrl);
     try {
-      var abs = new URL(rawUrl, __markupPageOrigin).href;
+      var abs = _toPageUrl(rawUrl);
+      if (!abs) return rawUrl;
       return __markupWorkerBase + '/?url=' + encodeURIComponent(abs);
     } catch(e) { return rawUrl; }
   }
@@ -264,6 +300,7 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
   // --- Intercept XMLHttpRequest to route through proxy ---
   var _xhrOpen = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function(method, url) {
+    if (url instanceof URL) url = arguments[1] = url.href;
     if (typeof url === 'string' && needsProxy(url)) {
       arguments[1] = toProxy(url);
     }
@@ -273,6 +310,7 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
   // --- Intercept fetch to route through proxy ---
   var _fetch = window.fetch;
   window.fetch = function(input, init) {
+    if (input instanceof URL) input = input.href; // Next.js passes URL objects
     if (typeof input === 'string' && needsProxy(input)) {
       input = toProxy(input);
     } else if (input && typeof input === 'object' && input.url && needsProxy(input.url)) {
@@ -313,6 +351,7 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
         var resolved = new URL(url, __markupPageOrigin);
         var originalPath = resolved.pathname + resolved.search + resolved.hash;
         _pushState.call(this, state, title, originalPath);
+        __markupPageUrl = resolved.href; // new pins on this page get its URL
         window.parent.postMessage({ type: 'MARKUP_READY', pageUrl: resolved.href, documentWidth: document.documentElement.scrollWidth, documentHeight: document.documentElement.scrollHeight }, '*');
         return;
       } catch(e) {}
@@ -856,6 +895,7 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
 
   // --- MutationObserver: rewrite URLs the server-side rewriter missed ---
   try {
+    var NEXT_CHUNK_SRC = new RegExp(${JSON.stringify(NEXT_CHUNK_SRC.source)});
     var ASSET_ATTRS = ['src','poster','data-src','data-lazy-src'];
     var NAV_ATTRS = ['action'];
 
@@ -866,14 +906,16 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
       var isNav = (el.tagName === 'A' || el.tagName === 'FORM');
       // href: Worker for non-nav elements (link, base), Express for a/form
       var hrefVal = el.getAttribute('href');
-      if (hrefVal && hrefVal.indexOf('/api/proxy?') === -1 && hrefVal.indexOf('?url=') === -1) {
+      if (hrefVal && hrefVal.indexOf('/api/proxy?') === -1 && hrefVal.indexOf('?url=') === -1 &&
+          !(el.tagName === 'LINK' && NEXT_CHUNK_SRC.test(hrefVal))) {
         var rewriter = isNav ? toProxy : toWorker;
         var rewritten = rewriter(hrefVal);
         if (rewritten !== hrefVal) el.setAttribute('href', rewritten);
       }
-      // Asset attributes → always Worker
+      // Asset attributes → always Worker (except Next.js chunk script srcs, see NEXT_CHUNK_SRC)
       for (var i = 0; i < ASSET_ATTRS.length; i++) {
         var val = el.getAttribute(ASSET_ATTRS[i]);
+        if (el.tagName === 'SCRIPT' && ASSET_ATTRS[i] === 'src' && val && NEXT_CHUNK_SRC.test(val)) continue;
         if (val && val.indexOf('/api/proxy?') === -1 && val.indexOf('?url=') === -1) {
           var rw = toWorker(val);
           if (rw !== val) el.setAttribute(ASSET_ATTRS[i], rw);
