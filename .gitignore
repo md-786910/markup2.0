@@ -12,3 +12,5 @@ coverage/
 .claude
 .env.dev
 .vercel
+
+cloudflare-relay/.wrangler/cache/wrangler-account.json
