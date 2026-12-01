@@ -625,7 +625,10 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
     // --- Intercept <a> clicks for SPA-style navigation ---
     // Runs in bubbling phase AFTER React Router / framework handlers.
     // If the framework already prevented default, we skip (no double-nav).
-    document.addEventListener('click', function(e) {
+    // On window, not document: Next.js hydrates the whole document, so React's own
+    // click listener sits on document too and a document listener added before
+    // hydration would run first (and its preventDefault makes <Link> skip navigating).
+    window.addEventListener('click', function(e) {
         if (pinMode) return;
         if (e.defaultPrevented) return;
 
