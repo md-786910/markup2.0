@@ -196,7 +196,7 @@ function rewriteJsUrls(js, pageUrl, workerBase) {
       catch { return match; }
     })
     // Quoted absolute paths under known asset directories
-    .replace(/(["'])(\/(?:assets|static|_next|__next|build|dist|chunks?|js|css|media|fonts)\/.+?)\1/g, (match, quote, path) => {
+    .replace(/(["'])(\/(?:assets|static|_next|__next|build|dist|chunks?|js|css|media|fonts)\/[^"'\\\r\n]*\.[A-Za-z0-9]{1,8}(?:[?#][^"'\\\r\n]*)?)\1/g, (match, quote, path) => {
       if (path.indexOf('?url=') !== -1) return match;
       try { return `${quote}${buildProxy(path)}${quote}`; }
       catch { return match; }

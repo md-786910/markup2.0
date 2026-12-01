@@ -30,6 +30,9 @@ module.exports = async (req, res, next) => {
       if (req.query && req.query.token) token = req.query.token;
       else if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) token = req.headers.authorization.split(' ')[1];
       else if (req.cookies && req.cookies.markup_token) token = req.cookies.markup_token;
+      // The token the HTML load was authenticated with (sub-resources routed through
+      // Express, e.g. Next.js chunks, don't carry ?token=)
+      else if (typeof ctx.token === 'string' && ctx.token) token = ctx.token;
       if (!token) return res.status(401).json({ message: 'No token provided' });
       try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });

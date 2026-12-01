@@ -475,10 +475,14 @@ exports.proxyPage = asyncHandler(async (req, res) => {
   // request headers, so these go direct.
   const nextHeaders = NEXT_REQUEST_HEADERS.filter((h) => req.headers[h] !== undefined);
   const isNextRequest = !!(req.headers['rsc'] || req.headers['next-action']);
+  // Next.js build files (/_next/…) go direct too: the relay rewrites JS with its own
+  // (older) rules, which broke Turbopack's runtime.
+  let isNextAsset = false;
+  try { isNextAsset = /\/_next\//.test(new URL(url).pathname); } catch {}
 
   // --- Primary path: CF Worker fetch (fast, edge) when available ---
   let workerBlocked = false;
-  if (workerBase && req.method === 'GET' && !isNextRequest && !isRelayBypassDomain(url)) {
+  if (workerBase && req.method === 'GET' && !isNextRequest && !isNextAsset && !isRelayBypassDomain(url)) {
     try {
       const workerResp = await axios({
         method: 'GET',

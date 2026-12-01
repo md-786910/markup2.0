@@ -145,7 +145,12 @@ function rewriteHtml(html, pageUrl, projectId, serverBase, workerBase, isGuest) 
   // data-markup-src/-href (see NEXT_CHUNK_SRC).
   $('script[src]:not([type="module"])').each((_, el) => {
     const src = $(el).attr('src');
-    if (NEXT_CHUNK_SRC.test(src)) $(el).attr('data-markup-src', src);
+    if (NEXT_CHUNK_SRC.test(src)) {
+      // Through Express (same as chunks Next loads later): the relay has its own JS rewriter
+      $(el).attr('data-markup-src', src);
+      $(el).attr('src', nav(src));
+      return;
+    }
     $(el).attr('src', asset(src));
   });
   // Non-modulepreload links (stylesheets, preconnect, etc.) → CF Worker
