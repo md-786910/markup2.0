@@ -837,6 +837,9 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
 
   function renderPins() {
     if (!pinContainer) return;
+    // Frameworks that own <body> (Next.js hydrates the whole document and re-renders it
+    // from scratch after a hydration mismatch) remove our container: put it back.
+    if (!pinContainer.isConnected && document.body) document.body.appendChild(pinContainer);
     var seen = {};
 
     pins.forEach(function(pin, index) {
