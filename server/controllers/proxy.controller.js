@@ -270,6 +270,8 @@ async function processResponse(req, res, response, url, projectId, serverBase, w
     "content-length", "content-encoding", "transfer-encoding", "connection",
     "keep-alive", "strict-transport-security", "set-cookie",
     "cache-control", "expires", "pragma",
+    // Preload hints (Link: </_next/…>; rel=preload) would resolve against our own host
+    "link",
   ]);
   Object.entries(response.headers).forEach(([key, value]) => {
     if (!headersToSkip.has(key.toLowerCase())) {
