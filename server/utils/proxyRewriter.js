@@ -193,7 +193,10 @@ function rewriteHtml(html, pageUrl, projectId, serverBase, workerBase, isGuest) 
   // --- Navigation → Express (needs script injection) ---
   $('a[href]').each((_, el) => {
     const href = $(el).attr('href');
-    if (href && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:')) {
+    // Cloudflare email obfuscation links stay as they are: its email-decode script finds
+    // them by this path and turns them into mailto: links before the page hydrates.
+    if (href && !href.startsWith('#') && !href.startsWith('mailto:') && !href.startsWith('tel:') &&
+        !href.includes('/cdn-cgi/l/email-protection')) {
       $(el).attr('href', nav(href));
     }
   });
