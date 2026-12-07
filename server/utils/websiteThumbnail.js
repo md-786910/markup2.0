@@ -1,3 +1,4 @@
+const fs = require('fs');
 const axios = require('axios');
 const Project = require('../models/Project');
 const fileStorage = require('./fileStorage');
@@ -19,6 +20,9 @@ const MAX_BYTES = 5 * 1024 * 1024;
 // Waits between attempts: about 2.5 minutes in all
 const RETRY_DELAYS_MS = [0, 5000, 10000, 15000, 20000, 30000, 30000, 45000];
 const STORED_PREFIX = 'uploads/thumbnails/';
+// A 900px capture of a page with real content is well above this; a nearly
+// white one (content hidden until JavaScript runs) is below it
+const BLANK_MAX_BYTES = 20 * 1024;
 
 const inFlight = new Set();
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -65,17 +69,35 @@ async function storeWebsiteThumbnail(projectId) {
     const source = project.thumbnail;
 
     let image = null;
-    for (const delay of RETRY_DELAYS_MS) {
-      if (delay) await sleep(delay);
-      try {
-        image = await fetchCapture(source);
-      } catch (err) {
-        logger.debug({ err: err.message, projectId: key }, 'Thumbnail capture attempt failed');
+    // Sites that reveal their content with JavaScript (e.g. a Slider Revolution
+    // hero with visibility:hidden) come back nearly white: ask mshots once to
+    // take it again, then give up and let the card draw its wireframe.
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (attempt) await fetchCapture(`${source}&requeue=true`).catch(() => null);
+      image = null;
+      for (const delay of RETRY_DELAYS_MS) {
+        if (delay) await sleep(delay);
+        try {
+          image = await fetchCapture(source);
+        } catch (err) {
+          logger.debug({ err: err.message, projectId: key }, 'Thumbnail capture attempt failed');
+        }
+        if (image) break;
       }
-      if (image) break;
+      if (!image || image.length >= BLANK_MAX_BYTES) break;
     }
     if (!image) {
       logger.info({ projectId: key }, 'Website thumbnail not ready: keeping the mshots link');
+      return;
+    }
+    if (image.length < BLANK_MAX_BYTES) {
+      // Blank (e.g. a site that answers crawlers with "Not available to
+      // crawlers."): use the latest pin screenshot, else '' = the card draws
+      // its wireframe until a pin screenshot arrives (useLatestPinScreenshot)
+      if (!(await thumbnailFromPin(project._id, source))) {
+        await Project.updateOne({ _id: project._id, thumbnail: source }, { $set: { thumbnail: '' } });
+      }
+      require('./liveSync').publish(project.organization, ['projects', 'project'], key);
       return;
     }
 
@@ -94,6 +116,49 @@ async function storeWebsiteThumbnail(projectId) {
   }
 }
 
+// Copy the project's latest pin screenshot (taken in the reviewer's browser)
+// into thumbnails/ while Project.thumbnail is still `current`. True when done.
+async function thumbnailFromPin(projectId, current) {
+  const pin = await require('../models/Pin')
+    .findOne({ project: projectId, 'screenshot.path': { $type: 'string' } })
+    .sort({ createdAt: -1 })
+    .select('screenshot.path')
+    .lean();
+  const parsed = pin && fileStorage.parseStoredPath(pin.screenshot.path);
+  if (!parsed) return false;
+  const local = fileStorage.localFile(parsed);
+  let buffer;
+  if (local && fs.existsSync(local)) buffer = await fs.promises.readFile(local);
+  else if (fileStorage.remoteUrl(parsed)) {
+    const res = await axios.get(fileStorage.remoteUrl(parsed), { responseType: 'arraybuffer', maxContentLength: MAX_BYTES, timeout: 20000 });
+    buffer = Buffer.from(res.data);
+  }
+  if (!buffer?.length) return false;
+  const stored = await fileStorage.saveBuffer(buffer, {
+    subdir: 'thumbnails',
+    ext: parsed.ext,
+    mimetype: parsed.ext === '.png' ? 'image/png' : 'image/jpeg',
+  });
+  const result = await Project.updateOne({ _id: projectId, thumbnail: current }, { $set: { thumbnail: stored } });
+  if (!result.modifiedCount) fileStorage.deleteStoredFiles([stored]);
+  return Boolean(result.modifiedCount);
+}
+
+/**
+ * A pin screenshot was saved: a website project without a usable capture
+ * (thumbnail '') takes it as its thumbnail. Fire-and-forget.
+ */
+async function useLatestPinScreenshot(projectId) {
+  try {
+    const project = await Project.findOne({ _id: projectId, thumbnail: '' }).select('organization').lean();
+    if (project && (await thumbnailFromPin(projectId, ''))) {
+      require('./liveSync').publish(project.organization, ['projects', 'project'], String(projectId));
+    }
+  } catch (err) {
+    logger.warn({ err: err.message, projectId: String(projectId) }, 'Pin screenshot thumbnail failed');
+  }
+}
+
 /**
  * Store thumbnails of existing website projects that still point at mshots.
  * Runs once at server start (one worker in cluster mode), one project at a time.
@@ -106,4 +171,4 @@ async function backfillWebsiteThumbnails() {
   if (projects.length) logger.info({ count: projects.length }, 'Website thumbnail backfill done');
 }
 
-module.exports = { mshotsUrl, isMshotsUrl, isStoredThumbnail, storeWebsiteThumbnail, backfillWebsiteThumbnails };
+module.exports = { mshotsUrl, isMshotsUrl, isStoredThumbnail, storeWebsiteThumbnail, backfillWebsiteThumbnails, useLatestPinScreenshot };

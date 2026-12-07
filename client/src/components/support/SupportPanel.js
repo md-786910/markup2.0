@@ -15,6 +15,7 @@ import { fileUrl } from '../../utils/uploadUrl';
 import { toast, toastError } from '../../utils/toast';
 import { track } from '../../monitoring/analytics';
 import { SUPPORT_FAQ } from './supportFaq';
+import { Select } from '../kc';
 
 const SITE_URL = process.env.REACT_APP_SITE_URL || 'https://kommently.app';
 
@@ -212,9 +213,9 @@ function NewRequestView({ onCreated, onCancel }) {
     <form onSubmit={submit} className="space-y-4 p-5">
       <label className="block">
         <span className="mb-1.5 block text-body-sm font-medium text-gray-700">What is it about?</span>
-        <select value={category} onChange={(e) => setCategory(e.target.value)} className={`${inputCls} bg-white`}>
+        <Select bare value={category} onChange={(e) => setCategory(e.target.value)} className={`${inputCls} bg-white`}>
           {CATEGORIES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
+        </Select>
       </label>
       <label className="block">
         <span className="mb-1.5 block text-body-sm font-medium text-gray-700">Subject</span>

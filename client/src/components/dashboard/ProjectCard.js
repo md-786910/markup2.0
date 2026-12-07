@@ -55,7 +55,8 @@ export default memo(function ProjectCard({ project, isAdmin, userId, onEdit, onA
       return { thumbSrc: null, fallbackThumbSrc: null };
     }
     // 3. Website project: capture live home page banner screenshot
-    if (project.websiteUrl) {
+    // ('' = the server found no usable screenshot: draw the wireframe)
+    if (project.websiteUrl && project.thumbnail !== '') {
       const cleanUrl = project.websiteUrl.startsWith('http://') || project.websiteUrl.startsWith('https://')
         ? project.websiteUrl
         : `https://${project.websiteUrl}`;

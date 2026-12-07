@@ -4,6 +4,7 @@ import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
 import html2canvas from 'html2canvas';
 import { toastError } from '../../utils/toast';
+import { Select } from '../kc';
 
 // Served from our own build (same pdfjs-dist version react-pdf uses), not a third-party CDN
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
@@ -189,7 +190,7 @@ export default function DocumentViewer({
         {/* Document switcher (when multiple documents) */}
         {documents.length > 1 && (
           <>
-            <select
+            <Select bare
               value={currentDocIndex}
               onChange={(e) => {
                 const idx = parseInt(e.target.value, 10);
@@ -204,7 +205,7 @@ export default function DocumentViewer({
                   {doc.originalName}
                 </option>
               ))}
-            </select>
+            </Select>
             <div className="w-px h-5 bg-gray-200" />
           </>
         )}

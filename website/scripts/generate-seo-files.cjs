@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { absoluteUrl, metadata } = require('./seo-build-utils.cjs');
+const { absoluteUrl, indexingAllowed, metadata } = require('./seo-build-utils.cjs');
 
 const publicDir = path.resolve(__dirname, '..', 'public');
 const today = new Date().toISOString().slice(0, 10);
@@ -22,7 +22,9 @@ ${metadata.routes.map((route) => `  <url>
 </urlset>
 `;
 
-const robots = `User-agent: *
+const robots = !indexingAllowed ? `User-agent: *
+Disallow: /
+` : `User-agent: *
 Allow: /
 ${metadata.blockedPaths.map((blockedPath) => `Disallow: ${blockedPath}`).join('\n')}
 

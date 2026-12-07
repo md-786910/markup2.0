@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { absoluteUrl, buildJsonLd, getRouteSeo, site } from '../seo/seoUtils';
+import { absoluteUrl, buildJsonLd, getRouteSeo, robotsContent, site } from '../seo/seoUtils';
 
 function upsertMeta(selector, attributes) {
   let element = document.head.querySelector(selector);
@@ -57,7 +57,7 @@ export default function SEO({ route }) {
 
     document.title = seo.title;
     upsertMeta('meta[name="description"][data-seo="true"]', { name: 'description', content: seo.description });
-    upsertMeta('meta[name="robots"][data-seo="true"]', { name: 'robots', content: 'index, follow, max-image-preview:large' });
+    upsertMeta('meta[name="robots"][data-seo="true"]', { name: 'robots', content: robotsContent });
     upsertLink('canonical', canonical);
 
     upsertMeta('meta[property="og:title"][data-seo="true"]', { property: 'og:title', content: seo.title });

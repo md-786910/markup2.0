@@ -19,6 +19,7 @@ import { toastError } from '../../utils/toast';
 import TechnicalDetails from './TechnicalDetails';
 import { getAvatarColor } from "../../utils/avatarColors";
 import { DatePicker } from '../ui';
+import { Select } from '../kc';
 
 function formatDateTime(dateStr) {
   const d = new Date(dateStr);
@@ -358,24 +359,24 @@ export default function CommentSidebar({
           <span>Status</span>
           <div className="kr-sel dot">
             <i className="lead" style={{ background: STATUS_COLOR[statusValue] || STATUS_COLOR.open }} />
-            <select disabled={readOnly} value={statusValue} onChange={(e) => handleStatusSelect(e.target.value)} aria-label="Status">
+            <Select bare disabled={readOnly} value={statusValue} onChange={(e) => handleStatusSelect(e.target.value)} aria-label="Status">
               <option value="open">Open</option>
               <option value="in_progress">In Progress</option>
               <option value="in_review">In Review</option>
               <option value="resolved">Resolved</option>
-            </select>
+            </Select>
             {!readOnly && chevron}
           </div>
 
           <span>Priority</span>
           <div className="kr-sel dot">
             <i className="lead" style={{ background: PRIORITY_COLOR[pin.priority || "normal"] || PRIORITY_COLOR.normal }} />
-            <select disabled={readOnly} value={pin.priority || "normal"} onChange={(e) => handlePrioritySelect(e.target.value)} aria-label="Priority">
+            <Select bare disabled={readOnly} value={pin.priority || "normal"} onChange={(e) => handlePrioritySelect(e.target.value)} aria-label="Priority">
               <option value="low">Low</option>
               <option value="normal">Normal</option>
               <option value="high">High</option>
               <option value="urgent">Urgent</option>
-            </select>
+            </Select>
             {!readOnly && chevron}
           </div>
 
@@ -388,7 +389,7 @@ export default function CommentSidebar({
             ) : (
               <span className="lead h-5 w-5 rounded-full border border-dashed border-slate-300" style={{ left: 8 }} />
             )}
-            <select
+            <Select bare
               disabled={readOnly}
               value={assigneeId}
               onChange={(e) => handleAssigneeSelect(e.target.value)}
@@ -400,7 +401,7 @@ export default function CommentSidebar({
                   {m.name || m.email}
                 </option>
               ))}
-            </select>
+            </Select>
             {!readOnly && chevron}
           </div>
 

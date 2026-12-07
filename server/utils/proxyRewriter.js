@@ -99,8 +99,12 @@ function rewriteJsUrls(js, pageUrl, projectId, serverBase, workerBase, isGuest) 
       try { return `${prefix}${quote}${buildRelProxy(relPath)}${quote}${suffix}`; }
       catch { return match; }
     })
-    // Quoted absolute paths under known asset directories
-    .replace(/(["'])(\/(?:assets|static|_next|__next|build|dist|chunks?|js|css|media|fonts)\/.+?)\1/g, (match, quote, path) => {
+    // Quoted absolute paths under known asset directories. The path stops at a quote,
+    // whitespace or backslash: with `.+?` a bare prefix like "/_next/" ran on to the
+    // next quote and swallowed code (broke the Turbopack runtime). /_next/ paths are
+    // left alone: they reach the proxy through the app.js catch-all, and Next builds
+    // URLs like "/_next/image" + "?url=…", which broke on a rewritten ?url= prefix.
+    .replace(/(["'])(\/(?:assets|static|__next|build|dist|chunks?|js|css|media|fonts)\/[^"'\s\\]+)\1/g, (match, quote, path) => {
       if (path.indexOf('/api/proxy?') !== -1 || path.indexOf('?url=') !== -1) return match;
       try { return `${quote}${buildProxy(path)}${quote}`; }
       catch { return match; }
@@ -125,10 +129,30 @@ function rewriteHtml(html, pageUrl, projectId, serverBase, workerBase, isGuest) 
   // Module scripts + modulepreload → Express (so relative imports get rewritten through the chain)
   $('script[type="module"][src]').each((_, el) => { $(el).attr('src', nav($(el).attr('src'))); });
   $('link[rel="modulepreload"][href]').each((_, el) => { $(el).attr('href', nav($(el).attr('href'))); });
+  // The site's own Next.js scripts and stylesheets keep their plain path
+  // (/_next/static/chunks/x.js): Turbopack identifies a loaded chunk by its URL path,
+  // so with a query-style /api/proxy?url= src every chunk looks like "/api/proxy",
+  // the runtime waits forever for its chunks and the page never hydrates (menus,
+  // buttons dead); React also re-inserts stylesheets whose href it doesn't recognise.
+  // On the API origin the catch-all in app.js 307s these paths into the proxy via
+  // the __markup_proxy_ctx cookie set with this page.
+  const nextPath = (href) => {
+    try {
+      const u = new URL(href, pageUrl);
+      if (u.origin === new URL(pageUrl).origin && u.pathname.startsWith('/_next/')) return u.pathname + u.search;
+    } catch {}
+    return null;
+  };
   // Non-module scripts → CF Worker
-  $('script[src]:not([type="module"])').each((_, el) => { $(el).attr('src', asset($(el).attr('src'))); });
+  $('script[src]:not([type="module"])').each((_, el) => {
+    const src = $(el).attr('src');
+    $(el).attr('src', nextPath(src) || asset(src));
+  });
   // Non-modulepreload links (stylesheets, preconnect, etc.) → CF Worker
-  $('link[href]:not([rel="modulepreload"])').each((_, el) => { $(el).attr('href', asset($(el).attr('href'))); });
+  $('link[href]:not([rel="modulepreload"])').each((_, el) => {
+    const href = $(el).attr('href');
+    $(el).attr('href', nextPath(href) || asset(href));
+  });
   $('img[src]').each((_, el) => { $(el).attr('src', asset($(el).attr('src'))); });
   $('img[srcset]').each((_, el) => { $(el).attr('srcset', rewriteSrcset($(el).attr('srcset'), asset)); });
   $('source[src]').each((_, el) => { $(el).attr('src', asset($(el).attr('src'))); });
@@ -1106,6 +1130,21 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
     return parts.join(' > ');
   }
 
+  // An element that keeps its size but is not drawn: a closed dropdown or mega menu
+  // hidden with visibility:hidden / opacity:0. Its pin is hidden until it shows again
+  // (else the pin floats over whatever is under the closed menu).
+  function isAnchorInvisible(anchor) {
+    try {
+      if (anchor.checkVisibility) return !anchor.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+      var cs = getComputedStyle(anchor);
+      if (cs.visibility === 'hidden' || cs.visibility === 'collapse') return true;
+      for (var e = anchor; e && e.nodeType === 1; e = e.parentElement) {
+        if (parseFloat(getComputedStyle(e).opacity) === 0) return true;
+      }
+    } catch (err) {}
+    return false;
+  }
+
   function getPinPosition(pin) {
     var doc = document.documentElement;
     var scrollX = window.scrollX || window.pageXOffset;
@@ -1122,7 +1161,8 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
             var oy = pin.elementOffsetY != null ? pin.elementOffsetY : 50;
             return {
               left: rect.left + scrollX + (ox / 100) * rect.width,
-              top: rect.top + scrollY + (oy / 100) * rect.height
+              top: rect.top + scrollY + (oy / 100) * rect.height,
+              hidden: isAnchorInvisible(anchor)
             };
           }
         }
@@ -1160,6 +1200,10 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
 
   function renderPins() {
     if (!pinContainer) return;
+    // Frameworks can replace the body's children after load (React 19 re-renders the
+    // whole document when hydration fails, e.g. Next.js), taking the overlay with it.
+    // The MutationObserver schedules a render on that change; put the overlay back.
+    if (!pinContainer.isConnected && document.body) document.body.appendChild(pinContainer);
     var seen = {};
 
     pins.forEach(function(pin, index) {
@@ -1194,6 +1238,7 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
       var _sy = window.scrollY || window.pageYOffset;
       el.style.left = (pos.left - 14 - _sx) + 'px';
       el.style.top = (pos.top - 14 - _sy) + 'px';
+      el.style.display = pos.hidden ? 'none' : 'flex';
       el.style.background = color;
       el.style.borderWidth = '3px';
       el.style.borderStyle = 'solid';
@@ -1359,10 +1404,29 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
     var ASSET_ATTRS = ['src','poster','data-src','data-lazy-src'];
     var NAV_ATTRS = ['action'];
 
+    // The site's Next.js scripts and stylesheets keep a plain /_next/ path (see
+    // rewriteHtml): Turbopack identifies chunks by their URL path. The catch-all
+    // routes them into the proxy.
+    function nextScriptPath(el, val) {
+      if (!val || !(el.tagName === 'SCRIPT' || el.tagName === 'LINK')) return null;
+      try {
+        var u = new URL(val, location.href);
+        var own = u.origin === location.origin || u.origin === new URL(__markupPageOrigin).origin;
+        if (own && u.pathname.indexOf('/_next/') === 0) return u.pathname + u.search;
+      } catch(e) {}
+      return null;
+    }
+
     function rewriteElement(el) {
       // Strip integrity + crossorigin (proxy modifies content, hashes won't match)
       if (el.hasAttribute('integrity')) el.removeAttribute('integrity');
       if (el.hasAttribute('crossorigin')) el.removeAttribute('crossorigin');
+      var nextAttr = el.tagName === 'SCRIPT' ? 'src' : 'href';
+      var nextPath = nextScriptPath(el, el.getAttribute(nextAttr));
+      if (nextPath) {
+        if (el.getAttribute(nextAttr) !== nextPath) el.setAttribute(nextAttr, nextPath);
+        return;
+      }
       var isNav = (el.tagName === 'A' || el.tagName === 'FORM');
       // href: Worker for non-nav elements (link, base), Express for a/form
       var hrefVal = el.getAttribute('href');

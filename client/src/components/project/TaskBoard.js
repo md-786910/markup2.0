@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { getAvatarColor } from '../../utils/avatarColors';
+import { Select } from '../kc';
 
 const DEFAULT_COLUMNS = [
   { id: 'open', title: 'Open', dot: 'bg-blue-600', ring: 'ring-blue-500/20', lightBg: 'bg-blue-50/60', border: 'border-blue-200', color: 'blue' },
@@ -321,7 +322,7 @@ export default function TaskBoard({
         </label>
 
         <div className={`kr-bsel ${assigneeFilter !== 'all' ? 'on' : ''}`}>
-          <select value={assigneeFilter} onChange={(e) => setAssigneeFilter(e.target.value)} aria-label="Assignee">
+          <Select bare value={assigneeFilter} onChange={(e) => setAssigneeFilter(e.target.value)} aria-label="Assignee">
             <option value="all">All assignees</option>
             <option value="unassigned">Unassigned</option>
             {members.map((m) => (
@@ -329,18 +330,18 @@ export default function TaskBoard({
                 {m.name || m.email}
               </option>
             ))}
-          </select>
+          </Select>
           {chevron}
         </div>
 
         <div className={`kr-bsel ${priorityFilter !== 'all' ? 'on' : ''}`}>
-          <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)} aria-label="Priority">
+          <Select bare value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)} aria-label="Priority">
             <option value="all">All priorities</option>
             <option value="urgent">Urgent</option>
             <option value="high">High</option>
             <option value="normal">Normal</option>
             <option value="low">Low</option>
-          </select>
+          </Select>
           {chevron}
         </div>
 
@@ -462,7 +463,7 @@ export default function TaskBoard({
                           )}
                           {canEdit && !readOnly && (
                             <div className="move" onClick={(e) => e.stopPropagation()}>
-                              <select
+                              <Select bare
                                 value={pin.status}
                                 onChange={(e) => handleQuickMove(pin._id, e.target.value)}
                                 aria-label={`Move task #${pin.pinNumber || ''}`}
@@ -473,7 +474,7 @@ export default function TaskBoard({
                                     {c.title}
                                   </option>
                                 ))}
-                              </select>
+                              </Select>
                             </div>
                           )}
                         </div>

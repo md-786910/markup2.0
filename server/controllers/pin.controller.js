@@ -89,6 +89,7 @@ exports.createPin = asyncHandler(async (req, res) => {
     context,
   });
   const { pinNumber } = pin;
+  if (screenshot) require('../utils/websiteThumbnail').useLatestPinScreenshot(projectId);
   // New feedback after a sign-off: the round is back in review
   await Project.updateOne({ _id: projectId, projectStatus: 'approved' }, { $set: { projectStatus: 'in_review' } });
 
@@ -470,6 +471,7 @@ exports.attachScreenshot = asyncHandler(async (req, res) => {
     size: req.file.size,
   };
   await pin.save();
+  require('../utils/websiteThumbnail').useLatestPinScreenshot(req.project._id);
   if (previous && previous.path !== pin.screenshot.path) {
     deleteStoredFiles([previous.path]);
     if (previous.size) await releaseStorage(req.project.organization, previous.size).catch(() => {});

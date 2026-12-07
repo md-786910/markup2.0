@@ -5,6 +5,7 @@
 // one `primary` Button per view, status is always a dot plus a word, icons
 // are the outline set below (16 in rows, 18 in the header, 20 in the rail).
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 // pdf.js is large: loaded only when a document thumbnail is shown, not with the
 // app shell (it used to put ~1 MB on every page, the login page included)
@@ -716,74 +717,120 @@ export function Field({ id, label, hint, error, children, style }) {
 export const Input = React.forwardRef(function Input({ className, ...p }, ref) {
   return <input ref={ref} type="text" className={cx('kc-input', className)} {...p} />;
 });
-// options: strings or { value, label }
+// options: strings or { value, label }, or <option> children. The <select>
+// stays the trigger (forms and existing CSS keep working) but opens the kc-menu
+// list instead of the browser's own; touch screens keep the native picker.
+// `bare`: just the <select> with the caller's className (no kc field styling).
+const optionItems = (options, children) => (children
+  ? React.Children.toArray(children)
+    .filter((c) => c?.type === 'option')
+    .map((c) => ({ value: String(c.props.value ?? c.props.children), label: c.props.children, disabled: c.props.disabled }))
+  : options.map((x) => (typeof x === 'string' ? { value: x, label: x } : { ...x, value: String(x.value) })));
+
 export const Select = React.forwardRef(function Select(
-  { options = [], className, style, disabled, children, onChange, onFocus, onBlur, onMouseDown, onKeyDown, ...p },
+  { options = [], className, style, disabled, children, onChange, onMouseDown, onKeyDown, bare = false, ...p },
   ref
 ) {
-  const [isOpen, setIsOpen] = useState(false);
-  const wasOpenRef = useRef(false);
+  const [pos, setPos] = useState(null);
+  const selectRef = useRef(null);
+  const menuRef = useRef(null);
+  const items = optionItems(options, children);
+  const open = Boolean(pos);
+  const close = () => setPos(null);
+  useDismiss(menuRef, open, close, selectRef);
+
+  const setRefs = (el) => {
+    selectRef.current = el;
+    if (typeof ref === 'function') ref(el); else if (ref) ref.current = el;
+  };
+  const show = () => {
+    const r = selectRef.current.getBoundingClientRect();
+    const up = window.innerHeight - r.bottom < 260 && r.top > window.innerHeight - r.bottom;
+    setPos({ left: r.left, minWidth: r.width, ...(up ? { bottom: window.innerHeight - r.top + 6 } : { top: r.bottom + 6 }) });
+  };
+  const pick = (v) => {
+    close();
+    selectRef.current?.focus();
+    if (v !== String(selectRef.current?.value)) onChange?.({ target: { value: v, name: p.name }, currentTarget: { value: v, name: p.name } });
+  };
+
+  // Close on scroll/resize (the list is fixed to where the field was)
+  useEffect(() => {
+    if (!open) return undefined;
+    const onMove = (e) => { if (!menuRef.current?.contains(e.target)) close(); };
+    window.addEventListener('scroll', onMove, true);
+    window.addEventListener('resize', close);
+    menuRef.current?.querySelector('.mi.on, .mi:not([disabled])')?.focus();
+    return () => { window.removeEventListener('scroll', onMove, true); window.removeEventListener('resize', close); };
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleMouseDown = (e) => {
-    if (!disabled) {
-      wasOpenRef.current = isOpen;
-      if (wasOpenRef.current) {
-        setIsOpen(false);
-        e.currentTarget.blur();
-      } else {
-        setIsOpen(true);
-      }
-    }
     onMouseDown?.(e);
+    if (disabled || e.button !== 0 || window.matchMedia?.('(pointer: coarse)').matches) return;
+    e.preventDefault();
+    e.currentTarget.focus();
+    if (open) close(); else show();
   };
-
-  const handleFocus = (e) => {
-    if (!disabled) setIsOpen(true);
-    onFocus?.(e);
-  };
-
-  const handleBlur = (e) => {
-    setIsOpen(false);
-    onBlur?.(e);
-  };
-
-  const handleChange = (e) => {
-    setIsOpen(false);
-    e.target.blur();
-    onChange?.(e);
-  };
-
   const handleKeyDown = (e) => {
-    if (e.key === 'Escape') {
-      setIsOpen(false);
-      e.target.blur();
-    }
     onKeyDown?.(e);
+    if (!disabled && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); show(); }
+  };
+  const menuKeys = (e) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    const btns = [...menuRef.current.querySelectorAll('.mi:not([disabled])')];
+    const i = btns.indexOf(document.activeElement);
+    btns[(i + (e.key === 'ArrowDown' ? 1 : -1) + btns.length) % btns.length]?.focus();
   };
 
+  const value = p.value === undefined || p.value === null ? undefined : String(p.value);
+  const select = (
+    <select
+      ref={setRefs}
+      disabled={disabled}
+      className={bare ? className : cx('kc-select', className)}
+      style={bare ? style : undefined}
+      onChange={(e) => onChange?.(e)}
+      onMouseDown={handleMouseDown}
+      onKeyDown={handleKeyDown}
+      {...p}
+    >
+      {children || items.map((o) => <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>)}
+    </select>
+  );
+  const menu = open && createPortal(
+    <div
+      ref={menuRef}
+      data-float
+      className="kc-menu"
+      role="listbox"
+      aria-label={p['aria-label']}
+      onKeyDown={menuKeys}
+      style={{ position: 'fixed', zIndex: 1000, maxHeight: 288, overflowY: 'auto', ...pos }}
+    >
+      {items.map((o) => {
+        const on = o.value === value;
+        return (
+          <button key={o.value} type="button" role="option" aria-selected={on} disabled={o.disabled} className={cx('mi', on && 'on')} onClick={() => pick(o.value)}>
+            <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{o.label}</span>
+            {on ? <span className="ck"><Icon name="check" size={15} stroke={2} /></span> : null}
+          </button>
+        );
+      })}
+    </div>,
+    document.body,
+  );
+
+  if (bare) return <>{select}{menu}</>;
   return (
-    <div className={cx('kc-select-wrap', isOpen && 'is-open', disabled && 'is-disabled')} style={style}>
-      <select
-        ref={ref}
-        disabled={disabled}
-        className={cx('kc-select', className)}
-        onMouseDown={handleMouseDown}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        onChange={handleChange}
-        onKeyDown={handleKeyDown}
-        {...p}
-      >
-        {children || options.map((x) => {
-          const o = typeof x === 'string' ? { value: x, label: x } : x;
-          return <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>;
-        })}
-      </select>
+    <div className={cx('kc-select-wrap', open && 'is-open', disabled && 'is-disabled')} style={style}>
+      {select}
       <span className="kc-select-arrow" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
           <path d="M6 9l6 6 6-6" />
         </svg>
       </span>
+      {menu}
     </div>
   );
 });

@@ -5,6 +5,10 @@ const trimSlash = (value) => value.replace(/\/+$/, '');
 export const site = metadata.site;
 export const routes = metadata.routes;
 export const blockedPaths = metadata.blockedPaths;
+// Same rule as scripts/seo-build-utils.cjs: index only when ALLOW_INDEXING=true.
+export const robotsContent = /^true$/i.test(process.env.REACT_APP_ALLOW_INDEXING || '')
+  ? 'index, follow, max-image-preview:large'
+  : 'noindex, nofollow';
 
 export function getSiteUrl() {
   return trimSlash(process.env.REACT_APP_SITE_URL || site.url);

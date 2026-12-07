@@ -11,6 +11,11 @@ function getSiteUrl() {
   return trimSlash(process.env.REACT_APP_SITE_URL || process.env.SITE_URL || metadata.site.url);
 }
 
+// Search engines may index the site only when ALLOW_INDEXING=true (production);
+// any other value (dev, demo, staging) builds a noindex site.
+const indexingAllowed = /^true$/i.test(process.env.REACT_APP_ALLOW_INDEXING || process.env.ALLOW_INDEXING || '');
+const robotsContent = indexingAllowed ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
+
 function absoluteUrl(path = '/') {
   if (/^https?:\/\//i.test(path)) return path;
   return `${getSiteUrl()}${path.startsWith('/') ? path : `/${path}`}`;
@@ -99,7 +104,7 @@ function renderMeta(route) {
   return [
     `<title>${escapeHtml(route.title)}</title>`,
     `<meta name="description" content="${escapeHtml(route.description)}" data-seo="true" />`,
-    '<meta name="robots" content="index, follow, max-image-preview:large" data-seo="true" />',
+    `<meta name="robots" content="${robotsContent}" data-seo="true" />`,
     `<link rel="canonical" href="${escapeHtml(canonical)}" data-seo="true" />`,
     `<meta property="og:title" content="${escapeHtml(route.title)}" data-seo="true" />`,
     `<meta property="og:description" content="${escapeHtml(route.description)}" data-seo="true" />`,
@@ -144,6 +149,7 @@ function renderFallback(route) {
 module.exports = {
   absoluteUrl,
   escapeHtml,
+  indexingAllowed,
   metadata,
   renderFallback,
   renderJsonLd,
