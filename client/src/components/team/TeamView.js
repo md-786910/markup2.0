@@ -24,8 +24,18 @@ const isOwnerRole = (role) => role === 'owner' || role === 'superadmin';
  */
 export default function TeamView({
   view = 'members', members, projects, isAdmin, currentUserId, onProjectsChanged = () => {},
-  inviteOpen = false, onInviteOpenChange = () => {}, onCounts, ready = true,
+  inviteOpen = false, onInviteOpenChange = () => {}, onCounts, ready = true, stickyAction = null,
 }) {
+  // Same as the dashboard toolbar: becomes a white bar (with the invite button) once the page scrolls
+  const [isScrolled, setIsScrolled] = useState(false);
+  useEffect(() => {
+    const main = document.getElementById('main');
+    if (!main) return undefined;
+    const onScroll = () => setIsScrolled(main.scrollTop > 50);
+    main.addEventListener('scroll', onScroll, { passive: true });
+    return () => main.removeEventListener('scroll', onScroll);
+  }, []);
+
   const navigate = useNavigate();
   const { workspaces } = useWorkspaces();
   const activeProjects = useMemo(() => (projects || []).filter((p) => p.status === 'active'), [projects]);
@@ -387,14 +397,19 @@ export default function TeamView({
   return (
     <div>
       {showSearch && !loading && (
-        <div className="mb-3 max-w-xs">
-          <Input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={effectiveView === 'invites' ? 'Search invites' : 'Search by name or email'}
-            aria-label="Search"
-          />
+        <div className={`kc-filter-sticky${isScrolled ? ' is-stuck' : ''}`} style={{ marginBottom: 12 }}>
+          <div className="flex items-center justify-between gap-3">
+            <div className="w-full max-w-xs">
+              <Input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={effectiveView === 'invites' ? 'Search invites' : 'Search by name or email'}
+                aria-label="Search"
+              />
+            </div>
+            {isScrolled && stickyAction ? <div className="kc-filter-sticky-action">{stickyAction}</div> : null}
+          </div>
         </div>
       )}
 

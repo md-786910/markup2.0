@@ -45,15 +45,17 @@ export default function TeamPage() {
   }, [projects]);
 
   const orgName = user?.orgName || 'your organization';
+  const inviteAction = isAdmin ? <Button variant="primary" icon="plus" onClick={() => setInviteOpen(true)}>Invite people</Button> : null;
 
   return (
     <div>
       <PageHeader
         title="Team"
         subtitle={isAdmin ? `Members, guests and pending invitations for ${orgName}.` : `The people you work with in ${orgName}.`}
-        actions={isAdmin ? <Button variant="primary" icon="plus" onClick={() => setInviteOpen(true)}>Invite people</Button> : null}
+        actions={inviteAction}
       />
       <TeamView
+        stickyAction={inviteAction}
         view={view}
         ready={loaded}
         members={members}
