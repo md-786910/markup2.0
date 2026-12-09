@@ -1,0 +1,154 @@
+/* Compare pages (km-cv-*): split hero with a real app screen, numbered
+   section labels, big-number cards, the two-column feature comparison, the
+   pricing card, the FAQ and the closing card. Same tokens as
+   kommently-site.css: flat colours, neutral shadows, no gradients.
+   The overview table and cards: company.css (km-cp-*). */
+
+/* ---------- Hero ---------- */
+.km-cv-hero {
+  padding: 80px 0 88px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.km-cv-hero-in {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 56px;
+  align-items: center;
+}
+.km-cv-hero-shot { min-width: 0; }
+
+.km-cv-checks {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+}
+.km-cv-checks li { display: flex; align-items: flex-start; gap: 8px; font: 500 15px/22px var(--font-sans); color: var(--text); }
+.km-cv-checks li svg { flex-shrink: 0; margin-top: 3px; color: var(--success-500); }
+
+/* ---------- Numbered section label ---------- */
+.km-cv-step {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 18px;
+  color: var(--brand-600);
+  font: 600 15px/22px var(--font-sans);
+}
+
+/* ---------- Big-number cards ---------- */
+.km-cv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.km-cv-stats.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.km-cv-stat {
+  padding: 32px 28px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid transparent;
+}
+.km-cv-stat.t0 { background: var(--brand-50); border-color: var(--brand-100); }
+.km-cv-stat.t1 { background: var(--success-50); border-color: var(--success-200); }
+.km-cv-stat.t2 { background: var(--surface); border-color: var(--border); }
+.km-cv-stat-big {
+  font: 700 48px/52px var(--font-display);
+  letter-spacing: -.03em;
+  color: var(--brand-600);
+}
+.km-cv-stat.t1 .km-cv-stat-big { color: var(--success-700); }
+.km-cv-stat.t2 .km-cv-stat-big { color: var(--text); }
+.km .km-cv-stat h3 { margin: 14px 0 0; font: 700 22px/28px var(--font-display); letter-spacing: -.02em; color: var(--text); }
+.km .km-cv-stat p { margin: 12px 0 0; font: 400 15px/24px var(--font-sans); color: var(--text-secondary); }
+.km-cv-stats.n4 .km-cv-stat { padding: 28px 24px; }
+.km-cv-stats.n4 .km-cv-stat-big { font-size: 40px; line-height: 44px; }
+.km .km-cv-stats.n4 .km-cv-stat h3 { font-size: 19px; line-height: 25px; }
+
+/* ---------- Feature comparison (Kommently column highlighted) ---------- */
+.km-cv-grid { max-width: 1040px; margin: 0 auto; }
+.km-cv-grid-row {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
+}
+.km-cv-grid-row > div {
+  padding: 18px 24px;
+  border-top: 1px solid var(--border);
+  font: 400 15px/24px var(--font-sans);
+  color: var(--text-secondary);
+}
+.km-cv-grid-row > div:first-child { padding-left: 0; font: 600 15px/24px var(--font-sans); color: var(--text); }
+.km-cv-grid-row > .us { background: var(--brand-50); color: var(--text); }
+.km-cv-grid-row.head > div {
+  border-top: 0;
+  padding-top: 22px;
+  font: 700 18px/24px var(--font-display);
+  color: var(--text);
+}
+.km-cv-grid-row.head > .us { color: var(--brand-600); border-radius: var(--radius-2xl) var(--radius-2xl) 0 0; }
+.km-cv-grid-row:last-child > div { padding-bottom: 24px; }
+.km-cv-grid-row:last-child > .us { border-radius: 0 0 var(--radius-2xl) var(--radius-2xl); }
+
+/* ---------- Pricing ---------- */
+.km-cv-price {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: 56px;
+  align-items: center;
+}
+.km .km-cv-price-copy .km-h2 { text-align: left; }
+.km .km-cv-price-copy .km-co-sub { margin-top: 14px; }
+.km-cv-price-list { margin: 20px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.km-cv-price-list li { font: 400 16px/25px var(--font-sans); color: var(--text-secondary); }
+.km-cv-price-list b { font-weight: 600; color: var(--text); }
+.km-cv-price-card {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 36px 32px 28px;
+  border-radius: var(--radius-2xl);
+  background: var(--slate-900);
+  color: var(--on-brand);
+  text-align: center;
+}
+.km-cv-price-tag {
+  padding: 6px 14px; border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--text);
+  font: 500 13px/18px var(--font-sans);
+}
+.km-cv-price-row { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 22px 0; }
+.km-cv-price-row + .km-cv-price-row { border-top: 1px solid var(--slate-700); }
+.km-cv-price-row b { font: 700 48px/52px var(--font-display); letter-spacing: -.03em; color: var(--on-brand); }
+.km-cv-price-row.us b { color: var(--brand-400); }
+.km-cv-price-row span { margin-top: 6px; font: 500 15px/22px var(--font-sans); color: var(--slate-300); }
+.km .km-cv-price-card p { margin: 6px 0 0; font: 400 13px/20px var(--font-sans); color: var(--slate-400); }
+
+/* ---------- FAQ ---------- */
+.km-cv-faq {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 64px;
+  align-items: start;
+}
+.km .km-cv-faq-head .km-h2 { text-align: left; }
+.km-cv-faq .km-faq { margin: 0; max-width: none; }
+
+/* ---------- Competitor cards ---------- */
+.km-cv-card-top { display: flex; align-items: center; gap: 12px; }
+.km-cv-ini {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 32px; height: 32px; border-radius: var(--radius-md);
+  background: var(--slate-100); color: var(--slate-700);
+  font: 600 14px/1 var(--font-sans);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .km-cv-stats.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .km-cv-hero-in, .km-cv-price, .km-cv-faq { grid-template-columns: 1fr; gap: 40px; }
+  .km-cv-stats { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .km-cv-stats.n4, .km-cv-checks { grid-template-columns: 1fr; }
+  .km-cv-grid-row { grid-template-columns: 1fr 1fr; }
+  .km-cv-grid-row > div:first-child { grid-column: 1 / -1; padding: 16px 0 4px; border-top: 1px solid var(--border); }
+  .km-cv-grid-row > div:not(:first-child) { border-top: 0; padding: 8px 12px 16px; font-size: 14px; }
+  .km-cv-grid-row.head > div:first-child { display: none; }
+}

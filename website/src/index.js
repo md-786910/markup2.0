@@ -8,6 +8,7 @@ import './styles/website-review.css';
 import './styles/approvals.css';
 import './styles/blog.css';
 import './styles/company.css';
+import './styles/compare.css';
 import App from './App';
 
 // No scroll-reveal animations: the design system allows only 150ms colour

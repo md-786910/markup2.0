@@ -324,6 +324,11 @@
 .km-cp-no { color: var(--slate-600); }
 .km-cp-no svg { color: var(--slate-400); }
 .km-cp-na { color: var(--text-muted); font-style: italic; }
+/* Overview table: fixed column widths and tighter rows so it fits on one screen */
+.km .km-cp-hub { table-layout: fixed; }
+.km .km-cp-hub th[scope="col"] { white-space: normal; }
+.km .km-cp-hub th, .km .km-cp-hub td { padding: 10px 14px; }
+.km .km-cp-hub td { font-size: 13px; line-height: 19px; }
 .km .km-cp-more { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--brand-600); white-space: nowrap; }
 .km .km-cp-checked { max-width: 900px; margin: 20px auto 0; text-align: center; font-size: 13px; line-height: 20px; color: var(--text-muted); }
 .km .km-cp-checked a { color: var(--text-secondary); text-decoration: underline; }
@@ -354,6 +359,11 @@
 .km-cp-wins ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .km-cp-wins li { display: flex; gap: 10px; font: 400 15px/24px var(--font-sans); color: var(--text-secondary); }
 .km-cp-wins li svg { flex-shrink: 0; margin-top: 4px; color: var(--brand-600); }
+.km-cp-why { max-width: 760px; margin: 0 auto; }
+.km .km-cp-why p.km-cp-why-lead { margin: 12px 0 0; font: 500 17px/27px var(--font-sans); color: var(--text); }
+.km-cp-why ul { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.km-cp-why li { display: flex; gap: 10px; font: 400 15px/24px var(--font-sans); color: var(--text-secondary); }
+.km-cp-why li svg { flex-shrink: 0; margin-top: 4px; color: var(--brand-600); }
 
 .km-cp-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .km .km-cp-links a {
