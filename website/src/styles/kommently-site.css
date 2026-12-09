@@ -2450,6 +2450,24 @@ a.kc-card {
   text-decoration: underline;
 }
 
+.km-foot-social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.km-foot-social a {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: border-color .15s;
+}
+.km-foot-social a:hover { border-color: currentColor; }
+.km-foot-social a:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+.km .km-foot-social a.km-social-linkedin { color: #0a66c2; }
+.km .km-foot-social a.km-social-x { color: #0f1419; }
+.km .km-foot-social a.km-social-facebook { color: #1877f2; }
+.km .km-foot-social a.km-social-email { color: var(--brand-600); }
+
 .km-foot-g h4 {
   margin: 0 0 4px;
   font: 600 13px/20px var(--font-sans);

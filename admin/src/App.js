@@ -24,6 +24,11 @@ const PricingPage = lazy(() => import('./pages/PricingPage'));
 const RevenuePage = lazy(() => import('./pages/RevenuePage'));
 const PaymentsPage = lazy(() => import('./pages/PaymentsPage'));
 const AuditLogPage = lazy(() => import('./pages/AuditLogPage'));
+const BlogDashboardPage = lazy(() => import('./pages/blog/BlogDashboardPage'));
+const BlogPostsPage = lazy(() => import('./pages/blog/BlogPostsPage'));
+const BlogPostEditorPage = lazy(() => import('./pages/blog/BlogPostEditorPage'));
+const BlogTermsPage = lazy(() => import('./pages/blog/BlogTermsPage'));
+const BlogMediaPage = lazy(() => import('./pages/blog/BlogMediaPage'));
 
 function PageLoader() {
   return (
@@ -61,6 +66,14 @@ function App() {
                 <Route path="/account" element={<AccountPage />} />
                 <Route path="/support" element={<SupportInboxPage />} />
                 <Route path="/support/:ticketId" element={<SupportTicketPage />} />
+                <Route path="/blog" element={<BlogDashboardPage />} />
+                <Route path="/blog/posts" element={<BlogPostsPage />} />
+                <Route path="/blog/posts/new" element={<BlogPostEditorPage />} />
+                <Route path="/blog/posts/:postId" element={<BlogPostEditorPage />} />
+                <Route path="/blog/categories" element={<BlogTermsPage kind="categories" />} />
+                <Route path="/blog/tags" element={<BlogTermsPage kind="tags" />} />
+                <Route path="/blog/authors" element={<BlogTermsPage kind="authors" />} />
+                <Route path="/blog/media" element={<BlogMediaPage />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/dashboard" />} />

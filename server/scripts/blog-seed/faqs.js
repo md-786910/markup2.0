@@ -1,0 +1,90 @@
+// "Frequently asked questions" for each seeded post, by slug. The seed script
+// renders them as an H2 section just before the post's conclusion.
+// Product claims here must match what Kommently does.
+module.exports = {
+  'website-feedback-tools-guide': [
+    ['What is a website feedback tool?', 'A website feedback tool lets people leave comments directly on a website instead of describing problems in email. Each comment is attached to a place on the page, so whoever fixes it can see exactly what was meant, on which page and at which screen size.'],
+    ['Do reviewers need to install anything?', 'It depends on the tool. Some need a browser extension or a script added to the site. Kommently loads the site through its own viewer, so reviewers open the project in the browser and start commenting, with nothing installed on the site or in the browser.'],
+    ['Can I collect feedback on a site that is not live yet?', 'Yes. Most teams review staging or preview sites before launch. As long as the site is reachable on the internet, you can review it, including pages that sit behind a login.'],
+  ],
+  'website-design-review-checklist': [
+    ['How long should a website design review take?', 'For a small site, a focused review round usually fits in a few days. Give reviewers a clear deadline, for example three to five working days, and a focus for the round, so they spend their time on what matters at that stage instead of reviewing everything at once.'],
+    ['Who should take part in a design review?', 'Invite the people whose decisions the site depends on: the designer, a developer, whoever owns the content and the person who makes the final call. Inviting everyone who might have an opinion makes rounds longer and conflicts more likely.'],
+    ['Should I review on real devices?', 'Check the most important pages on at least one real phone before launch. During review rounds, viewing the site at desktop, tablet and mobile widths catches most layout problems early, and leaving comments at those sizes tells the developer which layout to fix.'],
+    ['What is the difference between a design review and QA?', 'A design review checks that the site looks and reads as intended. QA testing checks that it works: forms, links, browsers and performance. Both are needed before launch, usually by different people.'],
+  ],
+  'markup-io-alternatives': [
+    ['What should I look for in a website review tool?', 'Start with how reviewers get in (an account, a link, an extension), whether comments stay attached to elements when the page changes, what context is captured with each comment, and whether the tool can handle PDFs and images as well as websites. Then compare plans on the features your team will actually use.'],
+    ['Can I try a tool before committing?', 'Most website review tools, including Kommently, offer a free plan or a free trial. Run one real review round with your team on each tool you shortlist. A week of real use tells you more than any feature list.'],
+    ['Do I need a separate tool for PDFs and images?', 'Not necessarily. Some tools handle websites, PDFs and images in the same projects. Kommently does, which keeps all feedback on a client project in one place.'],
+  ],
+  'website-annotation-tools': [
+    ['Is annotating a live website different from annotating a screenshot?', 'Yes. A screenshot shows one moment at one screen size. Annotating the live page lets you scroll, open menus, follow links and switch device sizes, and the comment stays attached to the element rather than to a picture that soon goes out of date.'],
+    ['Can I annotate pages that need a login?', 'With Kommently, yes. The site is loaded through Kommently, so you can sign in to the site inside the review and leave comments on the pages behind the login, such as an account area or a checkout.'],
+    ['How many annotations should one comment cover?', 'One issue per annotation. It can then be assigned to one person, fixed and resolved on its own, and the open list stays an accurate picture of what is left to do.'],
+    ['Do annotations disappear when the page is updated?', 'Not in tools that attach them to elements. In Kommently, a pin follows its element and falls back to its position on the page if the element is gone, so feedback stays readable across updates.'],
+  ],
+  'pdf-review-collaboration': [
+    ['Who should be invited to a PDF review?', 'Invite the people who must check or approve the content: for a brochure, perhaps the product owner, someone from sales and the brand manager. People who only need to stay informed can follow along with view access instead of adding comments.'],
+    ['How long should a PDF review round last?', 'Short documents can often be reviewed in two or three working days. Longer reports may need a week. Set the date at the start of the round and remind reviewers the day before it closes.'],
+    ['Can clients review a PDF without creating an account?', 'In Kommently, you can share a review link to a document project. Clients can open the document and see the comments without an account. You can add a password and an end date to the link and turn it off at any time.'],
+    ['How do I handle a new version of the PDF?', 'Upload the revised file to the same project so the discussion stays in one place, and resolve the comments that the new version fixes. Reviewers can then check the changes instead of starting from scratch.'],
+    ['What file types work besides PDF?', 'Kommently document projects accept PDFs and common image formats, so you can review a brochure, a set of social graphics and a poster in the same way, up to ten files per project.'],
+    ['How do we stop the same comment appearing twice?', 'Ask reviewers to read the existing pins on a page before adding their own and to reply in a thread when they agree or disagree. Because everyone sees the same file with the same comments, duplicates become rare.'],
+  ],
+  'graphic-design-feedback': [
+    ['Is it better to give feedback in a meeting or in writing?', 'Use both for different things. Written comments pinned on the design are precise and stay on record. A short call helps with big-picture questions or conflicting opinions; afterwards, write the decision into the relevant comment.'],
+    ['How do I give feedback on a design I like?', 'Say so, and say why. Telling the designer that the colour palette feels right for the audience, or that the layout makes the offer easy to find, tells them what to protect in the next round. Positive feedback is as useful as criticism when it is specific.'],
+    ['How do I give feedback when I am not a designer?', 'Describe what you see and what you expected, in your own words, and tie it to the goal of the design. You do not need design vocabulary. "I noticed the photo before the date, but the date matters most" is clear, useful feedback.'],
+    ['Should I suggest a solution or only describe the problem?', 'Describe the problem first, then offer a possible direction. The designer may find a better solution once they understand the problem, so present your suggestion as an option rather than an instruction.'],
+    ['How many revision rounds are normal?', 'Many design projects include two or three rounds. Agree on the number at the start, consolidate everyone\'s feedback before each round, and the number of rounds you need usually goes down.'],
+    ['What is the best way to give feedback on several designs at once?', 'Put all the files in one place and comment on each one where the issue is. Mention when a comment applies to every file, such as a logo position, so the designer can fix it everywhere in one go.'],
+  ],
+  'client-feedback-management': [
+    ['How do I get clients to stop sending feedback by email?', 'Agree on the place for feedback at kickoff, then gently redirect: copy emailed feedback into the review tool yourself and reply with a link to it. After a round or two, most clients go there directly.'],
+    ['What if the client keeps adding feedback after the round closed?', 'Thank them and move it to the next round, unless it is a blocker such as a wrong price. Deadlines only work if they are kept, and clients usually accept them when the rule was agreed up front.'],
+    ['How do I keep clients informed without long status emails?', 'Give them a place to see progress. In Kommently, a view-only review link shows the project with its pins, so the client can see what has been raised and resolved whenever they like.'],
+  ],
+  'visual-website-collaboration': [
+    ['What do we need to get started?', 'A website that can be reached on the internet, such as a live site or a staging site, and a review tool that shows it to everyone. Agree on who can comment, how items are resolved and where notifications go, then start with one real review round.'],
+    ['Is visual collaboration only for designers?', 'No. Developers, copywriters, marketers and clients all benefit from pointing at the page instead of describing it. Each role focuses on different things, but they all see the same comments in the same place.'],
+    ['How do we avoid too many notifications?', 'Mention only the people who need to act, assign items to one owner, and use email digests. In Kommently, people can also mute a project\'s emails or turn notification emails off in their settings.'],
+    ['Can people outside the company take part?', 'Yes. Invite external collaborators with the access level they need, such as Can view or Can comment, or share a view-only review link so a client can follow progress without an account.'],
+    ['Does everyone need to be online at the same time?', 'No. Pins and threads wait for the next person. When people are online together, live updates and presence make it easy to discuss a page in real time.'],
+  ],
+  'website-review-workflow': [
+    ['Does a small team need a formal workflow?', 'A light one, yes. Even two people benefit from agreeing where feedback goes, when a round ends and what done means. It can fit on half a page.'],
+    ['Should we review on staging or on the live site?', 'Review on a staging site before launch, so changes can be made without visitors seeing them. After launch, the same workflow works on the live site for updates and new pages.'],
+    ['How do we review changes between rounds?', 'Start each round by checking the items resolved in the previous one. Reopen any that are not fixed instead of adding new comments, so the history of each issue stays in one place.'],
+    ['How many review rounds does a website need?', 'Three rounds work well for many new sites: structure and design, then content and responsiveness, then a final check. Smaller updates may need one. Agree on the number before the project starts.'],
+    ['Who should coordinate the review?', 'One person, usually the project manager, opens and closes rounds, triages feedback and assigns it. Without a coordinator, feedback piles up and nobody feels responsible for the list.'],
+    ['What do I do with feedback that arrives after the deadline?', 'Move it into the next round unless it blocks the launch. Keeping deadlines firm is what makes the rounds short and predictable.'],
+    ['How do I know the review is finished?', 'When there are no open high-priority items, everything left has been consciously moved to after launch, and the decision maker has confirmed the site is ready. Write this definition down at the start of the project.'],
+  ],
+  'real-time-team-collaboration': [
+    ['Do clients need to join live sessions?', 'Rarely. Clients can follow progress through a view-only link and join a short call when a decision needs them. Keeping them out of every working session saves their time and yours.'],
+    ['What makes a comment work asynchronously?', 'It stands on its own. It says what the problem is, where it is, why it matters and what should happen, and it is pinned to the exact spot. Someone reading it eight hours later in another time zone should be able to act without asking a question.'],
+    ['How long should live review sessions be?', 'Short. Thirty minutes once or twice a week is often enough for the items that need a decision. Collect everything else asynchronously, and write each decision made in the session back into the thread.'],
+    ['Is real-time collaboration better than asynchronous work?', 'Neither is better on its own. Real-time work is fast for decisions and unblocking; asynchronous work suits different time zones and focused work. Most remote teams need both, ideally in the same tool.'],
+    ['How do we keep remote reviews from stalling?', 'Give every comment an owner, set a deadline for each review round, and hold a short live session for decisions that need discussion. Everything else can happen asynchronously.'],
+    ['How do we avoid notification overload?', 'Mention people only when they need to act, rely on assignments, and use digests. Let people mute projects they only follow occasionally.'],
+    ['Can updates go to our team chat?', 'Yes. Kommently can post new pins and comments to Slack, Discord or Microsoft Teams, so the team sees new feedback in the chat they already use and can open the pin from there.'],
+    ['How do I know who is working on what?', 'Assignments and status make it visible. A task board, or a filtered list of pins by assignee, shows what each person has open without asking for a status update.'],
+  ],
+  'designer-developer-communication': [
+    ['How often should designers review the build?', 'Early and regularly rather than once at the end. A short review after each section or feature is built catches differences while they are small and the developer still remembers the code.'],
+    ['Who should resolve a design issue, the designer or the developer?', 'Agree on a rule. A common one: the developer resolves the item when the fix is deployed, and the designer checks it and reopens it if it is not right. Either way, the person who raised the issue should be able to see that it was handled.'],
+    ['What should a design handover include?', 'The main screens, plus edge cases: empty states, errors, loading, long text and narrow screens. Add a short note on the intent behind key decisions and agree on shared components and their names.'],
+    ['How can designers report bugs that developers can reproduce?', 'Include the page, the element, the screen size, the steps that led to the problem, and what should happen instead. A tool that captures the screenshot, selector and browser errors automatically saves most of that work.'],
+    ['Should designers review in the browser or in the design file?', 'Review the build in the browser. Hover states, animations, breakpoints and real content only exist there, and they are where most differences from the design appear.'],
+    ['How do we agree on what "matches the design" means?', 'Write down what matters: spacing scale, type sizes, colours, alignment and behaviour. Differences that do not affect those can be left, which ends the debate about single pixels.'],
+  ],
+  'website-review-vs-website-testing': [
+    ['Where should review feedback and bug reports live?', 'Wherever the people who fix them work. Many teams keep visual feedback in a review tool and bugs in an issue tracker. Kommently can create a Jira issue for each new pin, so feedback that turns out to be a bug reaches the issue tracker the developers use.'],
+    ['When should website review start?', 'As soon as there are pages to look at, usually on a staging site. Early review rounds catch design and content problems while they are still cheap to change, long before the final test pass.'],
+    ['Can one person do both review and testing?', 'On a small team, yes, but treat them as separate passes. Reviewing asks whether the site is right; testing asks whether it works. Doing them separately makes it less likely that either is rushed.'],
+    ['Should clients take part in testing?', 'Clients are usually best placed to review content and design. Structured testing is better done by developers or QA testers, who can repeat tests and check many browsers and devices.'],
+    ['Can website testing be automated?', 'Much of it can: functional tests, regression tests, performance and accessibility checks. Website review relies on human judgment and cannot be automated in the same way.'],
+    ['What should be checked first before a launch?', 'Fix launch blockers from both lists first: broken forms or checkout from testing, wrong prices or legal text from review. Then work through the rest in order of priority.'],
+  ],
+};

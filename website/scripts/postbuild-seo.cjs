@@ -30,6 +30,11 @@ metadata.routes.forEach((route) => {
   fs.writeFileSync(path.join(outputDir, 'index.html'), renderPage(route));
 });
 
+// Page shell for the blog: the API fills it with each blog page's meta tags
+// and content (server/utils/blog/renderPage.js fetches /blog-template.html)
+fs.writeFileSync(path.join(buildDir, 'blog-template.html'), template
+  .replace('</head>', '<meta name="robots" content="noindex" data-blog-template="true" /></head>'));
+
 // Served by nginx with a real 404 status for unknown paths (no soft 404s);
 // the app then renders its own not-found page.
 const notFoundTitle = `Page Not Found | ${metadata.site.name}`;

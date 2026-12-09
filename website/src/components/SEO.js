@@ -52,33 +52,42 @@ export default function SEO({ route }) {
       return;
     }
 
-    const canonical = absoluteUrl(seo.path);
+    // Blog pages pass their own canonical (null: none), robots, Open Graph and JSON-LD
+    const canonical = seo.canonical !== undefined ? seo.canonical : absoluteUrl(seo.path);
     const image = absoluteUrl(seo.ogImage || site.defaultOgImage);
+    const ogTitle = seo.ogTitle || seo.title;
+    const ogDescription = seo.ogDescription || seo.description;
 
     document.title = seo.title;
     upsertMeta('meta[name="description"][data-seo="true"]', { name: 'description', content: seo.description });
-    upsertMeta('meta[name="robots"][data-seo="true"]', { name: 'robots', content: robotsContent });
-    upsertLink('canonical', canonical);
+    upsertMeta('meta[name="robots"][data-seo="true"]', { name: 'robots', content: seo.robots || robotsContent });
+    if (canonical) upsertLink('canonical', canonical);
+    else document.head.querySelector('link[rel="canonical"][data-seo="true"]')?.remove();
 
-    upsertMeta('meta[property="og:title"][data-seo="true"]', { property: 'og:title', content: seo.title });
-    upsertMeta('meta[property="og:description"][data-seo="true"]', { property: 'og:description', content: seo.description });
-    upsertMeta('meta[property="og:type"][data-seo="true"]', { property: 'og:type', content: 'website' });
-    upsertMeta('meta[property="og:url"][data-seo="true"]', { property: 'og:url', content: canonical });
+    upsertMeta('meta[property="og:title"][data-seo="true"]', { property: 'og:title', content: ogTitle });
+    upsertMeta('meta[property="og:description"][data-seo="true"]', { property: 'og:description', content: ogDescription });
+    upsertMeta('meta[property="og:type"][data-seo="true"]', { property: 'og:type', content: seo.ogType || 'website' });
+    upsertMeta('meta[property="og:url"][data-seo="true"]', { property: 'og:url', content: canonical || absoluteUrl(seo.path) });
     upsertMeta('meta[property="og:image"][data-seo="true"]', { property: 'og:image', content: image });
-    upsertMeta('meta[property="og:image:width"][data-seo="true"]', { property: 'og:image:width', content: '1200' });
-    upsertMeta('meta[property="og:image:height"][data-seo="true"]', { property: 'og:image:height', content: '630' });
-    upsertMeta('meta[property="og:image:alt"][data-seo="true"]', { property: 'og:image:alt', content: site.ogImageAlt });
+    if (seo.ogType === 'article') {
+      // A post's own image: its size isn't known here
+      document.head.querySelectorAll('meta[property="og:image:width"][data-seo="true"], meta[property="og:image:height"][data-seo="true"]').forEach((el) => el.remove());
+    } else {
+      upsertMeta('meta[property="og:image:width"][data-seo="true"]', { property: 'og:image:width', content: '1200' });
+      upsertMeta('meta[property="og:image:height"][data-seo="true"]', { property: 'og:image:height', content: '630' });
+    }
+    upsertMeta('meta[property="og:image:alt"][data-seo="true"]', { property: 'og:image:alt', content: seo.ogImageAlt || site.ogImageAlt });
     upsertMeta('meta[property="og:site_name"][data-seo="true"]', { property: 'og:site_name', content: site.name });
     upsertMeta('meta[property="og:locale"][data-seo="true"]', { property: 'og:locale', content: site.locale });
 
     upsertMeta('meta[name="twitter:card"][data-seo="true"]', { name: 'twitter:card', content: 'summary_large_image' });
     upsertMeta('meta[name="twitter:site"][data-seo="true"]', { name: 'twitter:site', content: site.twitterHandle });
-    upsertMeta('meta[name="twitter:title"][data-seo="true"]', { name: 'twitter:title', content: seo.title });
-    upsertMeta('meta[name="twitter:description"][data-seo="true"]', { name: 'twitter:description', content: seo.description });
+    upsertMeta('meta[name="twitter:title"][data-seo="true"]', { name: 'twitter:title', content: ogTitle });
+    upsertMeta('meta[name="twitter:description"][data-seo="true"]', { name: 'twitter:description', content: ogDescription });
     upsertMeta('meta[name="twitter:image"][data-seo="true"]', { name: 'twitter:image', content: image });
-    upsertMeta('meta[name="twitter:image:alt"][data-seo="true"]', { name: 'twitter:image:alt', content: site.ogImageAlt });
+    upsertMeta('meta[name="twitter:image:alt"][data-seo="true"]', { name: 'twitter:image:alt', content: seo.ogImageAlt || site.ogImageAlt });
 
-    replaceJsonLd(buildJsonLd(seo));
+    replaceJsonLd(seo.jsonLd || buildJsonLd(seo));
   }, [route]);
 
   return null;

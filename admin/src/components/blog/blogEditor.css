@@ -1,0 +1,29 @@
+/* Blog editor (Quill snow theme) inside the admin card style */
+.blog-editor .ql-toolbar.ql-snow { border: 0; border-bottom: 1px solid #e5e7eb; padding: 6px 8px; font-family: inherit; }
+.blog-editor .ql-container.ql-snow { border: 0; font-family: inherit; font-size: 16px; }
+.blog-editor .ql-editor { min-height: 480px; padding: 20px 24px; line-height: 1.65; color: #111827; }
+.blog-editor .ql-editor.ql-blank::before { left: 24px; font-style: normal; color: #9ca3af; }
+.blog-editor .ql-editor h1 { font-size: 2em; font-weight: 600; margin: 1em 0 .4em; }
+.blog-editor .ql-editor h2 { font-size: 1.6em; font-weight: 600; margin: 1em 0 .4em; }
+.blog-editor .ql-editor h3 { font-size: 1.3em; font-weight: 600; margin: 1em 0 .4em; }
+.blog-editor .ql-editor h4 { font-size: 1.1em; font-weight: 600; margin: 1em 0 .4em; }
+.blog-editor .ql-editor p { margin-bottom: .6em; }
+.blog-editor .ql-editor img { max-width: 100%; border-radius: 8px; }
+.blog-editor .ql-editor .blog-caption { font-size: 14px; color: #6b7280; text-align: center; }
+.blog-editor .ql-editor blockquote { border-left: 3px solid #003dff; padding-left: 16px; color: #374151; }
+.blog-editor .ql-editor table { border-collapse: collapse; width: 100%; }
+.blog-editor .ql-editor td { border: 1px solid #d1d5db; padding: 6px 10px; }
+.blog-editor .ql-toolbar button.ql-undo,
+.blog-editor .ql-toolbar button.ql-redo,
+.blog-editor .ql-toolbar button.ql-blogalt,
+.blog-editor .ql-toolbar button.ql-blogcaption { color: #444; display: inline-flex; align-items: center; justify-content: center; }
+.blog-editor .ql-toolbar button.ql-undo:hover,
+.blog-editor .ql-toolbar button.ql-redo:hover,
+.blog-editor .ql-toolbar button.ql-blogalt:hover,
+.blog-editor .ql-toolbar button.ql-blogcaption:hover { color: #003dff; }
+/* The table menu is an action list: show its name */
+.blog-editor .ql-snow .ql-picker.ql-blogtable { width: 74px; }
+.blog-editor .ql-snow .ql-picker.ql-blogtable .ql-picker-label::before { content: 'Table'; }
+.blog-editor .ql-snow .ql-picker.ql-blogtable .ql-picker-options { width: 160px; }
+.blog-editor .ql-snow .ql-picker.ql-blogtable .ql-picker-item::before { content: attr(data-label); }
+.blog-editor .ql-snow .ql-picker.ql-blogtable .ql-picker-item[data-value=''] { display: none; }

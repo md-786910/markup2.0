@@ -8,6 +8,7 @@ import { CATEGORY_LABELS, PriorityPill, TicketStatusPill, dueLabel } from '../co
 import { formatDateTime, formatUsd, timeAgo } from '../utils/formatters';
 import { actorName, describeAction } from '../utils/actions';
 import { toast, toastError } from '../utils/toast';
+import Select from '../components/common/Select';
 
 const SERVER_URL = (process.env.REACT_APP_SERVER_URL || 'http://localhost:5000').replace(/\/+$/, '');
 
@@ -170,31 +171,31 @@ export default function SupportTicketPage() {
             <div className="space-y-4">
               <label className="block text-label">
                 <span className="mb-1.5 block text-gray-500">Assignee</span>
-                <select value={t.assignee?._id || ''} onChange={(e) => update({ assignee: e.target.value || null })} className={inputClass}>
+                <Select value={t.assignee?._id || ''} onChange={(e) => update({ assignee: e.target.value || null })}>
                   <option value="">Unassigned</option>
                   {/* An assignee whose account was turned off stays visible */}
                   {t.assignee?._id && !admins.some((a) => a._id === t.assignee._id) && (
                     <option value={t.assignee._id} disabled>{t.assignee.name || 'Former admin'} (turned off)</option>
                   )}
                   {admins.map((a) => <option key={a._id} value={a._id}>{a.name}</option>)}
-                </select>
+                </Select>
               </label>
               <label className="block text-label">
                 <span className="mb-1.5 block text-gray-500">Priority</span>
-                <select value={t.priority} onChange={(e) => update({ priority: e.target.value })} className={inputClass}>
+                <Select value={t.priority} onChange={(e) => update({ priority: e.target.value })}>
                   <option value="urgent">Urgent</option>
                   <option value="high">High</option>
                   <option value="normal">Normal</option>
-                </select>
+                </Select>
               </label>
               <label className="block text-label">
                 <span className="mb-1.5 block text-gray-500">Status</span>
-                <select value={t.status} onChange={(e) => update({ status: e.target.value })} className={inputClass}>
+                <Select value={t.status} onChange={(e) => update({ status: e.target.value })}>
                   <option value="open">Open</option>
                   <option value="waiting_on_customer">Waiting on customer</option>
                   <option value="resolved">Resolved</option>
                   <option value="closed">Closed</option>
-                </select>
+                </Select>
               </label>
             </div>
           </Card>

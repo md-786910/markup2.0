@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import Accordion from '../components/Accordion';
+import Select from '../components/Select';
 import { chatAvailable, openChat } from '../utils/supportChat';
-import { SiteLayout, Section, SectionHeader, Icon } from '../components/site';
+import { SiteLayout, Container, Icon } from '../components/site';
 
 // Short, accurate answers to the questions support gets most. The app's
 // Help & support panel shows the same list (client/src/components/support/supportFaq.js).
 const HELP_ITEMS = [
   {
     question: 'How do I invite a client to review?',
-    answer: 'Open the project and click Share to create a review link. Clients open it, add their name and email once, and pin comments without an account. You can add a password and an expiry date, or make the link view-only.',
+    answer: 'Open the project and click Share to create a review link. Anyone with it can view the project and its pins without an account; you can add a password and an end date, or turn the link off. To let a client comment, invite them to the project or workspace with Can comment access.',
   },
   {
     question: 'How do I control who can see a project?',
@@ -71,81 +72,100 @@ export default function SupportPage() {
     }
   };
 
+  // Styles: styles/company.css (km-co-*)
   const contactOptions = [
     chatAvailable && {
       icon: 'chat',
       title: 'Chat with us',
       meta: 'Fastest during business hours',
       copy: 'Ask a quick question and get an answer in the chat, or by email if we are away.',
-      action: <button type="button" onClick={handleChat} className="kc-btn pri lg">Start a chat</button>,
+      label: 'Start a chat',
+      onClick: handleChat,
     },
     {
       icon: 'mail',
       title: 'Email',
       meta: SUPPORT_EMAIL,
       copy: 'Best for billing, security and longer questions with screenshots.',
-      action: <a href={`mailto:${SUPPORT_EMAIL}`} className="kc-btn sec lg">Write an email</a>,
+      label: 'Write an email',
+      href: `mailto:${SUPPORT_EMAIL}`,
     },
     {
       icon: 'edit',
       title: 'Contact form',
-      meta: 'Below on this page',
+      meta: 'Reply by email',
       copy: 'Tell us what you were trying to do and we reply by email.',
-      action: <a href="#contact" className="kc-btn sec lg">Open the form</a>,
+      label: 'Open the form',
+      href: '#contact',
     },
   ].filter(Boolean);
 
   return (
     <SiteLayout>
-      <Section tone="light">
-        <SectionHeader
-          as="h1"
-          eyebrow="Support"
-          title="How can we help?"
-          lead="Find a quick answer below, or reach the team. We reply to every message."
-        />
-        <div className={`km-grid ${contactOptions.length === 3 ? 'c3' : 'c2'}`}>
-          {contactOptions.map(({ icon, title, meta, copy, action }) => (
-            <article key={title} className="km-feat">
-              <span className="km-ico"><Icon name={icon} size={20} /></span>
-              <h2 className="km-h3">{title}</h2>
-              <p className="km-note" style={{ margin: 0 }}>{meta}</p>
-              <p>{copy}</p>
-              <div style={{ marginTop: 'auto', paddingTop: 12 }}>{action}</div>
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      <Section tone="muted">
-        <SectionHeader
-          eyebrow="Common questions"
-          title="Quick answers"
-          lead="The questions we hear most, answered in a few lines."
-        />
-        <Accordion items={HELP_ITEMS} idPrefix="help" />
-      </Section>
-
-      <Section id="contact" tone="light">
-        <div className="km-split" style={{ alignItems: 'start' }}>
-          <div className="km-split-t">
-            <div className="km-eyebrow">Contact</div>
-            <h2 className="km-h2 sm">Tell us what is blocking your review</h2>
-            <p className="km-lead">
-              Include the project type, affected workflow, and any links or screenshots your team can safely share.
-            </p>
-            <ul className="km-points">
-              {[
-                ['clock', 'Typical response within one business day'],
-                ['shield', 'Security and billing requests are handled privately'],
-                ['team', 'Enterprise teams can request onboarding help'],
-              ].map(([icon, text]) => (
-                <li key={text}><Icon name={icon} size={16} stroke={2} />{text}</li>
-              ))}
-            </ul>
+      <section className="km-co-hero center">
+        <Container>
+          <div className="km-co-hero-copy center">
+            <div className="km-hx-pill"><span className="km-hx-dot" />Support</div>
+            <h1 className="km-co-h1">How can we help?</h1>
+            <p className="km-co-lead">Find a quick answer below, or reach the team. We reply to every message.</p>
           </div>
+          <div className={`km-co-options c${contactOptions.length}`}>
+            {contactOptions.map(({ icon, title, meta, copy, label, href, onClick }) => {
+              const inner = (
+                <>
+                  <span className="km-ico"><Icon name={icon} size={20} /></span>
+                  <h2>{title}</h2>
+                  <p className="km-co-meta">{meta}</p>
+                  <p>{copy}</p>
+                  <span className="km-co-go">{label}<Icon name="arrow" size={16} stroke={2} /></span>
+                </>
+              );
+              return onClick
+                ? <button key={title} type="button" className="km-co-option" onClick={onClick}>{inner}</button>
+                : <a key={title} className="km-co-option" href={href}>{inner}</a>;
+            })}
+          </div>
+        </Container>
+      </section>
 
-          <form onSubmit={handleSubmit} className="km-feat" style={{ position: 'relative', gap: 16, padding: 32, alignItems: 'stretch' }}>
+      <section className="km-sec muted">
+        <Container>
+          <div className="km-co-faq">
+            <div className="km-co-faq-side">
+              <div className="km-eyebrow">Common questions</div>
+              <h2 className="km-h2 sm">Quick answers</h2>
+              <p className="km-co-sub">The questions we hear most, answered in a few lines.</p>
+              <a className="km-co-still" href="#contact">
+                <span className="km-ico"><Icon name="help" size={18} /></span>
+                <span><b>Still stuck?</b><small>Send us a message</small></span>
+                <Icon name="arrow" size={16} stroke={2} />
+              </a>
+            </div>
+            <Accordion items={HELP_ITEMS} idPrefix="help" className="km-co-acc" />
+          </div>
+        </Container>
+      </section>
+
+      <section id="contact" className="km-sec">
+        <Container>
+          <div className="km-co-contact">
+            <div className="km-co-contact-side">
+              <div className="km-eyebrow">Contact</div>
+              <h2 className="km-h2 sm">Tell us what is blocking your review</h2>
+              <p>Include the project type, the workflow that is affected, and any links or screenshots your team can safely share.</p>
+              <ul>
+                {[
+                  ['clock', 'Typical response within one business day'],
+                  ['shield', 'Security and billing requests are handled privately'],
+                  ['team', 'Enterprise teams can request onboarding help'],
+                ].map(([icon, text]) => (
+                  <li key={text}><span><Icon name={icon} size={16} stroke={2} /></span>{text}</li>
+                ))}
+              </ul>
+              <a className="km-co-contact-mail" href={`mailto:${SUPPORT_EMAIL}`}><Icon name="mail" size={16} />{SUPPORT_EMAIL}</a>
+            </div>
+
+          <form onSubmit={handleSubmit} className="km-co-form">
             <div className="km-grid c2" style={{ gap: 16 }}>
               <div className="kc-field">
                 <label htmlFor="support-name">Name</label>
@@ -171,11 +191,10 @@ export default function SupportPage() {
             </div>
             <div className="kc-field">
               <label htmlFor="support-topic">Topic</label>
-              <select
+              <Select
                 id="support-topic"
                 value={form.topic}
                 onChange={(event) => setForm({ ...form, topic: event.target.value })}
-                className="kc-select"
               >
                 <option>Product support</option>
                 <option>Billing</option>
@@ -183,7 +202,7 @@ export default function SupportPage() {
                 <option>Security</option>
                 <option>Sales</option>
                 <option>Other</option>
-              </select>
+              </Select>
             </div>
             <div className="kc-field">
               <label htmlFor="support-message">Message</label>
@@ -223,8 +242,9 @@ export default function SupportPage() {
               </p>
             ) : null}
           </form>
-        </div>
-      </Section>
+          </div>
+        </Container>
+      </section>
     </SiteLayout>
   );
 }

@@ -59,6 +59,10 @@ const activitySchema = new Schema({
       // Admin panel: platform settings and the admin team (organization is null)
       'plan.updated', 'plan.toggled', 'payment_settings.updated', 'admin.site_notice_updated', 'admin.trial_settings_updated',
       'admin.invite_resent', 'admin.invited', 'admin.disabled', 'admin.enabled', 'admin.removed', 'admin.two_factor_reset', 'admin.role_changed',
+      // Admin panel: blog (organization is null)
+      'blog.post_created', 'blog.post_updated', 'blog.post_status_changed', 'blog.post_deleted',
+      'blog.category_saved', 'blog.category_deleted', 'blog.tag_saved', 'blog.tag_deleted',
+      'blog.author_saved', 'blog.author_deleted', 'blog.media_uploaded', 'blog.media_deleted',
     ],
     required: true,
   },

@@ -13,7 +13,8 @@
     "clear:pending-invitations": "node scripts/clearPendingInvitations.js",
     "preview:emails": "node scripts/previewEmails.js",
     "billing": "node scripts/runBilling.js",
-    "check:smtp": "node scripts/checkSmtp.js"
+    "check:smtp": "node scripts/checkSmtp.js",
+    "seed:blog": "node scripts/seed-blog-posts.js"
   },
   "keywords": [],
   "author": "",

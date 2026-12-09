@@ -7,6 +7,7 @@ import LoadingSpinner from '../components/common/LoadingSpinner';
 import GlobalTrialConfigCard from '../components/pricing/GlobalTrialConfigCard';
 import { toast, toastError } from '../utils/toast';
 import { confirmDialog } from '../utils/confirm';
+import Select from '../components/common/Select';
 
 const PLAN_ORDER = ['free', 'starter', 'pro', 'enterprise'];
 // Plans bought online: they always need a price above 0
@@ -214,9 +215,9 @@ function EditPlanDialog({ planId, plan, trialDays, onClose, onSaved }) {
                 <input type="text" value={form.period} onChange={(e) => update('period', e.target.value)} maxLength={40} className={inputClass} />
               </Field>
               <Field label="Badge color">
-                <select value={form.badgeColor} onChange={(e) => update('badgeColor', e.target.value)} className={inputClass}>
+                <Select value={form.badgeColor} onChange={(e) => update('badgeColor', e.target.value)}>
                   {BADGE_COLOR_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </select>
+                </Select>
               </Field>
               <Field label="Order" hint="Position on the pricing pages.">
                 <input type="number" value={form.order} onChange={(e) => update('order', e.target.value)} className={inputClass} />
@@ -290,11 +291,11 @@ function EditPlanDialog({ planId, plan, trialDays, onClose, onSaved }) {
             <h3 className="text-body-sm font-semibold text-gray-900">Support</h3>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Priority">
-                <select value={form.support.priority} onChange={(e) => updateSupport('priority', e.target.value)} className={inputClass}>
+                <Select value={form.support.priority} onChange={(e) => updateSupport('priority', e.target.value)}>
                   <option value="normal">Normal</option>
                   <option value="high">High</option>
                   <option value="urgent">Urgent</option>
-                </select>
+                </Select>
               </Field>
               <Field label="Reply target (hours)" hint="Empty for none.">
                 <input type="number" min="1" max="720" value={form.support.replyHours} onChange={(e) => updateSupport('replyHours', e.target.value)} className={inputClass} />

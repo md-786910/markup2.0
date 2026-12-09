@@ -15,6 +15,7 @@ import { Pill } from '../components/common/StatusBadge';
 import { formatDate, formatDateTime, timeAgo } from '../utils/formatters';
 import { toast, toastError } from '../utils/toast';
 import { confirmDialog } from '../utils/confirm';
+import Select from '../components/common/Select';
 
 const ROLES = {
   superadmin: ['Superadmin', 'Everything: customers, billing, plans, payments and the admin team.'],
@@ -57,9 +58,9 @@ function InviteDialog({ onClose, onInvited }) {
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className={inputClass} placeholder="name@company.com" />
         </Field>
         <Field label="Role" hint={ROLES[role][1]}>
-          <select value={role} onChange={(e) => setRole(e.target.value)} className={inputClass}>
+          <Select value={role} onChange={(e) => setRole(e.target.value)}>
             {Object.entries(ROLES).map(([value, [label]]) => <option key={value} value={value}>{label}</option>)}
-          </select>
+          </Select>
         </Field>
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={onClose}>Cancel</Button>

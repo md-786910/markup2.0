@@ -4,7 +4,7 @@
 export const SUPPORT_FAQ = [
   {
     question: 'How do I invite a client to review?',
-    answer: 'Open the project and click Share to create a review link. Clients open it, add their name and email once, and pin comments without an account. You can add a password and an expiry date, or make the link view-only.',
+    answer: 'Open the project and click Share to create a review link. Anyone with it can view the project and its pins without an account; you can add a password and an end date, or turn the link off. To let a client comment, invite them to the project or workspace with Can comment access.',
   },
   {
     question: 'How do I control who can see a project?',

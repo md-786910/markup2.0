@@ -19,6 +19,9 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const CookiePolicyPage = lazy(() => import('./pages/CookiePolicyPage'));
+const blogPage = (name) => lazy(() => import('./pages/BlogPage').then((m) => ({ default: m[name] })));
+const BlogListPage = blogPage('BlogListPage');
+const BlogPostPage = blogPage('BlogPostPage');
 
 // Open every new page at the top (links to #anchors and Back/Forward keep their position)
 function ScrollToTop() {
@@ -83,6 +86,11 @@ function App() {
           <Route path="/privacy" element={<Page path="/privacy"><PrivacyPage /></Page>} />
           <Route path="/terms" element={<Page path="/terms"><TermsPage /></Page>} />
           <Route path="/cookie-policy" element={<Page path="/cookie-policy"><CookiePolicyPage /></Page>} />
+          {/* Blog: content from the API; each page sets its own SEO */}
+          <Route path="/blog" element={<BlogListPage />} />
+          <Route path="/blog/category/:slug" element={<BlogListPage kind="category" />} />
+          <Route path="/blog/tag/:slug" element={<BlogListPage kind="tag" />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

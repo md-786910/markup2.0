@@ -72,6 +72,18 @@ export function describeAction(a) {
     case 'admin.site_notice_updated': return m.enabled ? 'turned on a site notice' : 'turned off the site notice';
     case 'admin.trial_settings_updated': return `set the trial length to ${m.defaultDays} days`;
     case 'admin.role_changed': return `made ${m.name || m.email} ${m.to === 'support' ? 'a support agent' : 'a superadmin'}`;
+    case 'blog.post_created': return `created the blog post "${m.title}"`;
+    case 'blog.post_updated': return `edited the blog post "${m.title}"`;
+    case 'blog.post_status_changed': return `changed the blog post "${m.title}" from ${m.from} to ${m.to}`;
+    case 'blog.post_deleted': return `deleted the blog post "${m.title}"`;
+    case 'blog.category_saved': return `${m.created ? 'created' : 'edited'} the blog category "${m.name}"`;
+    case 'blog.category_deleted': return `deleted the blog category "${m.name}"`;
+    case 'blog.tag_saved': return `${m.created ? 'created' : 'edited'} the blog tag "${m.name}"`;
+    case 'blog.tag_deleted': return `deleted the blog tag "${m.name}"`;
+    case 'blog.author_saved': return `${m.created ? 'added' : 'edited'} the blog author "${m.name}"`;
+    case 'blog.author_deleted': return `removed the blog author "${m.name}"`;
+    case 'blog.media_uploaded': return `uploaded the blog image "${m.name}"`;
+    case 'blog.media_deleted': return `deleted the blog image "${m.name}"`;
     case 'admin.invite_resent': return `sent the admin invitation to ${m.name || m.email} again`;
     case 'plan.updated': return `changed the ${plan(m.planId)} plan`;
     case 'plan.toggled': return `${m.enabled ? 'turned on' : 'turned off'} the ${plan(m.planId)} plan`;

@@ -10,6 +10,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { openCookieSettings } from '../CookieConsentManager';
 import { ICON_PATHS } from './iconPaths';
 import { PROVIDER_LOGOS, ProviderLogo } from './providerLogos';
+import { BrandIcon } from './brandIcons';
 
 export const APP_URL = process.env.REACT_APP_APP_URL || 'http://localhost:3000';
 export const TRIAL = { label: 'Start free trial', href: `${APP_URL}/onboarding` };
@@ -62,6 +63,7 @@ export const PRODUCT_LINKS = [
 // The site's own pages, after the Product menu
 export const NAV_LINKS = [
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
   { label: 'Support', href: '/support' },
 ];
@@ -505,7 +507,32 @@ export function SiteNav() {
   );
 }
 
-// Logo and promise, Product, Company and Account columns; legal links in the bottom row
+// Kommently's social profiles, shown as icons in the footer (an empty href
+// hides that icon; Email is always shown).
+// TODO: placeholders: replace each href with Kommently's own profile URL.
+export const SOCIAL_LINKS = [
+  { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { key: 'x', label: 'X', href: 'https://x.com/' },
+  { key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/' },
+];
+const CONTACT_EMAIL = 'hello@kommently.app';
+
+function SocialLinks() {
+  return (
+    <div className="km-foot-social" aria-label="Kommently elsewhere">
+      {SOCIAL_LINKS.filter((s) => s.href).map((s) => (
+        <a key={s.key} href={s.href} className={`km-social-${s.key}`} target="_blank" rel="noopener noreferrer" aria-label={`Kommently on ${s.label}`} title={s.label}>
+          <BrandIcon name={s.key} />
+        </a>
+      ))}
+      <a href={`mailto:${CONTACT_EMAIL}`} className="km-social-email" aria-label={`Email ${CONTACT_EMAIL}`} title="Email">
+        <Icon name="mail" size={16} stroke={1.8} />
+      </a>
+    </div>
+  );
+}
+
+// Logo, promise and social links, Product, Company and Account columns; legal links in the bottom row
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
@@ -515,6 +542,7 @@ export function SiteFooter() {
           <div>
             <Logo size={28} wordmark />
             <p>Point at the page. Say what to change.</p>
+            <SocialLinks />
           </div>
           <nav aria-label="Product">
             <h4>Product</h4>
@@ -525,8 +553,9 @@ export function SiteFooter() {
             <h4>Company</h4>
             <Link to="/use-cases">Use cases</Link>
             <Link to="/about">About</Link>
+            <Link to="/blog">Blog</Link>
             <Link to="/support">Support</Link>
-            <a href="mailto:hello@kommently.app">Contact</a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
           </nav>
           <nav aria-label="Account">
             <h4>Account</h4>

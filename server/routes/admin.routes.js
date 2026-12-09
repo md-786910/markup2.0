@@ -79,4 +79,7 @@ router.patch('/site-notice', requireAdminRole('superadmin'), notice.updateAdminN
 router.get('/trial-settings', ctrl.getTrialSettings);
 router.patch('/trial-settings', requireAdminRole('superadmin'), ctrl.updateTrialSettings);
 
+// Blog management (every admin; routes/blogAdmin.routes.js)
+router.use('/blog', require('./blogAdmin.routes'));
+
 module.exports = router;

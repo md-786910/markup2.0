@@ -213,6 +213,11 @@ app.get("/api/health", async (req, res) => {
 // Public site notice banner endpoint
 app.get("/api/site-notice", require("./controllers/siteNotice.controller").getPublicNotice);
 
+// Public blog: JSON for the website, and the server-rendered /blog pages
+// (nginx rewrites the website's /blog/* to /api/blog-site/*)
+app.use("/api/blog", require("./routes/blog.routes"));
+app.use("/api/blog-site", require("./routes/blogSite.routes"));
+
 // Public plans endpoint — source of truth for billing tab + marketing site.
 // No auth: pricing is public.
 app.get("/api/plans", async (req, res) => {

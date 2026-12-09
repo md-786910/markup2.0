@@ -29,6 +29,7 @@ Allow: /
 ${metadata.blockedPaths.map((blockedPath) => `Disallow: ${blockedPath}`).join('\n')}
 
 Sitemap: ${absoluteUrl('/sitemap.xml')}
+Sitemap: ${absoluteUrl('/blog/sitemap.xml')}
 `;
 
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemap);

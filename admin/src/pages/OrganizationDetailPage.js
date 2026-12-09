@@ -26,6 +26,7 @@ import { toast, toastError } from '../utils/toast';
 import { confirmDialog } from '../utils/confirm';
 import { getSupportTicketsApi } from '../services/adminService';
 import { PriorityPill, TicketStatusPill } from '../components/support/supportBadges';
+import Select from '../components/common/Select';
 
 const LIMIT_FIELDS = [
   ['maxProjects', 'Projects'],
@@ -74,9 +75,9 @@ function ChangePlanDialog({ org, onClose, onDone }) {
       <p className="mb-4 text-body-sm text-gray-500">Sets the plan without taking a payment, for deals, comps and corrections. Starter and Pro are invoiced as usual from the end date on.</p>
       <div className="space-y-4">
         <Field label="Plan">
-          <select value={plan} onChange={(e) => setPlan(e.target.value)} className={inputClass}>
+          <Select value={plan} onChange={(e) => setPlan(e.target.value)}>
             {Object.entries(PLAN_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
+          </Select>
         </Field>
         {priced && (
           <Field label="Paid until" hint="Leave empty for one month from today.">
@@ -294,11 +295,11 @@ function LimitsDialog({ org, limits, planSupport, onClose, onDone }) {
         ))}
         {FEATURE_FIELDS.map(([key, label]) => (
           <Field key={key} label={label}>
-            <select value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} className={inputClass}>
+            <Select value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })}>
               <option value="">Plan default</option>
               <option value="true">On</option>
               <option value="false">Off</option>
-            </select>
+            </Select>
           </Field>
         ))}
       </div>
@@ -307,18 +308,18 @@ function LimitsDialog({ org, limits, planSupport, onClose, onDone }) {
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         {[['supportTickets', 'In-app requests'], ['supportChat', 'Live chat']].map(([key, label]) => (
           <Field key={key} label={label}>
-            <select value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} className={inputClass}>
+            <Select value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })}>
               <option value="">Plan default</option>
               <option value="true">On</option>
               <option value="false">Off</option>
-            </select>
+            </Select>
           </Field>
         ))}
         <Field label="Priority">
-          <select value={form.supportPriority} onChange={(e) => setForm({ ...form, supportPriority: e.target.value })} className={inputClass}>
+          <Select value={form.supportPriority} onChange={(e) => setForm({ ...form, supportPriority: e.target.value })}>
             <option value="">Plan default</option>
             {Object.entries(PRIORITY_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
+          </Select>
         </Field>
         <Field label="Reply target (hours)">
           <input
@@ -410,14 +411,13 @@ function CustomDealDialog({ org, onClose, onDone }) {
             />
           </Field>
           <Field label="Currency">
-            <select
+            <Select
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className={inputClass}
             >
               <option value="USD">USD ($)</option>
               <option value="INR">INR (₹)</option>
-            </select>
+            </Select>
           </Field>
         </div>
         <Field label="Valid until" hint="Optional. Leave empty for no end date.">

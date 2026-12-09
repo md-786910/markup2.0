@@ -3,6 +3,7 @@ import { getSiteNoticeApi, updateSiteNoticeApi } from '../services/adminService'
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { Button, Card, Field, PageHeader, inputClass } from '../components/common/ui';
 import { toast, toastError } from '../utils/toast';
+import Select from '../components/common/Select';
 
 // Same colours as the banner in the app (client SiteNoticeBanner)
 const LEVELS = [
@@ -98,9 +99,9 @@ export default function SiteNoticePage() {
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Type">
-                <select value={form.level} onChange={set('level')} className={inputClass}>
+                <Select value={form.level} onChange={set('level')}>
                   {LEVELS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                </select>
+                </Select>
               </Field>
               <label className="flex items-center gap-2 pt-7 text-body-sm text-gray-700">
                 <input type="checkbox" checked={form.dismissible} onChange={set('dismissible')} className="h-4 w-4 rounded border-gray-300 text-blue-600" />
