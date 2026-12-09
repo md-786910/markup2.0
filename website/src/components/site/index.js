@@ -5,6 +5,7 @@
 // section ("Start free trial"), alternate light / muted sections, a dark
 // CTABand just above the footer, real facts only.
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { TrialText } from '../../utils/livePlans';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { openCookieSettings } from '../CookieConsentManager';
 import { ICON_PATHS } from './iconPaths';
@@ -60,7 +61,6 @@ export const PRODUCT_LINKS = [
 ];
 // The site's own pages, after the Product menu
 export const NAV_LINKS = [
-  { label: 'Use cases', href: '/use-cases' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'About', href: '/about' },
   { label: 'Support', href: '/support' },
@@ -182,7 +182,7 @@ export function Hero({ eyebrow, title, lead, primary, secondary, note, visual })
             {primary ? <CTA href={primary.href} icon={primary.icon}>{primary.label}</CTA> : null}
             {secondary ? <CTA href={secondary.href} variant="secondary">{secondary.label}</CTA> : null}
           </div>
-          {note ? <p className="km-note">{note}</p> : null}
+          {note ? <p className="km-note"><TrialText text={note} /></p> : null}
         </div>
         <div className="km-hero-v">{visual}</div>
       </Container>
@@ -195,7 +195,7 @@ export function CTABand({ title, text, primary = TRIAL, secondary }) {
     <section className="km-sec dark km-cta">
       <Container narrow>
         <h2 className="km-h2">{title}</h2>
-        {text ? <p className="km-lead">{text}</p> : null}
+        {text ? <p className="km-lead"><TrialText text={text} /></p> : null}
         <div className="km-actions center">
           {primary ? <CTA href={primary.href}>{primary.label}</CTA> : null}
           {secondary ? <SmartLink className="kc-btn lg km-on-dark" href={secondary.href}>{secondary.label}</SmartLink> : null}

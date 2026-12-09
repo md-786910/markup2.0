@@ -1,4 +1,5 @@
 import React from 'react';
+import { TrialText } from '../../utils/livePlans';
 import { CTA, Container, Icon, SmartLink, TRIAL } from './index';
 
 // Website review page sections: the anatomy of a pin (hero), the pages you can
@@ -38,7 +39,7 @@ export function HeroAnatomy({ eyebrow, title, lead, secondary, note }) {
             <CTA href={TRIAL.href} icon="arrow">{TRIAL.label}</CTA>
             {secondary ? <SmartLink className="km-hb-link" href={secondary.href}>{secondary.label} <Icon name="arrow" size={16} stroke={2} /></SmartLink> : null}
           </div>
-          {note ? <p className="km-hb-note">{note}</p> : null}
+          {note ? <p className="km-hb-note"><TrialText text={note} /></p> : null}
         </div>
         <div className="wr-anatomy" role="img" aria-label="A pin on a client homepage with what it captures: the element, the device, a screenshot and its thread">
           <Browser>

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { TRIAL_NOTE } from '../data/pricing';
-import PlanCards from '../components/PlanCards';
+import { trialNote } from '../data/pricing';
+import PlanCards, { useTrialDays, usePlansData } from '../components/PlanCards';
 import { SiteLayout, Section, SectionHeader, FAQ as FaqBlock, CTABand, Icon, SmartLink } from '../components/site';
 
 
@@ -29,6 +29,45 @@ const COMPETITORS = [
   { name: 'Pastel', url: 'https://usepastel.com/plans', from: '$35/mo', includes: 'Pro: 2 users, 3 canvases', model: 'Flat, plus extra users', free: '1 user, 1 active canvas', trial: '14 days, no card', team10: '$239' },
   { name: 'ruttl', url: 'https://www.ruttl.com/pricing', from: '$18/user/mo', includes: 'Pro: unlimited projects', model: 'Per user', free: '1 project, 10 comments', trial: '—', team10: '$180' },
 ];
+// Live versions of the two tables, from /api/plans (admin prices, limits and feature switches)
+const COMPARE_IDS = ['free', 'starter', 'pro', 'enterprise'];
+const count = (n) => (n >= 999 ? 'Unlimited' : String(n));
+const storage = (mb) => (mb >= 1024 ? `${+(mb / 1024).toFixed(1)} GB` : `${mb} MB`);
+function liveFeatures(plans) {
+  const l = COMPARE_IDS.map((id) => plans[id]?.limits);
+  if (l.some((x) => !x)) return FEATURES;
+  const row = (label, fn) => [label, ...l.map(fn)];
+  return [
+    FEATURES[0],
+    row('Projects', (x) => count(x.maxProjects)),
+    row('Workspaces (one per client)', (x) => count(x.maxWorkspaces)),
+    row('Team members', (x) => count(x.maxMembers)),
+    row('Guests', (x) => count(x.maxGuests)),
+    row('Storage', (x) => storage(x.maxStorageMB)),
+    FEATURES[6],
+    row('Slack, Jira, Discord and Teams', (x) => !!x.hasIntegrations),
+    row('Activity log', (x) => !!x.hasActivityLogs),
+    row('Version history', (x) => !!x.hasVersionHistory),
+  ];
+}
+function liveKommently(plans, trialDays) {
+  const paid = Object.values(plans)
+    .filter((p) => p.enabled !== false && p.price > 0 && p.limits)
+    .sort((a, b) => a.price - b.price);
+  const first = paid[0];
+  if (!first) return COMPETITORS[0];
+  const team = paid.find((p) => p.limits.maxMembers >= 10);
+  const free = plans.free;
+  return {
+    ...COMPETITORS[0],
+    from: `$${first.price}/mo`,
+    includes: `${first.name}: ${count(first.limits.maxMembers)} members, ${count(first.limits.maxProjects)} projects`,
+    free: free && free.enabled !== false && free.limits ? `${count(free.limits.maxProjects)} projects` : 'No',
+    trial: `${trialDays} days, no card`,
+    team10: team ? `$${team.price}` : COMPETITORS[0].team10,
+  };
+}
+
 const COMPARE_ROWS = [
   ['from', 'Paid plans from'],
   ['includes', 'What that includes'],
@@ -46,6 +85,10 @@ const FAQ = [
 ];
 
 export default function PricingPage() {
+  const trialDays = useTrialDays();
+  const live = usePlansData();
+  const features = live ? liveFeatures(live.plans) : FEATURES;
+  const competitors = live ? [liveKommently(live.plans, trialDays), ...COMPETITORS.slice(1)] : COMPETITORS;
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -58,10 +101,10 @@ export default function PricingPage() {
           as="h1"
           eyebrow="Pricing"
           title="Simple pricing that grows with your reviews"
-          lead="Every new account starts with a 30-day Pro trial. No credit card, no setup fee, cancel any time."
+          lead={`Every new account starts with a ${trialDays}-day Pro trial. No credit card, no setup fee, cancel any time.`}
         />
         <PlanCards />
-        <p className="km-note km-center" style={{ marginTop: 24 }}>{TRIAL_NOTE}</p>
+        <p className="km-note km-center" style={{ marginTop: 24 }}>{trialNote(trialDays)}</p>
       </Section>
 
       {/* What changes by tier */}
@@ -80,7 +123,7 @@ export default function PricingPage() {
               </tr>
             </thead>
             <tbody>
-              {FEATURES.map(([feature, ...values]) => (
+              {features.map(([feature, ...values]) => (
                 <tr key={feature}>
                   <td>{feature}</td>
                   {values.map((value, index) => (
@@ -109,7 +152,7 @@ export default function PricingPage() {
             <thead>
               <tr>
                 <th scope="col"><span className="sr-only">Compare</span></th>
-                {COMPETITORS.map((c) => (
+                {competitors.map((c) => (
                   <th key={c.name} scope="col" style={c.url ? undefined : { background: 'var(--brand-50)', color: 'var(--brand-600)' }}>{c.name}</th>
                 ))}
               </tr>
@@ -118,7 +161,7 @@ export default function PricingPage() {
               {COMPARE_ROWS.map(([key, label]) => (
                 <tr key={key}>
                   <th scope="row" style={{ background: 'var(--surface)', fontWeight: 500, whiteSpace: 'normal' }}>{label}</th>
-                  {COMPETITORS.map((c) => (
+                  {competitors.map((c) => (
                     <td key={c.name} style={c.url ? undefined : { background: 'var(--brand-50)', color: 'var(--text)', fontWeight: 600 }}>{c[key]}</td>
                   ))}
                 </tr>
@@ -128,7 +171,7 @@ export default function PricingPage() {
         </div>
         <p className="km-note km-center" style={{ maxWidth: 820, margin: '16px auto 0' }}>
           Prices from each vendor&rsquo;s pricing page, checked in {COMPARED_ON}:{' '}
-          {COMPETITORS.filter((c) => c.url).map((c, i, list) => (
+          {competitors.filter((c) => c.url).map((c, i, list) => (
             <React.Fragment key={c.name}>
               <a href={c.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>{c.name}</a>
               {i < list.length - 1 ? ', ' : ''}
@@ -141,7 +184,7 @@ export default function PricingPage() {
 
       <FaqBlock
         title="Before you choose"
-        items={FAQ.map(([q, a]) => ({ q, a }))}
+        items={FAQ.map(([q, a]) => ({ q, a: a.replace('30-day', `${trialDays}-day`) }))}
       >
         <p className="km-note km-center" style={{ marginTop: 20 }}>
           Anything else? <SmartLink href="/support" className="kc-link">Ask us</SmartLink>.

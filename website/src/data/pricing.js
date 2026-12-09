@@ -50,7 +50,7 @@ export const CTA_BY_ID = {
   enterprise: 'Contact sales',
 };
 
-export const TRIAL_NOTE = '30-day free trial with all Pro features. No credit card.';
+export const trialNote = (days = 30) => `${days}-day free trial with all Pro features. No credit card.`;
 
 export const PLAN_COPY = {
   free: 'For trying the basics with a small team.',

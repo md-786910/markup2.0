@@ -1,5 +1,5 @@
-import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router-dom';
 import CookieConsentManager from './components/CookieConsentManager';
 import SEO from './components/SEO';
 import { SiteLayout, CTA } from './components/site';
@@ -19,6 +19,17 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const CookiePolicyPage = lazy(() => import('./pages/CookiePolicyPage'));
+
+// Open every new page at the top (links to #anchors and Back/Forward keep their position)
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  const navType = useNavigationType();
+  useEffect(() => {
+    if (hash || navType === 'POP') return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, hash, navType]);
+  return null;
+}
 
 function Page({ path, children }) {
   return (
@@ -54,6 +65,7 @@ function NotFoundPage() {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <CookieConsentManager />
       <Suspense fallback={<div className="min-h-screen bg-white" />}>
         <Routes>

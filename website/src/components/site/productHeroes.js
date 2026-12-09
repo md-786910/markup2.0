@@ -1,4 +1,5 @@
 import React from 'react';
+import { TrialText } from '../../utils/livePlans';
 import { CTA, Container, Icon, Logo, Shot, SmartLink, TRIAL } from './index';
 import { ProviderLogo } from './providerLogos';
 import { SHOTS } from './heroes';
@@ -31,7 +32,7 @@ function Copy({ eyebrow, title, lead, secondary, note, center, dark, big }) {
       <h1 className={big ? 'km-hs-h1' : 'km-hf-h1'}>{title}</h1>
       <p className="km-hb-lead">{lead}</p>
       <HeroActions secondary={secondary} center={center} />
-      {note ? <p className="km-hb-note">{note}</p> : null}
+      {note ? <p className="km-hb-note"><TrialText text={note} /></p> : null}
     </div>
   );
 }

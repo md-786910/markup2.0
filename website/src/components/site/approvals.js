@@ -1,4 +1,5 @@
 import React from 'react';
+import { TrialText } from '../../utils/livePlans';
 import { CTA, Container, Icon, SmartLink, TRIAL } from './index';
 
 // Approvals page sections: a project's status story (hero), projects sorted by
@@ -30,7 +31,7 @@ export function HeroStory({ eyebrow, title, lead, secondary, note }) {
             <CTA href={TRIAL.href} icon="arrow">{TRIAL.label}</CTA>
             {secondary ? <SmartLink className="km-hb-link" href={secondary.href}>{secondary.label} <Icon name="arrow" size={16} stroke={2} /></SmartLink> : null}
           </div>
-          {note ? <p className="km-hb-note">{note}</p> : null}
+          {note ? <p className="km-hb-note"><TrialText text={note} /></p> : null}
         </div>
         <div className="ap-story" role="img" aria-label="A project moving from Changes requested to Approved in its activity log">
           <div className="ap-card">

@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { PLANS as STATIC_PLANS, CTA_BY_ID, PLAN_COPY } from '../data/pricing';
 import { PricingCards, APP_URL } from './site';
+import { fetchPlans } from '../utils/livePlans';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+export { usePlansData, useTrialDays } from '../utils/livePlans';
 
 // Live plans from /api/plans (incl. admin overrides), static fallback until then
 function usePlans() {
   const [plans, setPlans] = useState(STATIC_PLANS);
   useEffect(() => {
     let alive = true;
-    fetch(`${API_URL}/api/plans`)
-      .then((response) => (response.ok ? response.json() : null))
+    fetchPlans()
       .then((data) => {
         if (!alive || !data?.planList) return;
         const livePlans = data.planList

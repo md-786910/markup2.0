@@ -1,4 +1,5 @@
 import React from 'react';
+import { TrialText } from '../../utils/livePlans';
 import { CTA, Container, Icon, Shot, SmartLink, TRIAL } from './index';
 import { ProviderLogo } from './providerLogos';
 
@@ -16,7 +17,7 @@ const PROVIDERS = ['Slack', 'Jira', 'Discord', 'Microsoft Teams'];
 function Trust({ center }) {
   return (
     <ul className={`km-hx-trust${center ? ' center' : ''}`}>
-      {TRUST.map((t) => <li key={t}><Icon name="check" size={16} stroke={2.4} />{t}</li>)}
+      {TRUST.map((t) => <li key={t}><Icon name="check" size={16} stroke={2.4} /><TrialText text={t} /></li>)}
     </ul>
   );
 }
@@ -134,7 +135,7 @@ export function HeroEditorial({
               <CTA href={TRIAL.href} icon="arrow">{TRIAL.label}</CTA>
               {secondary ? <SmartLink className="km-hb-link" href={secondary.href}>{secondary.label} <Icon name="arrow" size={16} stroke={2} /></SmartLink> : null}
             </div>
-            {note ? <p className="km-hb-note">{note}</p> : null}
+            {note ? <p className="km-hb-note"><TrialText text={note} /></p> : null}
             {worksWith ? <WorksWith /> : null}
           </div>
           <div className="km-hb-visual">
