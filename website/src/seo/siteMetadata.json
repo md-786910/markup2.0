@@ -115,7 +115,7 @@
     {
       "path": "/about",
       "title": "About Kommently | Visual Feedback Without the Chaos",
-      "description": "Why we built Kommently: feedback that stays on the work itself, reviews that need no install, and clients who review with a link.",
+      "description": "Why we built Kommently: feedback that stays on the work itself, reviews that need no install, and clear access for your team and clients.",
       "h1": "We make website feedback clear, fast and finished",
       "summary": "Kommently is a visual feedback tool for agencies, product teams and everyone who reviews websites, PDFs and images with their clients.",
       "changefreq": "monthly",
@@ -334,6 +334,236 @@
         {
           "name": "Teams",
           "path": "/teams"
+        }
+      ]
+    },
+    {
+      "path": "/compare",
+      "title": "Compare Kommently with Website Feedback Tools",
+      "description": "Kommently side by side with Pastel, Ruttl, BugHerd, Marker.io, Feedbucket, Webvizio, zipBoard and Atarim: setup, features and published prices.",
+      "h1": "Kommently compared with other website feedback tools",
+      "summary": "An honest side-by-side with the website feedback tools teams look at most: how reviewers get in, what you can review, and what it costs.",
+      "changefreq": "monthly",
+      "priority": 0.7,
+      "schema": [
+        "BreadcrumbList"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Compare",
+          "path": "/compare"
+        }
+      ]
+    },
+    {
+      "path": "/compare/pastel",
+      "title": "Kommently vs Pastel: Website Feedback Tool Comparison",
+      "description": "Kommently vs Pastel: how reviewers get in, PDFs, developer details, client access and published prices, with where each tool is the better fit.",
+      "h1": "Kommently vs Pastel",
+      "summary": "A side-by-side of Kommently and Pastel, checked on Pastel's own website, including where Pastel may suit you better.",
+      "changefreq": "monthly",
+      "priority": 0.6,
+      "schema": [
+        "BreadcrumbList"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Compare",
+          "path": "/compare"
+        },
+        {
+          "name": "Kommently vs Pastel",
+          "path": "/compare/pastel"
+        }
+      ]
+    },
+    {
+      "path": "/compare/ruttl",
+      "title": "Kommently vs Ruttl: Website Feedback Tool Comparison",
+      "description": "Kommently vs Ruttl: how reviewers get in, PDFs, developer details, client access and published prices, with where each tool is the better fit.",
+      "h1": "Kommently vs Ruttl",
+      "summary": "A side-by-side of Kommently and Ruttl, checked on Ruttl's own website, including where Ruttl may suit you better.",
+      "changefreq": "monthly",
+      "priority": 0.6,
+      "schema": [
+        "BreadcrumbList"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Compare",
+          "path": "/compare"
+        },
+        {
+          "name": "Kommently vs Ruttl",
+          "path": "/compare/ruttl"
+        }
+      ]
+    },
+    {
+      "path": "/compare/bugherd",
+      "title": "Kommently vs BugHerd: Website Feedback Tool Comparison",
+      "description": "Kommently vs BugHerd: how reviewers get in, PDFs, developer details, client access and published prices, with where each tool is the better fit.",
+      "h1": "Kommently vs BugHerd",
+      "summary": "A side-by-side of Kommently and BugHerd, checked on BugHerd's own website, including where BugHerd may suit you better.",
+      "changefreq": "monthly",
+      "priority": 0.6,
+      "schema": [
+        "BreadcrumbList"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Compare",
+          "path": "/compare"
+        },
+        {
+          "name": "Kommently vs BugHerd",
+          "path": "/compare/bugherd"
+        }
+      ]
+    },
+    {
+      "path": "/compare/marker-io",
+      "title": "Kommently vs Marker.io: Website Feedback Tool Comparison",
+      "description": "Kommently vs Marker.io: how reviewers get in, PDFs, developer details, client access and published prices, with where each tool is the better fit.",
+      "h1": "Kommently vs Marker.io",
+      "summary": "A side-by-side of Kommently and Marker.io, checked on Marker.io's own website, including where Marker.io may suit you better.",
+      "changefreq": "monthly",
+      "priority": 0.6,
+      "schema": [
+        "BreadcrumbList"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Compare",
+          "path": "/compare"
+        },
+        {
+          "name": "Kommently vs Marker.io",
+          "path": "/compare/marker-io"
+        }
+      ]
+    },
+    {
+      "path": "/compare/feedbucket",
+      "title": "Kommently vs Feedbucket: Website Feedback Tool Comparison",
+      "description": "Kommently vs Feedbucket: how reviewers get in, PDFs, developer details, client access and published prices, with where each tool is the better fit.",
+      "h1": "Kommently vs Feedbucket",
+      "summary": "A side-by-side of Kommently and Feedbucket, checked on Feedbucket's own website, including where Feedbucket may suit you better.",
+      "changefreq": "monthly",
+      "priority": 0.6,
+      "schema": [
+        "BreadcrumbList"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Compare",
+          "path": "/compare"
+        },
+        {
+          "name": "Kommently vs Feedbucket",
+          "path": "/compare/feedbucket"
+        }
+      ]
+    },
+    {
+      "path": "/compare/webvizio",
+      "title": "Kommently vs Webvizio: Website Feedback Tool Comparison",
+      "description": "Kommently vs Webvizio: how reviewers get in, PDFs, developer details, client access and published prices, with where each tool is the better fit.",
+      "h1": "Kommently vs Webvizio",
+      "summary": "A side-by-side of Kommently and Webvizio, checked on Webvizio's own website, including where Webvizio may suit you better.",
+      "changefreq": "monthly",
+      "priority": 0.6,
+      "schema": [
+        "BreadcrumbList"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Compare",
+          "path": "/compare"
+        },
+        {
+          "name": "Kommently vs Webvizio",
+          "path": "/compare/webvizio"
+        }
+      ]
+    },
+    {
+      "path": "/compare/zipboard",
+      "title": "Kommently vs zipBoard: Website Feedback Tool Comparison",
+      "description": "Kommently vs zipBoard: how reviewers get in, PDFs, developer details, client access and published prices, with where each tool is the better fit.",
+      "h1": "Kommently vs zipBoard",
+      "summary": "A side-by-side of Kommently and zipBoard, checked on zipBoard's own website, including where zipBoard may suit you better.",
+      "changefreq": "monthly",
+      "priority": 0.6,
+      "schema": [
+        "BreadcrumbList"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Compare",
+          "path": "/compare"
+        },
+        {
+          "name": "Kommently vs zipBoard",
+          "path": "/compare/zipboard"
+        }
+      ]
+    },
+    {
+      "path": "/compare/atarim",
+      "title": "Kommently vs Atarim: Website Feedback Tool Comparison",
+      "description": "Kommently vs Atarim: how reviewers get in, PDFs, developer details, client access and published prices, with where each tool is the better fit.",
+      "h1": "Kommently vs Atarim",
+      "summary": "A side-by-side of Kommently and Atarim, checked on Atarim's own website, including where Atarim may suit you better.",
+      "changefreq": "monthly",
+      "priority": 0.6,
+      "schema": [
+        "BreadcrumbList"
+      ],
+      "breadcrumbs": [
+        {
+          "name": "Home",
+          "path": "/"
+        },
+        {
+          "name": "Compare",
+          "path": "/compare"
+        },
+        {
+          "name": "Kommently vs Atarim",
+          "path": "/compare/atarim"
         }
       ]
     }

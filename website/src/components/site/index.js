@@ -63,6 +63,7 @@ export const PRODUCT_LINKS = [
 // The site's own pages, after the Product menu
 export const NAV_LINKS = [
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Compare', href: '/compare' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
   { label: 'Support', href: '/support' },
@@ -554,6 +555,7 @@ export function SiteFooter() {
             <Link to="/use-cases">Use cases</Link>
             <Link to="/about">About</Link>
             <Link to="/blog">Blog</Link>
+            <Link to="/compare">Compare</Link>
             <Link to="/support">Support</Link>
             <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
           </nav>

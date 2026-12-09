@@ -4,6 +4,7 @@ import CookieConsentManager from './components/CookieConsentManager';
 import SEO from './components/SEO';
 import { SiteLayout, CTA } from './components/site';
 import { getRouteSeo } from './seo/seoUtils';
+import { RIVALS } from './data/competitors';
 
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const CustomersPage = lazy(() => import('./pages/CustomersPage'));
@@ -19,6 +20,9 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 const CookiePolicyPage = lazy(() => import('./pages/CookiePolicyPage'));
+const comparePage = (name) => lazy(() => import('./pages/ComparePage').then((m) => ({ default: m[name] })));
+const CompareHubPage = comparePage('CompareHubPage');
+const CompetitorPage = comparePage('CompetitorPage');
 const blogPage = (name) => lazy(() => import('./pages/BlogPage').then((m) => ({ default: m[name] })));
 const BlogListPage = blogPage('BlogListPage');
 const BlogPostPage = blogPage('BlogPostPage');
@@ -86,6 +90,10 @@ function App() {
           <Route path="/privacy" element={<Page path="/privacy"><PrivacyPage /></Page>} />
           <Route path="/terms" element={<Page path="/terms"><TermsPage /></Page>} />
           <Route path="/cookie-policy" element={<Page path="/cookie-policy"><CookiePolicyPage /></Page>} />
+          <Route path="/compare" element={<Page path="/compare"><CompareHubPage /></Page>} />
+          {RIVALS.map((r) => (
+            <Route key={r.slug} path={`/compare/${r.slug}`} element={<Page path={`/compare/${r.slug}`}><CompetitorPage slug={r.slug} /></Page>} />
+          ))}
           {/* Blog: content from the API; each page sets its own SEO */}
           <Route path="/blog" element={<BlogListPage />} />
           <Route path="/blog/category/:slug" element={<BlogListPage kind="category" />} />
