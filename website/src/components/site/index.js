@@ -593,10 +593,10 @@ function Pop({ style, name = 'Dana Lee', tone = 'green', when = '12 min ago', te
   );
 }
 
-export function ProductMock({ kind = 'web', url = 'acme.com/pricing', comment }) {
+export function ProductMock({ kind = 'web', url = 'example.com/pricing', comment }) {
   if (kind === 'status') {
     const rows = [
-      ['review', 'acme.com redesign', '12 open · 18 resolved'],
+      ['review', 'example.com redesign', '12 open · 18 resolved'],
       ['changes', 'Pricing page v3', '5 open · 9 resolved'],
       ['approved', 'Brand guidelines.pdf', '0 open · 14 resolved'],
     ];

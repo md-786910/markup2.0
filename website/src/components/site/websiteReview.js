@@ -19,7 +19,7 @@ function Pin({ n, x, y, resolved }) {
 function Browser({ url, children, className = '' }) {
   return (
     <div className={`wr-browser ${className}`}>
-      <div className="wr-bar"><span className="km-dots"><i /><i /><i /></span><span className="km-url">{url}</span></div>
+      <div className="wr-bar"><span className="km-dots"><i /><i /><i /></span>{url ? <span className="km-url">{url}</span> : null}</div>
       <div className="wr-view">{children}</div>
     </div>
   );
@@ -41,7 +41,7 @@ export function HeroAnatomy({ eyebrow, title, lead, secondary, note }) {
           {note ? <p className="km-hb-note">{note}</p> : null}
         </div>
         <div className="wr-anatomy" role="img" aria-label="A pin on a client homepage with what it captures: the element, the device, a screenshot and its thread">
-          <Browser url="acme.com">
+          <Browser>
             <img src={IMG('desktop')} alt="" width="1440" height="900" />
             <Pin n={1} x={40} y={41.5} />
             <span className="wr-ring" style={{ left: '40%', top: '41.5%' }} aria-hidden="true" />
@@ -51,7 +51,7 @@ export function HeroAnatomy({ eyebrow, title, lead, secondary, note }) {
           <div className="wr-call c3"><span className="k">Screenshot</span><b>Attached automatically</b></div>
           <div className="wr-call c4">
             <span className="k">Thread</span>
-            <b>3 comments · assigned to Amir</b>
+            <b>3 comments · assigned to Dani</b>
             <span className="wr-tags"><span className="kc-st changes"><i />In progress</span><span className="kc-st danger"><i />Urgent</span></span>
           </div>
         </div>
@@ -62,9 +62,9 @@ export function HeroAnatomy({ eyebrow, title, lead, secondary, note }) {
 
 // The pages you can review: production, staging, behind a login
 const SURFACES = [
-  { icon: 'globe', label: 'Production', url: 'acme.com', text: 'Review the live site your customers see, exactly as it is today.' },
-  { icon: 'layers', label: 'Staging', url: 'staging.acme.com', text: 'Catch problems on the staging site before they ship.' },
-  { icon: 'lock', label: 'Behind a login', url: 'acme.com/account', text: 'Sign in inside the review and keep commenting on account pages.' },
+  { icon: 'globe', label: 'Production', url: 'example.com', text: 'Review the live site your customers see, exactly as it is today.' },
+  { icon: 'layers', label: 'Staging', url: 'staging.example.com', text: 'Catch problems on the staging site before they ship.' },
+  { icon: 'lock', label: 'Behind a login', url: 'example.com/account', text: 'Sign in inside the review and keep commenting on account pages.' },
 ];
 export function Surfaces() {
   return (
@@ -113,7 +113,7 @@ export function Devices() {
         </div>
         <div className="wr-devices" role="img" aria-label="The same client page at desktop, tablet and mobile width with different pins on each">
           <figure className="wr-dev desk">
-            <Browser url="acme.com"><img src={IMG('desktop')} alt="" width="1440" height="900" /><Pin n={1} x={40} y={41.5} /><Pin n={2} x={24.5} y={65} /></Browser>
+            <Browser><img src={IMG('desktop')} alt="" width="1440" height="900" /><Pin n={1} x={40} y={41.5} /><Pin n={2} x={24.5} y={65} /></Browser>
             <figcaption><Icon name="monitor" size={16} />Desktop · 1440<span>2 pins</span></figcaption>
           </figure>
           <figure className="wr-dev tab">

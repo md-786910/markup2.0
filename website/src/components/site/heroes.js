@@ -36,7 +36,7 @@ function SlackToast() {
     <div className="km-hx-card km-hx-toast" aria-hidden="true">
       <ProviderLogo name="Slack" size={30} />
       <div>
-        <b>New pin #2 on acme.com redesign</b>
+        <b>New pin #2 on example.com redesign</b>
         <small>Sent to #design-reviews</small>
       </div>
     </div>
@@ -49,7 +49,6 @@ function Stage({ wide }) {
       <Shot
         src="/images/product/hero-review.webp"
         alt="The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, comments and a mention"
-        url="app.kommently.app/project/acme-redesign"
         eager
       />
       <SlackToast />
@@ -85,9 +84,9 @@ export function HeroCentered() {
 
 // Real product screens (captured at 2x from the client app with sample data)
 export const SHOTS = {
-  review: { src: '/images/product/hero-review.webp', url: 'app.kommently.app/project/acme-redesign', alt: 'The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments' },
-  board: { src: '/images/product/app-board.webp', url: 'app.kommently.app/project/acme-redesign', alt: 'The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees' },
-  projects: { src: '/images/product/app-projects.webp', url: 'app.kommently.app/dashboard', alt: 'The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type' },
+  review: { src: '/images/product/hero-review.webp', alt: 'The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments' },
+  board: { src: '/images/product/app-board.webp', alt: 'The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees' },
+  projects: { src: '/images/product/app-projects.webp', alt: 'The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type' },
 };
 
 // The Slack message that floats on the hero screenshot
@@ -98,7 +97,7 @@ export function SlackCard() {
         <ProviderLogo name="Slack" size={30} />
         <div><b>#design-reviews</b><small>Kommently · just now</small></div>
       </div>
-      <p><b>New pin #2</b> on acme.com redesign</p>
+      <p><b>New pin #2</b> on example.com redesign</p>
       <p className="q">&ldquo;Can the button say what happens next?&rdquo;</p>
       <span className="km-hb-float-btn">Open in Kommently</span>
     </div>

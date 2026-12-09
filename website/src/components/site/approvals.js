@@ -7,15 +7,15 @@ import { CTA, Container, Icon, SmartLink, TRIAL } from './index';
 // status to approved"), and deadlines that close feedback with a 24 h reminder.
 // Styles: styles/approvals.css.
 
-const AV_TONES = { SA: '', DL: 'green', AK: 'amber', PS: 'rose' };
+const AV_TONES = { AD: '', DL: 'green', DR: 'amber', PS: 'rose' };
 const Av = ({ i }) => <span className={`kc-av ${AV_TONES[i] || ''}`}>{i}</span>;
 const Badge = ({ tone, children }) => <span className={`kc-st ${tone}`}><i />{children}</span>;
 
 const STORY = [
   { who: 'DL', name: 'Dana Lee', what: 'changed status to', tag: ['changes', 'Changes requested'], when: 'Mon 10:12' },
-  { who: 'AK', name: 'Amir Khan', what: 'resolved Pin #3, Pin #5 and Pin #8', when: 'Tue 16:40', icon: 'check' },
+  { who: 'DR', name: 'Dani Rojas', what: 'resolved Pin #3, Pin #5 and Pin #8', when: 'Tue 16:40', icon: 'check' },
   { who: 'DL', name: 'Dana Lee', what: 'changed status to', tag: ['review', 'In review'], when: 'Wed 09:05' },
-  { who: 'SA', name: 'Sohail Amir', what: 'changed status to', tag: ['approved', 'Approved'], when: 'Today 11:30' },
+  { who: 'AD', name: 'Adelina', what: 'changed status to', tag: ['approved', 'Approved'], when: 'Today 11:30' },
 ];
 
 export function HeroStory({ eyebrow, title, lead, secondary, note }) {
@@ -36,11 +36,11 @@ export function HeroStory({ eyebrow, title, lead, secondary, note }) {
           <div className="ap-card">
             <div className="ap-card-top">
               <span className="ap-card-ico"><Icon name="globe" size={18} /></span>
-              <div><b>acme.com redesign</b><small>Acme Studio</small></div>
+              <div><b>example.com redesign</b><small>Furniture</small></div>
               <Badge tone="approved">Approved</Badge>
             </div>
             <div className="ap-meter"><i style={{ width: '100%' }} /></div>
-            <div className="ap-card-foot"><span>0 open · 18 resolved</span><span className="kc-avs">{['SA', 'DL', 'AK'].map((x) => <Av key={x} i={x} />)}</span></div>
+            <div className="ap-card-foot"><span>0 open · 18 resolved</span><span className="kc-avs">{['AD', 'DL', 'DR'].map((x) => <Av key={x} i={x} />)}</span></div>
           </div>
           <div className="ap-log">
             <div className="ap-log-h"><Icon name="activity" size={15} />Activity</div>
@@ -60,9 +60,9 @@ export function HeroStory({ eyebrow, title, lead, secondary, note }) {
 }
 
 const COLUMNS = [
-  { tone: 'review', label: 'In review', note: 'Reviewers are dropping pins and replying.', cards: [['acme.com redesign', '12 open · 18 resolved', 60, ['SA', 'DL', 'AK']], ['Checkout flow', '8 open · 2 resolved', 20, ['AK', 'PS']]] },
+  { tone: 'review', label: 'In review', note: 'Reviewers are dropping pins and replying.', cards: [['example.com redesign', '12 open · 18 resolved', 60, ['AD', 'DL', 'DR']], ['Checkout flow', '8 open · 2 resolved', 20, ['DR', 'PS']]] },
   { tone: 'changes', label: 'Changes requested', note: 'Pins are open and someone has work to do.', cards: [['Spring campaign landing', '5 open · 9 resolved', 64, ['DL', 'PS']]] },
-  { tone: 'approved', label: 'Approved', note: 'Signed off. New feedback puts it back in review.', cards: [['Brand guidelines.pdf', '0 open · 14 resolved', 100, ['SA', 'PS']], ['Showroom finder', '0 open · 22 resolved', 100, ['AK']]] },
+  { tone: 'approved', label: 'Approved', note: 'Signed off. New feedback puts it back in review.', cards: [['Brand guidelines.pdf', '0 open · 14 resolved', 100, ['AD', 'PS']], ['Showroom finder', '0 open · 22 resolved', 100, ['DR']]] },
 ];
 
 export function StatusColumns() {
@@ -111,7 +111,7 @@ export function Deadlines({ tone = 'light' }) {
         </div>
         <div className="ap-dl-v" role="img" aria-label="A feedback deadline with its reminder and the closed state">
           <div className="ap-dl-card">
-            <div className="ap-dl-h"><Icon name="calendar" size={18} /><div><b>Feedback closes</b><small>acme.com redesign</small></div></div>
+            <div className="ap-dl-h"><Icon name="calendar" size={18} /><div><b>Feedback closes</b><small>example.com redesign</small></div></div>
             <div className="ap-dl-date">Fri, Nov 14 · 18:00</div>
             <div className="ap-dl-steps">
               <div className="done"><span><Icon name="check" size={12} stroke={3} /></span><p><b>Reminder sent</b><small>24 hours before, to 6 reviewers</small></p></div>
@@ -119,7 +119,7 @@ export function Deadlines({ tone = 'light' }) {
               <div><span /><p><b>Feedback closed</b><small>Only managers can still comment</small></p></div>
             </div>
           </div>
-          <div className="ap-dl-toast"><Icon name="mail" size={16} /><span><b>Reminder:</b> feedback on acme.com redesign closes tomorrow</span></div>
+          <div className="ap-dl-toast"><Icon name="mail" size={16} /><span><b>Reminder:</b> feedback on example.com redesign closes tomorrow</span></div>
         </div>
       </Container>
     </section>

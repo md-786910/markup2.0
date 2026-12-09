@@ -1829,6 +1829,10 @@ a.kc-card {
   display: block;
 }
 
+.km-dots i:nth-child(1) { background: #ff5f57; }
+.km-dots i:nth-child(2) { background: #febc2e; }
+.km-dots i:nth-child(3) { background: #28c840; }
+
 .km-url {
   background: var(--surface);
   border: 1px solid var(--border);

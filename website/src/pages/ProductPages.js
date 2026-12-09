@@ -80,7 +80,7 @@ export function DocumentReviewPage() {
         secondary={PRICING}
         note={NOTE}
         files={[
-          { name: 'acme.com home.jpg', meta: 'Image · 1440 × 1100', kind: 'img', pins: 4 },
+          { name: 'example.com home.jpg', meta: 'Image · 1440 × 1100', kind: 'img', pins: 4 },
           { name: 'Lookbook 2026.pdf', meta: 'PDF · 24 pages', kind: 'pdf', pins: 9 },
           { name: 'Brand guidelines.pdf', meta: 'PDF · 12 pages', kind: 'pdf', pins: 3 },
         ]}

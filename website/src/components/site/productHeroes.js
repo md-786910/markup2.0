@@ -53,7 +53,7 @@ export function HeroStage({ shot = SHOTS.review, ...copy }) {
           <div className="km-hx-card km-hs-ctx" aria-hidden="true">
             <b>Pin #1 · technical details</b>
             <dl>
-              <dt>Page</dt><dd>acme.com/</dd>
+              <dt>Page</dt><dd>example.com/</dd>
               <dt>Device</dt><dd>Desktop · 1440 × 900</dd>
               <dt>Element</dt><dd>h1.hero-title</dd>
               <dt>Screenshot</dt><dd>Attached</dd>
@@ -140,8 +140,8 @@ export function HeroHub({ events = [], ...copy }) {
 }
 
 // Teams and clients: headline left, a bento of workspace, access, link and team tiles
-const WORKSPACES = [['A', 'Acme Studio', '7 projects', 'blue'], ['N', 'Northwind Foods', '3 projects', 'green'], ['H', 'Helio Labs', '2 projects', 'amber']];
-const ACCESS = [['DL', 'Dana Lee', 'Can manage', ''], ['AK', 'Amir Khan', 'Can comment', 'amber'], ['CL', 'Client (guest)', 'Can view', 'slate']];
+const WORKSPACES = [['F', 'Furniture', '7 projects', 'blue'], ['N', 'Northwind Foods', '3 projects', 'green'], ['H', 'Helio Labs', '2 projects', 'amber']];
+const ACCESS = [['DL', 'Dana Lee', 'Can manage', ''], ['DR', 'Dani Rojas', 'Can comment', 'amber'], ['CL', 'Client (guest)', 'Can view', 'slate']];
 
 export function HeroBento(copy) {
   return (
@@ -160,7 +160,7 @@ export function HeroBento(copy) {
             ))}
           </div>
           <div className="km-hn-tile access">
-            <div className="km-hx-card-h">Access to Acme Studio</div>
+            <div className="km-hx-card-h">Access to Furniture</div>
             {ACCESS.map(([ini, n, lvl, t]) => (
               <div key={n} className="km-hn-row">
                 <span className={`kc-av ${t}`}>{ini}</span><b>{n}</b><span className="km-hn-lvl">{lvl}</span>
@@ -178,7 +178,7 @@ export function HeroBento(copy) {
           <div className="km-hn-tile team">
             <div className="km-hn-big">Members and guests</div>
             <div className="km-hn-avs">
-              {['SA', 'DL', 'AK', 'PS', 'MR'].map((x, i) => <span key={x} className={`kc-av ${['', 'green', 'amber', 'rose', 'slate'][i]}`}>{x}</span>)}
+              {['AD', 'DL', 'DR', 'PS', 'MR'].map((x, i) => <span key={x} className={`kc-av ${['', 'green', 'amber', 'rose', 'slate'][i]}`}>{x}</span>)}
               <span className="more">+12</span>
             </div>
             <small>2 pending invites</small>

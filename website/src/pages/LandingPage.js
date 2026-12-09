@@ -78,7 +78,7 @@ export default function LandingPage() {
               <Icon name="layers" size={16} stroke={2.4} />
             </span>
             <div className="km-split-widget-text">
-              <b>Acme Studio</b>
+              <b>Furniture</b>
               <small>3 active projects · 18 resolved</small>
             </div>
           </>
