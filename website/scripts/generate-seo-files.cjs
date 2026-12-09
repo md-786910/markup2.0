@@ -22,8 +22,12 @@ ${metadata.routes.map((route) => `  <url>
 </urlset>
 `;
 
+// With indexing off, crawling stays allowed on purpose: every page then carries
+// `noindex`, and search engines must be able to fetch a page to see that and drop
+// it from their results. `Disallow: /` would keep already-indexed pages listed.
+// No sitemap is advertised.
 const robots = !indexingAllowed ? `User-agent: *
-Disallow: /
+Allow: /
 ` : `User-agent: *
 Allow: /
 ${metadata.blockedPaths.map((blockedPath) => `Disallow: ${blockedPath}`).join('\n')}
