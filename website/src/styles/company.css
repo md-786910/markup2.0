@@ -346,8 +346,7 @@
 .km .km-cp-card p { margin: 10px 0 0; font: 400 15px/24px var(--font-sans); color: var(--text-secondary); }
 
 .km-cp-other { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.km .km-cp-tools { margin-top: 16px; font-weight: 500; }
-.km .km-cp-tools a { color: var(--brand-600); }
+.km .km-cp-tools { margin-top: 16px; font-weight: 500; color: var(--slate-700); }
 
 .km-cp-choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .km-cp-choose-card { padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-2xl); background: var(--surface); }

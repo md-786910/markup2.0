@@ -282,11 +282,7 @@ export function CompareHubPage() {
               <div key={g.title} className="km-co-principle">
                 <h3>{g.title}</h3>
                 <p>{g.text}</p>
-                <p className="km-cp-tools">
-                  {g.tools.map(([name, url], i) => (
-                    <React.Fragment key={name}>{i ? ' · ' : ''}<a href={url} target="_blank" rel="noopener noreferrer">{name}</a></React.Fragment>
-                  ))}
-                </p>
+                <p className="km-cp-tools">{g.tools.map(([name]) => name).join(' · ')}</p>
               </div>
             ))}
           </div>
