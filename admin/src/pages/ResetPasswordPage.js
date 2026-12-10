@@ -32,12 +32,15 @@ export default function ResetPasswordPage() {
 
   if (done) {
     return (
-      <AuthShell title={isInvite ? 'Your admin account is ready' : 'Password changed'} footer={<Link to="/login" className="kc-link">Sign in</Link>}>
-        <p className="kc-auth-text">
-          {isInvite
-            ? 'Sign in with your email and new password. You will then turn on two-step sign-in with an authenticator app.'
-            : 'Your new password is set and every other session is signed out. Sign in with it now.'}
-        </p>
+      <AuthShell title={isInvite ? 'Your admin account is ready' : 'Password changed'}>
+        <div className="kc-auth-stack">
+          <p className="kc-auth-text">
+            {isInvite
+              ? 'Sign in with your email and new password. You will then turn on two-step sign-in with an authenticator app.'
+              : 'Your new password is set and every other session is signed out. Sign in with it now.'}
+          </p>
+          <Link to="/login" className="kc-btn pri block">Sign in</Link>
+        </div>
       </AuthShell>
     );
   }

@@ -950,7 +950,7 @@ export default function PinListSidebar({
                     >
                       <span className="pin">
                         <span className={`kr-pin sm ${resolved ? 'ok' : ''}`}>
-                          {resolved ? <Icon name="check" size={11} stroke={3} /> : (pin.pinNumber || (idx + 1))}
+                          {pin.pinNumber || (idx + 1)}
                         </span>
                       </span>
 

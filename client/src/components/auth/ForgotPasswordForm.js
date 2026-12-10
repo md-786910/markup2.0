@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { forgotPasswordApi } from '../../services/authService';
 import { AuthHeading } from '../layout/AuthLayout';
 import { Banner, Button, Field, Icon, Input } from '../kc';
-import { SITE_URL } from '../../config/site';
 
 export default function ForgotPasswordForm() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -45,7 +45,7 @@ export default function ForgotPasswordForm() {
           <Input id="forgot-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="you@example.com" />
         </Field>
         <div className="kc-onb-actions">
-          <Button type="button" variant="secondary" size="lg" disabled={loading} onClick={() => { window.location.href = SITE_URL; }}>
+          <Button type="button" variant="secondary" size="lg" disabled={loading} onClick={() => navigate('/login')}>
             Back
           </Button>
           <Button type="submit" variant="primary" size="lg" className="grow" loading={loading}>

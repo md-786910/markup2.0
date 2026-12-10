@@ -88,7 +88,7 @@
 .kc-auth .kc-pass button:hover { color: var(--slate-700); }
 
 /* Buttons and links */
-.kc-auth .kc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--radius-md); font: 500 14px var(--font-sans); white-space: nowrap; transition: background .15s; cursor: pointer; }
+.kc-auth .kc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--radius-md); font: 500 14px var(--font-sans); white-space: nowrap; text-decoration: none; transition: background .15s; cursor: pointer; }
 .kc-auth .kc-btn.block { width: 100%; }
 .kc-auth .kc-btn.pri { background: var(--brand-600); color: var(--on-brand); }
 .kc-auth .kc-btn.pri:hover { background: var(--brand-700); }

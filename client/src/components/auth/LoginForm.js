@@ -77,7 +77,7 @@ export default function LoginForm() {
       </div>
 
       <p className="kc-auth-alt">
-        Don&apos;t have an account? <Link to="/onboarding" className="kc-link">Start free trial</Link>
+        Don&apos;t have an account? <Link to="/onboarding" state={{ from: 'login' }} className="kc-link">Start free trial</Link>
       </p>
     </>
   );

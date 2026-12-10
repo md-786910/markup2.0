@@ -816,7 +816,7 @@ export default function GuestProjectPage() {
                         >
                           <span className="pin">
                             <span className={`kr-pin sm ${resolved ? 'ok' : ''}`}>
-                              {resolved ? <Icon name="check" size={11} stroke={3} /> : pin.pinNumber}
+                              {pin.pinNumber}
                             </span>
                           </span>
                           <span className="hd">

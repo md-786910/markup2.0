@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Link, useNavigate, Navigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { updateOrganizationApi, uploadAvatarApi, validateEmailApi, sendOtpApi, verifyOtpApi } from '../services/authService';
 import { getPublicPlansApi, createCheckoutSessionApi, verifyPaymentApi, upgradePlanApi, getBillingConfigApi } from '../services/billingService';
@@ -47,6 +47,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export default function OnboardingPage() {
   const { user, signup, updateUser } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const logoRef = useRef(null);
   const avatarRef = useRef(null);
   // The account (and organization) exist once signup succeeded: a retry after
@@ -170,6 +171,8 @@ export default function OnboardingPage() {
   const handleBack = () => {
     if (step > 0) {
       setStep(step - 1);
+    } else if (location.state?.from === 'login') {
+      navigate('/login');
     } else {
       window.location.href = SITE_URL;
     }
