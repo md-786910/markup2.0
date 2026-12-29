@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { PageHeader, Button, Card } from '../components/common/ui';
+import { PageHeader, Button, Card, StatGroup } from '../components/common/ui';
 import StatCard from '../components/common/StatCard';
 import DataTable from '../components/common/DataTable';
 import Pagination from '../components/common/Pagination';
 import FilterDropdown from '../components/common/FilterDropdown';
 import LoadingSpinner from '../components/common/LoadingSpinner';
-import { PlanBadge, InvoiceStatusBadge } from '../components/common/StatusBadge';
+import { PlanBadge, InvoiceStatusBadge, Pill } from '../components/common/StatusBadge';
 import { getRevenueApi, getInvoicesApi, exportInvoicesApi } from '../services/adminService';
 import { formatDate, formatMoney, formatUsd, relativeDays, timeAgo } from '../utils/formatters';
 import { toastError } from '../utils/toast';
@@ -150,13 +150,13 @@ export default function RevenuePage() {
     {
       key: 'date',
       label: 'Date',
-      render: (row) => <span className="text-caption text-gray-600">{formatDate(row.createdAt)}</span>,
+      render: (row) => <span className="whitespace-nowrap">{formatDate(row.createdAt)}</span>,
     },
     {
       key: 'paidAt',
       label: 'Paid / due',
       render: (row) => (
-        <span className="text-caption text-gray-500">
+        <span className="whitespace-nowrap">
           {row.paidAt ? formatDate(row.paidAt) : row.dueAt ? relativeDays(row.dueAt) : '—'}
         </span>
       ),
@@ -164,7 +164,7 @@ export default function RevenuePage() {
   ];
 
   return (
-    <div className="animate-fade-in space-y-6">
+    <div className="animate-fade-in">
       <PageHeader
         title="Revenue"
         description="Monthly recurring revenue, upcoming renewals, unpaid invoices and accounting exports"
@@ -179,7 +179,7 @@ export default function RevenuePage() {
       />
 
       {/* Primary KPI Grid */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <StatGroup className="grid-cols-2 lg:grid-cols-4">
         <StatCard
           label="Monthly revenue (USD)"
           value={formatUsd(kpis.totalUsdMrr || 0)}
@@ -202,9 +202,9 @@ export default function RevenuePage() {
           hint={`${kpis.churnedMrr30d?.count || 0} ended ${kpis.churnedMrr30d?.count === 1 ? 'subscription' : 'subscriptions'}`}
           tone={kpis.churnedMrr30d?.usd > 0 ? 'warn' : 'default'}
         />
-      </div>
+      </StatGroup>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
         {/* Upcoming Renewals */}
         <Card
           title="Renewals in the next 14 days"
@@ -219,10 +219,10 @@ export default function RevenuePage() {
                 <Link
                   key={org._id}
                   to={`/organizations/${org._id}?tab=billing`}
-                  className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-gray-50"
+                  className="flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-gray-50"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-gray-900">{org.name}</p>
+                    <p className="truncate text-body-sm font-medium text-gray-900">{org.name}</p>
                     <p className="truncate text-caption text-gray-500">
                       Owner: {org.owner?.email || '—'} · Renews {relativeDays(org.subscription?.currentPeriodEnd)}
                     </p>
@@ -230,9 +230,9 @@ export default function RevenuePage() {
                   <div className="flex shrink-0 items-center gap-2">
                     <PlanBadge plan={org.plan} />
                     {org.deal?.price != null && (
-                      <span className="rounded bg-purple-50 px-2 py-0.5 text-caption font-semibold text-purple-700">
+                      <Pill tone="blue">
                         Deal: {org.deal.currency === 'INR' ? '₹' : '$'}{org.deal.price}
-                      </span>
+                      </Pill>
                     )}
                   </div>
                 </Link>
@@ -255,16 +255,16 @@ export default function RevenuePage() {
                 <Link
                   key={inv._id}
                   to={inv.organization?._id ? `/organizations/${inv.organization._id}?tab=billing` : '/revenue'}
-                  className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-gray-50"
+                  className="flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-gray-50"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-gray-900">{inv.organization?.name || 'Deleted organization'}</p>
+                    <p className="truncate text-body-sm font-medium text-gray-900">{inv.organization?.name || 'Deleted organization'}</p>
                     <p className="truncate text-caption text-gray-500">
                       Due {inv.dueAt ? relativeDays(inv.dueAt) : 'soon'} · {inv.provider || 'Gateway'}
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
-                    <span className="font-semibold text-gray-900">{formatMoney(inv.amount, inv.currency)}</span>
+                    <span className="text-body-sm font-medium tabular-nums text-gray-900">{formatMoney(inv.amount, inv.currency)}</span>
                     <InvoiceStatusBadge status={inv.status} />
                   </div>
                 </Link>
@@ -272,9 +272,7 @@ export default function RevenuePage() {
             </div>
           )}
         </Card>
-      </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
         {/* Recent Transactions & Refunds */}
         <Card
           title="Recent payments and refunds"
@@ -286,26 +284,26 @@ export default function RevenuePage() {
           ) : (
           <div className="divide-y divide-gray-100 max-h-80 overflow-y-auto">
             {refunds.map((inv) => (
-              <div key={inv._id} className="flex items-center justify-between px-5 py-3 text-caption">
+              <div key={inv._id} className="flex items-center justify-between gap-3 px-5 py-3 text-body-sm">
                 <div>
                   <span className="font-medium text-gray-900">{inv.organization?.name || 'Deleted organization'}</span>
-                  <p className="text-gray-400">Refunded {timeAgo(inv.refundedAt || inv.updatedAt)}</p>
+                  <p className="text-caption text-gray-500">Refunded {timeAgo(inv.refundedAt || inv.updatedAt)}</p>
                 </div>
-                <div className="text-right">
-                  <span className="font-semibold text-red-600">-{formatMoney(inv.refundAmount || inv.amount, inv.currency)}</span>
+                <div className="flex shrink-0 items-center gap-2">
+                  <span className="font-medium tabular-nums text-red-600">-{formatMoney(inv.refundAmount || inv.amount, inv.currency)}</span>
                   <InvoiceStatusBadge status="refunded" />
                 </div>
               </div>
             ))}
             {payments.slice(0, 10).map((inv) => (
-              <div key={inv._id} className="flex items-center justify-between px-5 py-3 text-caption">
+              <div key={inv._id} className="flex items-center justify-between gap-3 px-5 py-3 text-body-sm">
                 <div>
                   <span className="font-medium text-gray-900">{inv.organization?.name || 'Deleted organization'}</span>
-                  <p className="text-gray-400">Paid {timeAgo(inv.paidAt || inv.createdAt)}</p>
+                  <p className="text-caption text-gray-500">Paid {timeAgo(inv.paidAt || inv.createdAt)}</p>
                 </div>
                 <div className="text-right">
-                  <span className="font-semibold text-emerald-600">+{formatMoney(inv.amount, inv.currency)}</span>
-                  <p className="font-mono text-caption text-gray-400">{inv.invoiceNumber}</p>
+                  <span className="font-medium tabular-nums text-emerald-700">+{formatMoney(inv.amount, inv.currency)}</span>
+                  <p className="font-mono text-caption text-gray-500">{inv.invoiceNumber}</p>
                 </div>
               </div>
             ))}
@@ -327,11 +325,11 @@ export default function RevenuePage() {
                 <Link
                   key={org._id}
                   to={`/organizations/${org._id}?tab=billing`}
-                  className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-gray-50"
+                  className="flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-gray-50"
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-gray-900">{org.name}</p>
-                    <p className="truncate text-caption text-amber-600">
+                    <p className="truncate text-body-sm font-medium text-gray-900">{org.name}</p>
+                    <p className="truncate text-caption text-amber-700">
                       Ends {formatDate(org.subscription?.currentPeriodEnd)} ({relativeDays(org.subscription?.currentPeriodEnd)})
                     </p>
                   </div>
@@ -344,11 +342,11 @@ export default function RevenuePage() {
       </div>
 
       {/* Invoice Records Table & Filtering */}
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 p-4">
+      <div className="mt-6 rounded-xl border border-gray-200 bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 py-4">
           <div>
             <h2 className="text-body font-semibold text-gray-900">All invoices</h2>
-            <p className="text-caption text-gray-500">{invoiceTotal} invoice records</p>
+            <p className="mt-0.5 text-body-sm text-gray-500">{invoiceTotal} invoice records</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <FilterDropdown

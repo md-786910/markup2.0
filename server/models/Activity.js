@@ -63,6 +63,10 @@ const activitySchema = new Schema({
       'blog.post_created', 'blog.post_updated', 'blog.post_status_changed', 'blog.post_deleted',
       'blog.category_saved', 'blog.category_deleted', 'blog.tag_saved', 'blog.tag_deleted',
       'blog.author_saved', 'blog.author_deleted', 'blog.media_uploaded', 'blog.media_deleted',
+      // Admin panel: landing pages of the website (organization is null)
+      'site_page.updated',
+      // Admin panel: texts of the emails (organization is null)
+      'email.updated',
     ],
     required: true,
   },

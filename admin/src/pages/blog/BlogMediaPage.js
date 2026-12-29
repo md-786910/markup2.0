@@ -97,13 +97,13 @@ export default function BlogMediaPage() {
         ) : data.items.length === 0 ? (
           <EmptyState title={data.failed ? 'Could not load the media library' : 'No images yet'} description={data.failed ? 'Reload the page to try again.' : 'Upload images here or while writing a post.'} />
         ) : (
-          <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
             {data.items.map((m) => (
               <button key={m._id} type="button" onClick={() => { setSelected(m); setAlt(m.alt || ''); }}
-                className="overflow-hidden rounded-lg border border-gray-200 text-left hover:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30">
+                className="overflow-hidden rounded-lg border border-gray-200 text-left transition-colors hover:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30">
                 <img src={m.thumbUrl} alt={m.alt} loading="lazy" className="aspect-[4/3] w-full bg-gray-50 object-cover" />
-                <span className="block truncate px-2 pt-1.5 text-caption font-medium text-gray-800">{m.alt || <span className="text-amber-600">No alt text</span>}</span>
-                <span className="block truncate px-2 pb-1.5 text-caption text-gray-500">{m.width && m.height ? `${m.width}×${m.height} · ` : ''}{kb(m.size)}</span>
+                <span className="block truncate border-t border-gray-100 px-3 pt-2.5 text-body-sm font-medium text-gray-900">{m.alt || <span className="text-amber-700">No alt text</span>}</span>
+                <span className="block truncate px-3 pb-2.5 pt-0.5 text-caption text-gray-500">{m.width && m.height ? `${m.width}×${m.height} · ` : ''}{kb(m.size)}</span>
               </button>
             ))}
           </div>

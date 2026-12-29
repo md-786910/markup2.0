@@ -32,6 +32,10 @@ export default {
     const requestUrl = new URL(request.url);
     const targetUrl = requestUrl.searchParams.get('url');
 
+    if (request.headers.get('service-worker')) {
+      return new Response('Not supported', { status: 403, headers: corsHeaders });
+    }
+
     if (!targetUrl) {
       return new Response('Missing ?url= parameter', { status: 400, headers: corsHeaders });
     }
@@ -83,6 +87,8 @@ export default {
       headers.delete('content-encoding');
       headers.delete('transfer-encoding');
       headers.delete('content-length');
+      // One site must not set cookies or browser rules for the relay's own address
+      ['set-cookie', 'service-worker-allowed', 'clear-site-data', 'nel', 'report-to', 'reporting-endpoints', 'alt-svc'].forEach((h) => headers.delete(h));
 
       // --- CORS ---
       headers.set('Access-Control-Allow-Origin', '*');

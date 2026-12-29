@@ -4,16 +4,22 @@ import { useAuth } from '../../hooks/useAuth';
 import { Link, useNavigate, useSearchParams, Navigate } from 'react-router-dom';
 import { getInvitationApi } from '../../services/invitationService';
 import { rememberWorkspace } from '../../contexts/WorkspaceContext';
+import { fill, useAuthContent } from '../../content/authContent';
+import { IS_PREVIEW } from '../../content/preview';
 import { AuthHeading } from '../layout/AuthLayout';
 import { Banner, Button, Field, Icon, Input } from '../kc';
 
+// The admin preview has no invitation of its own
+const SAMPLE = { invitedBy: 'Dana Lee', projectName: 'Furniture', email: '' };
+
 export default function SignupForm() {
+  const { invite: c, under: l } = useAuthContent('app-invite');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [invitation, setInvitation] = useState(null);
+  const [invitation, setInvitation] = useState(IS_PREVIEW ? SAMPLE : null);
   const [inviteLoading, setInviteLoading] = useState(false);
   const [inviteError, setInviteError] = useState('');
   const { signup } = useAuth();
@@ -37,7 +43,7 @@ export default function SignupForm() {
   }, [token]);
 
   // If no invitation token, redirect to fresh onboarding
-  if (!token) {
+  if (!token && !IS_PREVIEW) {
     return <Navigate to="/onboarding" replace />;
   }
 
@@ -78,21 +84,21 @@ export default function SignupForm() {
 
   return (
     <>
-      <AuthHeading title="Create your account">
+      <AuthHeading title={c.title}>
         {invitation ? null : 'The first person becomes the workspace owner.'}
       </AuthHeading>
 
       <form onSubmit={handleSubmit} className="kc-auth-stack">
         {invitation && (
-          <Banner tone="info" title={`${invitation.invitedBy} invited you to ${invitation.projectName}`}>
-            Create your account to get started.
+          <Banner tone="info" title={fill(c.banner.title, { inviter: invitation.invitedBy, project: invitation.projectName })}>
+            {c.banner.text}
           </Banner>
         )}
         {error && <Banner tone="danger">{error}</Banner>}
-        <Field id="signup-name" label="Name">
-          <Input id="signup-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required placeholder="Your name" />
+        <Field id="signup-name" label={c.name.field}>
+          <Input id="signup-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required placeholder={c.name.example} />
         </Field>
-        <Field id="signup-email" label="Email">
+        <Field id="signup-email" label={c.email.field}>
           <Input
             id="signup-email"
             type="email"
@@ -101,19 +107,19 @@ export default function SignupForm() {
             onChange={(e) => setEmail(e.target.value)}
             required
             readOnly={!!invitation}
-            placeholder="you@example.com"
+            placeholder={c.email.example}
             style={invitation ? { background: 'var(--slate-50)', color: 'var(--text-secondary)' } : undefined}
           />
         </Field>
-        <Field id="signup-password" label="Password" hint="At least 8 characters.">
-          <PasswordInput id="signup-password" wrapperClassName="kc-pass" className="kc-input" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} placeholder="Min 8 characters" />
+        <Field id="signup-password" label={c.password.field} hint={c.password.hint}>
+          <PasswordInput id="signup-password" wrapperClassName="kc-pass" className="kc-input" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} placeholder={c.password.example} />
         </Field>
         <Button type="submit" variant="primary" size="lg" block loading={loading}>
-          {loading ? 'Creating account…' : invitation ? 'Join project' : 'Create account'}
+          {loading ? c.busy : invitation ? c.submit : 'Create account'}
         </Button>
       </form>
       <p className="kc-auth-alt">
-        Already have an account? <Link to="/login" className="kc-link">Log in</Link>
+        {l.text} <Link to="/login" className="kc-link">{l.linkLabel}</Link>
       </p>
     </>
   );

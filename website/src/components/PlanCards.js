@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { PLANS as STATIC_PLANS, CTA_BY_ID, PLAN_COPY } from '../data/pricing';
-import { PricingCards, APP_URL } from './site';
+import { PLANS as STATIC_PLANS } from '../data/pricing';
+import { PricingCards, TRIAL } from './site';
 import { fetchPlans } from '../utils/livePlans';
 
 export { usePlansData, useTrialDays } from '../utils/livePlans';
@@ -23,7 +23,6 @@ function usePlans() {
             period: plan.period,
             features: plan.features || [],
             popular: !!plan.popular,
-            cta: CTA_BY_ID[plan.id] || 'Get started',
           }));
         if (livePlans.length) setPlans(livePlans);
       })
@@ -35,8 +34,10 @@ function usePlans() {
   return plans;
 }
 
-// Design system PricingCards: the featured plan has the brand border and the only primary button
-export default function PlanCards() {
+// Design system PricingCards: the featured plan has the brand border and the only
+// primary button. Names, prices and features come from the live plans; `copy`
+// (content/pages/pricing.json, `plans`) has each plan's tagline and button.
+export default function PlanCards({ copy }) {
   const plans = usePlans();
   return (
     <PricingCards
@@ -44,14 +45,11 @@ export default function PlanCards() {
         name: plan.name,
         price: plan.priceLabel,
         period: plan.period,
-        tagline: PLAN_COPY[plan.id],
+        tagline: copy[plan.id]?.tagline,
         features: plan.features,
         featured: plan.popular,
-        badge: plan.popular ? 'Most popular' : null,
-        cta: {
-          label: plan.cta,
-          href: plan.id === 'enterprise' ? 'mailto:hello@kommently.app' : `${APP_URL}/onboarding`,
-        },
+        badge: plan.popular ? copy.badge : null,
+        cta: copy[plan.id]?.button || TRIAL,
       }))}
     />
   );

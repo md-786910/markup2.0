@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Button, Card, PageHeader, Toggle } from '../components/common/ui';
+import { Button, Card, Notice, PageHeader, Toggle } from '../components/common/ui';
 import { Pill } from '../components/common/StatusBadge';
 import { getPaymentSettingsApi, updatePaymentSettingsApi } from '../services/adminService';
 import LoadingSpinner from '../components/common/LoadingSpinner';
@@ -89,16 +89,16 @@ export default function PaymentsPage() {
     !!settings.allowDowngrades !== draftAllowDowngrades;
 
   return (
-    <div className="max-w-4xl animate-fade-in">
+    <div className="max-w-5xl animate-fade-in">
       <PageHeader
         title="Payment settings"
         description="Choose which payment provider takes new payments. Renewals of existing subscriptions stay with the provider they started on."
       />
 
       {draftActive === null && (
-        <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-body-sm text-amber-900">
+        <Notice>
           <span className="font-medium">No provider is active.</span> Customers can't start a checkout and see "We're facing payment issues".
-        </div>
+        </Notice>
       )}
 
       <div className="grid gap-5 md:grid-cols-2">
@@ -106,7 +106,7 @@ export default function PaymentsPage() {
           const status = settings.providers?.[meta.id] || { configured: false };
           const active = draftActive === meta.id;
           return (
-            <Card key={meta.id} className={active ? 'ring-2 ring-blue-600' : ''}>
+            <Card key={meta.id} className={`flex flex-col ${active ? 'ring-2 ring-blue-600' : ''}`} bodyClassName="flex flex-1 flex-col">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h2 className="text-body font-semibold text-gray-900">{meta.name}</h2>
@@ -118,10 +118,10 @@ export default function PaymentsPage() {
                 </div>
               </div>
 
-              <p className="mt-3 text-caption text-gray-500">Currency: {meta.currency(settings.usdInrRate)}</p>
+              <p className="mb-4 mt-3 text-caption text-gray-500">Currency: {meta.currency(settings.usdInrRate)}</p>
 
               {!status.configured && (
-                <div className="mt-3 rounded-lg border border-gray-200 bg-gray-50 p-3 text-caption text-gray-600">
+                <div className="mb-4 rounded-lg bg-gray-50 p-3 text-caption text-gray-600">
                   <p className="mb-1 font-medium text-gray-700">Set these on the server, then restart it:</p>
                   <ul className="space-y-0.5">
                     {meta.requiredEnv.map((e) => <li key={e} className="font-mono">{e}</li>)}
@@ -129,7 +129,7 @@ export default function PaymentsPage() {
                 </div>
               )}
 
-              <div className="mt-4 space-y-3 border-t border-gray-100 pt-4">
+              <div className="mt-auto space-y-4 border-t border-gray-100 pt-4">
                 <Toggle
                   checked={draftEnabled[meta.id]}
                   onChange={(on) => setEnabled(meta.id, on)}
@@ -178,7 +178,7 @@ export default function PaymentsPage() {
         />
       </Card>
 
-      <div className="mt-6 flex justify-end gap-2">
+      <div className="mt-6 flex justify-end gap-2 border-t border-gray-200 pt-5">
         {dirty && <Button variant="ghost" onClick={() => applySettings(settings)} disabled={saving}>Discard changes</Button>}
         <Button variant="primary" onClick={handleSave} disabled={!dirty || saving}>{saving ? 'Saving…' : 'Save changes'}</Button>
       </div>

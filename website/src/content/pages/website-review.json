@@ -1,0 +1,159 @@
+{
+  "hero": {
+    "eyebrow": "Website review",
+    "title": "Review live websites with pins",
+    "lead": "Click where something should change. The comment lands on that exact element, with the device size, a screenshot and its own thread, so nobody has to describe where.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    },
+    "note": "30-day Pro trial · No credit card · Nothing to install on your site",
+    "image": {
+      "src": "/images/product/acme-desktop.webp",
+      "alt": ""
+    },
+    "imageLabel": "A pin on a client homepage with what it captures: the element, the device, a screenshot and its thread",
+    "callouts": {
+      "element": {
+        "label": "Element",
+        "text": "h1.hero-title"
+      },
+      "device": {
+        "label": "Device",
+        "text": "Desktop · 1440 × 900"
+      },
+      "screenshot": {
+        "label": "Screenshot",
+        "text": "Attached automatically"
+      },
+      "thread": {
+        "label": "Thread",
+        "text": "3 comments · assigned to Dani",
+        "status": "In progress",
+        "priority": "Urgent"
+      }
+    }
+  },
+  "surfaces": {
+    "visible": true,
+    "eyebrow": "Nothing to install",
+    "title": "Review the pages you actually ship",
+    "lead": "No script on your site and no browser extension. Kommently loads the page for you.",
+    "items": [
+      {
+        "icon": "globe",
+        "title": "Production",
+        "url": "example.com",
+        "text": "Review the live site your customers see, exactly as it is today."
+      },
+      {
+        "icon": "layers",
+        "title": "Staging",
+        "url": "staging.example.com",
+        "text": "Catch problems on the staging site before they ship."
+      },
+      {
+        "icon": "lock",
+        "title": "Behind a login",
+        "url": "example.com/account",
+        "text": "Sign in inside the review and keep commenting on account pages."
+      }
+    ]
+  },
+  "devices": {
+    "visible": true,
+    "eyebrow": "Every screen size",
+    "title": "Desktop, tablet and mobile each get their own pins",
+    "lead": "Switch the preview to 1440, 768 or 375 pixels wide. A mobile layout bug never hides among desktop notes.",
+    "imageLabel": "The same client page at desktop, tablet and mobile width with different pins on each",
+    "desktop": {
+      "image": {
+        "src": "/images/product/acme-desktop.webp",
+        "alt": ""
+      },
+      "label": "Desktop · 1440",
+      "pins": "2 pins"
+    },
+    "tablet": {
+      "image": {
+        "src": "/images/product/acme-tablet.webp",
+        "alt": ""
+      },
+      "label": "Tablet · 768",
+      "pins": "2 pins"
+    },
+    "mobile": {
+      "image": {
+        "src": "/images/product/acme-mobile.webp",
+        "alt": ""
+      },
+      "label": "Mobile · 375",
+      "pins": "1 pin"
+    }
+  },
+  "tasks": {
+    "visible": true,
+    "pill": "From comment to fix",
+    "title": "Assign it, prioritize it, ship it",
+    "text": "Every pin is also a task: give it an assignee, a priority, a due date and labels, and follow it across the board until it is resolved.",
+    "points": [
+      "Open, In progress, In review, Resolved",
+      "Overdue pins counted at a glance",
+      "Send new pins to Slack, Jira, Discord or Teams"
+    ],
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "How approvals work",
+      "href": "/approvals"
+    },
+    "card": {
+      "icon": "check",
+      "title": "Pin #2 Moved to Done",
+      "text": "Overdue pins: 0 · Team on track"
+    },
+    "image": {
+      "src": "/images/product/app-board.webp",
+      "alt": "The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees"
+    }
+  },
+  "steps": {
+    "visible": true,
+    "eyebrow": "",
+    "title": "Start a website review",
+    "lead": "",
+    "items": [
+      {
+        "title": "Add the page",
+        "text": "Create a project from the link to the page you want reviewed."
+      },
+      {
+        "title": "Invite reviewers",
+        "text": "Add teammates, or send clients a review link with an optional password."
+      },
+      {
+        "title": "Collect pins",
+        "text": "Reply, assign and resolve, and watch the open count go down."
+      }
+    ]
+  },
+  "cta": {
+    "visible": true,
+    "title": "Try it on your next page",
+    "text": "",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "Review documents too",
+      "href": "/document-review"
+    }
+  }
+}

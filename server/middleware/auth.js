@@ -56,8 +56,8 @@ const auth = asyncHandler(async (req, res, next) => {
   }
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
-    // Proxy tokens are only valid on /api/proxy
-    if (isProxyToken(decoded)) {
+    // Tokens made for one purpose (proxy, review link, unsubscribe) are not sessions
+    if (isProxyToken(decoded) || decoded.purpose) {
       return res.status(401).json({ message: 'Invalid token' });
     }
     const { user, org } = await loadUserAndOrg(decoded.id);

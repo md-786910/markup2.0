@@ -1,10 +1,45 @@
 /**
- * Email templates. Each function is pure: it takes data and returns
+ * Email templates. Each function takes the data of one email and returns
  * { subject, html, text } — no sending, so templates can be previewed with
  * `node scripts/previewEmails.js`.
+ *
+ * The wording is not here: it is in content/emails.json, and admins can change
+ * it (admin panel → Emails). mailer.js passes the current texts as `content`
+ * and `shared` (footers); without them the original ones are used. A text can
+ * hold {placeholders}, listed under `vars` in emails.json, and **bold**.
  */
 const { renderEmail, clientOrigin, esc, formatDayTime } = require('./layout');
 const { formatCommentForEmail, stripHtmlAndMentions } = require('../mentionHelper');
+const ORIGINAL = Object.fromEntries(require('../../content/emails.json').map((e) => [e.key, e.content]));
+
+const SHARED_KEY = 'email-shared';
+// Template → its texts in content/emails.json
+const KEYS = {
+  invitation: 'email-invitation',
+  verificationOtp: 'email-verification',
+  passwordReset: 'email-password-reset',
+  newPin: 'email-new-pin',
+  comment: 'email-comment',
+  mention: 'email-mention',
+  pinStatus: 'email-pin-status',
+  digest: 'email-digest',
+  deadlineReminder: 'email-deadline',
+  trialEnding: 'email-trial-ending',
+  trialExpired: 'email-trial-ended',
+  invoiceCreated: 'email-invoice',
+  paymentReminder: 'email-payment-reminder',
+  urgentPaymentReminder: 'email-payment-urgent',
+  orgLocked: 'email-locked',
+  paymentReceipt: 'email-receipt',
+  paymentFailed: 'email-payment-failed',
+  subscriptionCanceled: 'email-cancelled',
+  supportReply: 'email-support-reply',
+  supportRequest: 'email-contact-form',
+  supportTicketForTeam: 'email-support-team',
+  adminAlert: 'email-alert',
+  adminInvite: 'email-admin-invite',
+  adminPasswordReset: 'email-admin-reset',
+};
 
 // ── Formatting helpers ──────────────────────────────────────────────────────
 
@@ -44,176 +79,173 @@ function truncate(text, max) {
   return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
 }
 
+// ── Texts ───────────────────────────────────────────────────────────────────
+
+// Puts the values into a text. A value that is missing goes together with the
+// small word before it: "commented on {pin} in Acme" → "commented in Acme".
+function fill(text, values) {
+  let out = text;
+  for (const [name, value] of Object.entries(values)) {
+    if (value === undefined || value === null || value === '') {
+      out = out.replace(new RegExp(`\\s*(?:\\b(?:on|pin|in|at)\\s+)?(\\*\\*)?\\{${name}\\}\\1`, 'g'), '');
+    }
+  }
+  return out.replace(/\{(\w+)\}/g, (all, name) => (Object.hasOwn(values, name) ? String(values[name]) : all));
+}
+
+// Subjects, titles and buttons have no bold
+const line = (text, values = {}) => fill(plain(text), values);
+
+// Blocks; an emptied text is left out
+const p = (text, values = {}, opts) => text && { type: 'p', text: fill(text, values), ...opts };
+const note = (text, values = {}) => text && { type: 'note', text: fill(text, values) };
+const callout = (tone, text, values = {}) => text && { type: 'callout', tone, text: fill(text, values) };
+const button = (label, url, opts) => ({ type: 'button', label: line(label), url, ...opts });
+// `values`: { row: [value, opts] }; a row without a name or value is left out
+function details(names, values) {
+  const rows = Object.entries(values).filter(([k, [value]]) => names[k] && value).map(([k, [value, opts]]) => [names[k], value, opts]);
+  return rows.length > 0 && { type: 'details', rows };
+}
+
+// `c`: the texts of this email; `opts`: the rest of what renderEmail takes
+function build(c, values, shared, opts) {
+  return {
+    subject: line(c.subject, values),
+    ...renderEmail({
+      preheader: line(c.preheader || '', values),
+      eyebrow: line(c.pill || '', values),
+      title: line(c.title || '', values),
+      subtitle: c.subtitle && fill(c.subtitle, values),
+      tagline: shared.emailEvery.tagline,
+      ...opts,
+    }),
+  };
+}
+
 const dashboardUrl = () => `${clientOrigin()}/dashboard`;
 const billingUrl = () => `${clientOrigin()}/settings?tab=billing`;
-
 const notificationsUrl = () => `${clientOrigin()}/settings?tab=notifications`;
+const supportTicketUrl = (ticketId) => `${dashboardUrl()}?support=${ticketId}`;
 
 // Project activity emails: project name in the header pill, the "Too many
 // emails?" card (Settings → Notifications mutes one project) and the footer.
-const projectFooter = (projectName) => ({
-  badge: projectName,
-  prefs: { title: 'Too many emails?', links: [{ label: `Mute ${projectName}`, url: notificationsUrl() }] },
-  reason: `You're receiving this because you're a member of **${projectName}**.`,
-  manage: { label: 'Manage notifications', url: notificationsUrl() },
+// `reason`: "why am I getting this", when it is not being a member.
+function projectFooter(shared, project, reason) {
+  const c = shared.emailProject;
+  return {
+    badge: project,
+    prefs: { title: c.prefs, links: c.mute ? [{ label: line(c.mute, { project }), url: notificationsUrl() }] : [] },
+    reason: reason || fill(c.reason, { project }),
+    manage: { label: c.manage, url: notificationsUrl() },
+  };
+}
+
+const billingFooter = (shared, workspace) => ({
+  reason: fill(shared.emailBilling.reason, { workspace }),
+  manage: { label: shared.emailBilling.manage, url: billingUrl() },
 });
 
 // ── Collaboration ───────────────────────────────────────────────────────────
 
-function invitation({ inviterName, projectName, signupUrl }) {
-  return {
-    subject: `${inviterName} invited you to ${projectName} on Kommently`,
-    ...renderEmail({
-      preheader: `Join ${projectName} and start reviewing with your team.`,
-      eyebrow: 'Invitation',
-      title: `Join ${projectName} on Kommently`,
-      blocks: [
-        { type: 'p', text: `**${inviterName}** invited you to review and collaborate on **${projectName}**.` },
-        { type: 'p', text: 'Drop pins directly on the page, leave comments, and resolve feedback together — all in one place.', muted: true },
-        { type: 'button', label: 'Accept invitation', url: signupUrl, fallback: true },
-        { type: 'note', text: 'This invitation expires in 5 days. If you weren\'t expecting it, you can safely ignore this email.' },
-      ],
-    }),
-  };
+const INVITATION_LASTS = '5 days'; // Invitation.expiresAt
+
+function invitation({ inviterName, projectName, signupUrl }, { email: c }, shared) {
+  const v = { inviter: inviterName, project: projectName, expires: INVITATION_LASTS };
+  return build(c, v, shared, {
+    blocks: [
+      p(c.text, v),
+      p(c.more, v, { muted: true }),
+      button(c.submit, signupUrl, { fallback: shared.emailEvery.linkHelp }),
+      note(c.note, v),
+    ],
+  });
 }
 
-function newPin({ actorName, projectName, pageUrl, pinNumber, link }) {
-  const actor = actorName || 'Someone';
-  const ref = pinRef(pinNumber);
-  return {
-    subject: `New feedback${ref ? ` ${ref}` : ''} on ${projectName}`,
-    ...renderEmail({
-      preheader: `${actor} left new feedback on ${projectName}.`,
-      title: `${actor} left new feedback`,
-      subtitle: `on **${projectName}**`,
-      blocks: [
-        {
-          type: 'details',
-          rows: [
-            ref && ['Pin', ref, { strong: true }],
-            pageUrl && ['Page', pageLabel(pageUrl)],
-            ['Added by', actor],
-          ],
-        },
-        { type: 'button', label: 'View feedback', url: link },
-      ],
-      ...projectFooter(projectName),
-    }),
-  };
+function newPin({ actorName, projectName, pageUrl, pinNumber, link }, { email: c }, shared) {
+  const v = { actor: actorName || 'Someone', project: projectName, pin: pinRef(pinNumber), page: pageLabel(pageUrl) };
+  return build(c, v, shared, {
+    blocks: [
+      details(c.rows, { pin: [v.pin, { strong: true }], page: [v.page], addedBy: [v.actor] }),
+      button(c.submit, link),
+    ],
+    ...projectFooter(shared, projectName),
+  });
 }
 
-function comment({ actorName, projectName, commentBody, pinNumber, link }) {
-  const actor = actorName || 'Someone';
-  const ref = pinRef(pinNumber);
-  const preview = stripHtmlAndMentions(commentBody);
-  return {
-    subject: `${actor} commented${ref ? ` on ${ref}` : ''} in ${projectName}`,
-    ...renderEmail({
-      preheader: truncate(`${actor}: ${preview}`, 110),
-      title: 'New comment',
-      subtitle: `on **${projectName}**`,
-      blocks: [
-        { type: 'quote', author: actor, line: `**${actor}** commented${ref ? ` on **${ref}**` : ''}`, html: formatCommentForEmail(commentBody), text: preview },
-        { type: 'button', label: 'Reply in Kommently', url: link },
-      ],
-      ...projectFooter(projectName),
-    }),
-  };
+function commentEmail({ actorName, projectName, commentBody, pinNumber, link }, c, shared) {
+  const v = { actor: actorName || 'Someone', project: projectName, pin: pinRef(pinNumber), comment: stripHtmlAndMentions(commentBody) };
+  return build(c, v, shared, {
+    preheader: truncate(line(c.preheader, v), 110),
+    blocks: [
+      { type: 'quote', author: v.actor, line: fill(c.line, v), html: formatCommentForEmail(commentBody), text: v.comment },
+      button(c.submit, link),
+    ],
+    ...projectFooter(shared, projectName, c.reason && fill(c.reason, v)),
+  });
 }
 
-function mention({ actorName, projectName, commentBody, pinNumber, link }) {
-  const actor = actorName || 'Someone';
-  const ref = pinRef(pinNumber);
-  const preview = stripHtmlAndMentions(commentBody);
-  return {
-    subject: `${actor} mentioned you in ${projectName}`,
-    ...renderEmail({
-      preheader: truncate(`${actor}: ${preview}`, 110),
-      badge: projectName,
-      title: `${actor} mentioned you`,
-      subtitle: `on **${projectName}**`,
-      blocks: [
-        { type: 'quote', author: actor, line: `**${actor}** mentioned you${ref ? ` on **${ref}**` : ''}`, html: formatCommentForEmail(commentBody), text: preview },
-        { type: 'button', label: 'Reply in Kommently', url: link },
-      ],
-      prefs: { title: 'Too many emails?', links: [{ label: `Mute ${projectName}`, url: notificationsUrl() }] },
-      reason: `You're receiving this because **${actor}** mentioned you.`,
-      manage: { label: 'Manage notifications', url: notificationsUrl() },
-    }),
-  };
-}
+const comment = (data, { email }, shared) => commentEmail(data, email, shared);
+const mention = (data, { email }, shared) => commentEmail(data, email, shared);
 
-function pinStatus({ actorName, projectName, newStatus, pinNumber, link }) {
-  const actor = actorName || 'Someone';
+function pinStatus({ actorName, projectName, newStatus, pinNumber, link }, content, shared) {
   const resolved = newStatus === 'resolved';
-  const verb = resolved ? 'resolved' : 'reopened';
+  const c = resolved ? content.email : content.emailReopened;
   const ref = pinRef(pinNumber);
-  return {
-    subject: `${actor} ${verb} ${ref || 'feedback'} in ${projectName}`,
-    ...renderEmail({
-      preheader: `${actor} marked ${ref || 'a pin'} as ${resolved ? 'resolved' : 'open'}.`,
-      title: `Feedback${ref ? ` ${ref}` : ''} ${verb}`,
-      subtitle: `on **${projectName}**`,
-      blocks: [
-        { type: 'p', text: `**${actor}** ${verb} ${ref ? `pin **${ref}**` : 'a pin'}.` },
-        {
-          type: 'details',
-          rows: [
-            ref && ['Pin', ref, { strong: true }],
-            ['Status', resolved ? 'Resolved' : 'Open', { strong: true, tone: resolved ? 'success' : 'warning' }],
-            ['Updated by', actor],
-          ],
-        },
-        { type: 'button', label: 'View feedback', url: link },
-      ],
-      ...projectFooter(projectName),
-    }),
-  };
+  const v = { actor: actorName || 'Someone', project: projectName, pin: ref };
+  return build({ ...c, subject: aPin(c.subject, ref, 'feedback'), preheader: aPin(c.preheader, ref) }, v, shared, {
+    blocks: [
+      p(aPin(c.text, ref), v),
+      details(c.rows, { pin: [ref, { strong: true }], status: [c.status, { strong: true, tone: resolved ? 'success' : 'warning' }], updatedBy: [v.actor] }),
+      button(c.submit, link),
+    ],
+    ...projectFooter(shared, projectName),
+  });
 }
 
-const DIGEST_NOUNS = { comment: 'comment', mention: 'mention', status: 'status change', pin: 'pin' };
+// Old pins have no number: "resolved pin **{pin}**" → "resolved a pin"
+const aPin = (text, ref, words = 'a pin') => (ref ? text : text.replace(/(?:\bpin )?(\*\*)?\{pin\}\1/g, words));
 
-function digestItem(ev) {
-  const actor = ev.actorName || 'Someone';
-  const ref = pinRef(ev.pinNumber);
-  const preview = ev.commentBody ? truncate(stripHtmlAndMentions(ev.commentBody), 90) : '';
-  const base = { actor, url: ev.link, at: ev.at };
-  switch (ev.type) {
-    case 'pin':
-      return { ...base, text: `**${actor}** added feedback${ref ? ` **${ref}**` : ''}${ev.pinPageUrl ? ` on ${pageLabel(ev.pinPageUrl)}` : ''}` };
-    case 'status':
-      return { ...base, text: `**${actor}** ${ev.pinStatus === 'resolved' ? 'resolved' : 'reopened'} ${ref ? `**${ref}**` : 'a pin'}` };
-    case 'comment':
-      return { ...base, text: `**${actor}** commented${ref ? ` on **${ref}**` : ''}`, preview };
-    case 'mention':
-      return { ...base, text: `**${actor}** mentioned you${ref ? ` on **${ref}**` : ''}`, preview };
-    default:
-      return null;
-  }
-}
-
-function digest({ projectName, events }) {
-  const items = events.map(digestItem).filter(Boolean);
-  const total = items.length;
+function digest({ projectName, events }, { email: c }, shared) {
+  const items = events.map((ev) => {
+    const kind = ev.type === 'status' ? (ev.pinStatus === 'resolved' ? 'resolved' : 'reopened') : ev.type;
+    if (!c.lines[kind]) return null;
+    const ref = pinRef(ev.pinNumber);
+    const actor = ev.actorName || 'Someone';
+    return {
+      actor, url: ev.link, at: ev.at,
+      text: fill(ev.type === 'status' ? aPin(c.lines[kind], ref) : c.lines[kind], { actor, pin: ref, page: pageLabel(ev.pinPageUrl) }),
+      preview: ['comment', 'mention'].includes(ev.type) && ev.commentBody ? truncate(stripHtmlAndMentions(ev.commentBody), 90) : '',
+    };
+  }).filter(Boolean);
   // "2 new comments" when every item is the same kind, else "3 new updates"
   const kinds = [...new Set(events.map((e) => e.type))];
-  const noun = kinds.length === 1 && DIGEST_NOUNS[kinds[0]] ? DIGEST_NOUNS[kinds[0]] : 'update';
-  const label = `new ${noun}${total === 1 ? '' : 's'}`;
+  const [one, many] = { comment: ['comment', 'comments'], mention: ['mention', 'mentions'], status: ['status', 'statuses'], pin: ['pin', 'pins'] }[kinds.length === 1 && kinds[0]] || ['update', 'updates'];
+  const what = c.what[items.length === 1 ? one : many];
   const firstAt = events.map((e) => e.at).filter(Boolean).sort()[0];
+  const v = { count: items.length, what, project: projectName, time: firstAt && formatDayTime(firstAt) };
+  return build(c, v, shared, {
+    preheader: truncate(items.map((i) => plain(i.text) + (i.preview ? `: ${i.preview}` : '')).join(' · '), 110),
+    hero: { number: String(items.length), label: what, sub: firstAt ? line(c.since, v) : `on ${projectName}` },
+    blocks: [{ type: 'digest', items }, button(c.submit, events[0]?.link || dashboardUrl())],
+    ...projectFooter(shared, projectName),
+  });
+}
 
-  return {
-    subject: `${total} ${label} on ${projectName}`,
-    ...renderEmail({
-      preheader: truncate(items.map((i) => plain(i.text) + (i.preview ? `: ${i.preview}` : '')).join(' · '), 110),
-      title: `${total} ${label} on ${projectName}`,
-      hero: { number: String(total), label, sub: firstAt ? `since ${formatDayTime(firstAt)}` : `on ${projectName}` },
-      blocks: [
-        { type: 'digest', items },
-        { type: 'button', label: 'Review all in Kommently', url: events[0]?.link || dashboardUrl() },
-      ],
-      ...projectFooter(projectName),
-    }),
+function deadlineReminder({ projectName, deadlineAt, url, forGuest = false, deadlineMessage = '' }, content, shared) {
+  const c = forGuest ? content.emailGuest : content.email;
+  const v = {
+    project: projectName,
+    deadline: new Date(deadlineAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' }),
   };
+  return build(c, v, shared, {
+    blocks: [
+      p(c.text, v),
+      deadlineMessage && { type: 'callout', tone: 'neutral', text: deadlineMessage },
+      button(c.submit, url),
+    ],
+    // Guests have no account (no settings to mute in): only the unsubscribe link
+    ...(forGuest ? { badge: projectName, reason: fill(c.reason, v) } : projectFooter(shared, projectName)),
+  });
 }
 
 function plain(text) {
@@ -222,430 +254,225 @@ function plain(text) {
 
 // ── Account ─────────────────────────────────────────────────────────────────
 
-function adminInvite({ name, inviterName, setPasswordUrl }) {
-  return {
-    subject: `${inviterName} added you to the Kommently admin team`,
-    ...renderEmail({
-      preheader: 'Set your password to open the admin panel. The link works for 72 hours.',
-      eyebrow: 'Admin team',
-      tone: 'neutral',
-      title: `Welcome to the admin team, ${name}`,
-      blocks: [
-        { type: 'p', text: `**${inviterName}** gave you access to the Kommently admin panel, where we manage customers, plans and billing.` },
-        { type: 'button', label: 'Set your password', url: setPasswordUrl, fallback: true },
-        { type: 'note', text: 'This link works for **72 hours**. After setting your password you will turn on two-step sign-in with an authenticator app on your phone.' },
-      ],
-    }),
-  };
+function adminInvite({ name, inviterName, setPasswordUrl }, { email: c }, shared) {
+  const v = { name, inviter: inviterName, expires: '72 hours' };
+  return build(c, v, shared, {
+    blocks: [p(c.text, v), button(c.submit, setPasswordUrl, { fallback: shared.emailEvery.linkHelp }), note(c.note, v)],
+  });
 }
 
-
-function passwordReset({ resetUrl, expiresIn = '1 hour' }) {
-  return {
-    subject: 'Reset your Kommently password',
-    ...renderEmail({
-      preheader: `Use this link to choose a new password. It expires in ${expiresIn}.`,
-      eyebrow: 'Security',
-      tone: 'neutral',
-      title: 'Reset your password',
-      blocks: [
-        { type: 'p', text: 'We received a request to reset the password for your Kommently account. Click below to choose a new one.' },
-        { type: 'button', label: 'Reset password', url: resetUrl, fallback: true },
-        { type: 'note', text: `This link expires in **${expiresIn}**. If you didn't request a reset, you can ignore this email — your password won't change.` },
-      ],
-    }),
-  };
+function passwordReset({ resetUrl, expiresIn = '1 hour' }, { email: c }, shared) {
+  const v = { expires: expiresIn };
+  return build(c, v, shared, {
+    blocks: [p(c.text, v), button(c.submit, resetUrl, { fallback: shared.emailEvery.linkHelp }), note(c.note, v)],
+  });
 }
 
-function verificationOtp({ otp }) {
-  return {
-    subject: `${otp} is your Kommently verification code`,
-    ...renderEmail({
-      preheader: `Your verification code is ${otp}. It expires in 10 minutes.`,
-      eyebrow: 'Verify email',
-      tone: 'neutral',
-      title: 'Confirm your email address',
-      blocks: [
-        { type: 'p', text: 'Enter this code to finish creating your Kommently workspace.' },
-        { type: 'code', value: otp, caption: 'Expires in 10 minutes' },
-        { type: 'note', text: 'Never share this code with anyone. If you didn\'t try to sign up, you can safely ignore this email.' },
-      ],
-    }),
-  };
+// The admin panel's own accounts
+const adminPasswordReset = (data, content, shared) => passwordReset({ expiresIn: '30 minutes', ...data }, content, shared);
+
+function verificationOtp({ otp }, { email: c }, shared) {
+  const v = { code: otp, expires: '10 minutes' };
+  return build(c, v, shared, {
+    blocks: [p(c.text, v), { type: 'code', value: otp, caption: line(c.caption, v) }, note(c.note, v)],
+  });
 }
+
+// ── Support ─────────────────────────────────────────────────────────────────
+
+const messageHtml = (message) => esc(message).replace(/\n/g, '<br>');
 
 // Website contact form → support inbox (reply goes to the sender)
-function supportRequest({ name, email, topic, message }) {
-  return {
-    subject: `[Support] ${topic} from ${name}`,
-    ...renderEmail({
-      preheader: `${name} (${email}) wrote about ${topic}.`,
-      eyebrow: 'Website contact form',
-      tone: 'neutral',
-      title: topic,
-      blocks: [
-        { type: 'details', rows: [['From', name], ['Email', email], ['Topic', topic]] },
-        { type: 'quote', author: name, meta: email, html: esc(message).replace(/\n/g, '<br>'), text: message },
-        { type: 'note', text: 'Reply to this email to answer the sender directly.' },
-      ],
-    }),
-  };
+function supportRequest({ name, email, topic, message }, { email: c }, shared) {
+  const v = { name, email, topic };
+  return build(c, v, shared, {
+    blocks: [
+      details(c.rows, { from: [name], email: [email], topic: [topic] }),
+      { type: 'quote', author: name, meta: email, html: messageHtml(message), text: message },
+      note(c.note, v),
+    ],
+  });
 }
 
 const CATEGORY_LABELS = { question: 'Question', bug: 'Something is broken', billing: 'Billing', feature: 'Feature idea', account: 'Account' };
 const PRIORITY_LABELS = { normal: 'Normal', high: 'High', urgent: 'Urgent' };
 
 // To the support inbox: a new request, or the customer's reply to one
-function supportTicketForTeam({ number, subject, category, priority, orgName, planName, requesterName, requesterEmail, message, isReply, ticketUrl, dueAt }) {
+function supportTicketForTeam({ number, subject, category, priority, orgName, planName, requesterName, requesterEmail, message, isReply, ticketUrl, dueAt }, content, shared) {
+  const c = isReply ? content.emailReply : content.email;
+  const v = { number, topic: subject, name: requesterName, workspace: orgName };
+  const email = build(c, v, shared, {
+    blocks: [
+      details(c.rows, {
+        request: [`#${number}`],
+        from: [`${requesterName} · ${requesterEmail}`],
+        organization: [`${orgName} (${planName})`],
+        category: [CATEGORY_LABELS[category] || category],
+        priority: [PRIORITY_LABELS[priority] || priority],
+        replyBy: [dueAt && !isReply && formatDate(dueAt)],
+      }),
+      { type: 'quote', author: requesterName, meta: orgName, html: messageHtml(message), text: message },
+      button(c.submit, ticketUrl),
+      note(c.note, v),
+    ],
+  });
   const tag = priority === 'urgent' ? '[Urgent] ' : priority === 'high' ? '[High] ' : '';
-  return {
-    subject: `${tag}#${number} ${isReply ? 'New reply: ' : ''}${subject}`,
-    ...renderEmail({
-      preheader: `${requesterName} (${orgName}) ${isReply ? 'replied' : 'opened a request'}.`,
-      eyebrow: isReply ? 'Support reply' : 'New support request',
-      tone: 'neutral',
-      title: subject,
-      blocks: [
-        { type: 'details', rows: [
-          ['Request', `#${number}`],
-          ['From', `${requesterName} · ${requesterEmail}`],
-          ['Organization', `${orgName} (${planName})`],
-          ['Category', CATEGORY_LABELS[category] || category],
-          ['Priority', PRIORITY_LABELS[priority] || priority],
-          ...(dueAt && !isReply ? [['Reply by', formatDate(dueAt)]] : []),
-        ] },
-        { type: 'quote', author: requesterName, meta: orgName, html: esc(message).replace(/\n/g, '<br>'), text: message },
-        { type: 'button', label: 'Open in the admin panel', url: ticketUrl },
-        { type: 'note', text: 'Reply from the admin panel so the answer is kept with the request.' },
-      ],
-    }),
-  };
+  return { ...email, subject: tag + email.subject };
 }
 
 // To the customer: our reply, or a note that the request is resolved
-function supportReply({ number, subject, adminName, message, resolved, ticketUrl }) {
-  return {
-    subject: resolved ? `Resolved: #${number} ${subject}` : `Re: #${number} ${subject}`,
-    ...renderEmail({
-      preheader: resolved ? 'We marked your request as resolved.' : `${adminName} from Kommently support replied.`,
-      eyebrow: 'Kommently support',
-      tone: resolved ? 'success' : 'neutral',
-      title: resolved ? 'Your request is resolved' : `${adminName} replied to your request`,
-      blocks: [
-        ...(message ? [{ type: 'quote', author: adminName, meta: 'Kommently support', html: esc(message).replace(/\n/g, '<br>'), text: message }] : []),
-        { type: 'p', text: resolved
-          ? 'If something is still not right, reply in the app and the request opens again.'
-          : 'Reply in the app to continue the conversation.' },
-        { type: 'button', label: 'View your request', url: ticketUrl },
-      ],
-    }),
-  };
+function supportReply({ number, subject, adminName, message, resolved, ticketUrl }, content, shared) {
+  const c = resolved ? content.emailResolved : content.email;
+  const v = { number, topic: subject, name: adminName };
+  return build(c, v, shared, {
+    blocks: [
+      message && { type: 'quote', author: adminName, meta: c.sender, html: messageHtml(message), text: message },
+      p(c.text, v),
+      button(c.submit, ticketUrl),
+    ],
+  });
 }
-
-const supportTicketUrl = (ticketId) => `${dashboardUrl()}?support=${ticketId}`;
 
 // ── Billing ─────────────────────────────────────────────────────────────────
 
-const billingFooter = (orgName) => ({
-  reason: `You're receiving this as the owner of **${orgName}**.`,
-  manage: { label: 'View billing', url: billingUrl() },
-});
-
-function invoiceCreated({ orgName, planName, amount, currency, dueAt, payUrl }) {
-  const total = formatAmount(amount, currency);
-  const due = formatDate(dueAt);
-  return {
-    subject: `Your Kommently invoice for ${orgName} — ${total} due ${due}`,
-    ...renderEmail({
-      preheader: `${total} for the ${planName} plan, due ${due}.`,
-      eyebrow: 'Invoice',
-      title: 'Your monthly invoice is ready',
-      blocks: [
-        { type: 'p', text: `Thanks for using Kommently! Here's the invoice for **${orgName}**.` },
-        {
-          type: 'details',
-          rows: [
-            ['Workspace', orgName],
-            ['Plan', `${planName} · Monthly`],
-            ['Due date', due],
-            ['Amount due', total, { strong: true }],
-          ],
-        },
-        { type: 'button', label: 'Pay invoice', url: payUrl },
-        { type: 'note', text: 'Pay before the due date to keep your workspace active for your whole team.' },
-      ],
-      ...billingFooter(orgName),
-    }),
-  };
+function invoiceCreated({ orgName, planName, amount, currency, dueAt, payUrl }, { email: c }, shared) {
+  const v = { workspace: orgName, plan: planName, amount: formatAmount(amount, currency), date: formatDate(dueAt) };
+  return build(c, v, shared, {
+    blocks: [
+      p(c.text, v),
+      details(c.rows, { workspace: [orgName], plan: [line(c.monthly, v)], dueDate: [v.date], amountDue: [v.amount, { strong: true }] }),
+      button(c.submit, payUrl),
+      note(c.note, v),
+    ],
+    ...billingFooter(shared, orgName),
+  });
 }
 
-function paymentReminder({ orgName, daysLeft, amount, currency, payUrl }) {
-  const total = formatAmount(amount, currency);
-  const days = plural(daysLeft, 'day');
-  return {
-    subject: `Reminder: ${total} due in ${days} — ${orgName}`,
-    ...renderEmail({
-      preheader: `Your invoice for ${orgName} is due in ${days}.`,
-      eyebrow: 'Payment reminder',
-      tone: 'warning',
-      title: 'Your invoice is due soon',
-      blocks: [
-        { type: 'p', text: `A friendly reminder that the invoice for **${orgName}** is still unpaid.` },
-        {
-          type: 'details',
-          rows: [
-            ['Workspace', orgName],
-            ['Time left', days, { tone: 'warning', strong: true }],
-            ['Amount due', total, { strong: true }],
-          ],
-        },
-        { type: 'button', label: 'Pay now', url: payUrl },
-        { type: 'note', text: 'Already paid? Thanks — you can ignore this email.' },
-      ],
-      ...billingFooter(orgName),
-    }),
-  };
+function paymentReminder({ orgName, daysLeft, amount, currency, payUrl }, { email: c }, shared) {
+  const v = { workspace: orgName, days: plural(daysLeft, 'day'), amount: formatAmount(amount, currency) };
+  return build(c, v, shared, {
+    blocks: [
+      p(c.text, v),
+      details(c.rows, { workspace: [orgName], timeLeft: [v.days, { tone: 'warning', strong: true }], amountDue: [v.amount, { strong: true }] }),
+      button(c.submit, payUrl),
+      note(c.note, v),
+    ],
+    ...billingFooter(shared, orgName),
+  });
 }
 
-function urgentPaymentReminder({ orgName, daysLeft, amount, currency, payUrl }) {
-  const total = formatAmount(amount, currency);
-  const days = plural(daysLeft, 'day');
-  return {
-    subject: `Action needed: ${orgName} will be locked in ${days}`,
-    ...renderEmail({
-      preheader: `Pay ${total} within ${days} to keep your workspace active.`,
-      eyebrow: 'Action needed',
-      tone: 'danger',
-      title: 'Pay now to avoid losing access',
-      blocks: [
-        { type: 'callout', tone: 'danger', text: `**${orgName}** will be locked in **${days}** if the invoice remains unpaid.` },
-        { type: 'p', text: 'Once locked, your team can still sign in, but won\'t be able to add feedback, comments or projects until payment is received.' },
-        {
-          type: 'details',
-          rows: [
-            ['Workspace', orgName],
-            ['Time left', days, { tone: 'danger', strong: true }],
-            ['Amount due', total, { strong: true }],
-          ],
-        },
-        { type: 'button', label: 'Pay now', url: payUrl, tone: 'danger' },
-      ],
-      ...billingFooter(orgName),
-    }),
-  };
+function urgentPaymentReminder({ orgName, daysLeft, amount, currency, payUrl }, { email: c }, shared) {
+  const v = { workspace: orgName, days: plural(daysLeft, 'day'), amount: formatAmount(amount, currency) };
+  return build(c, v, shared, {
+    blocks: [
+      callout('danger', c.callout, v),
+      p(c.text, v),
+      details(c.rows, { workspace: [orgName], timeLeft: [v.days, { tone: 'danger', strong: true }], amountDue: [v.amount, { strong: true }] }),
+      button(c.submit, payUrl, { tone: 'danger' }),
+    ],
+    ...billingFooter(shared, orgName),
+  });
 }
 
-function orgLocked({ orgName, amount, currency, payUrl }) {
-  const total = formatAmount(amount, currency);
-  return {
-    subject: `${orgName} is locked — pay to restore access`,
-    ...renderEmail({
-      preheader: `Your workspace is locked because ${total} is overdue.`,
-      eyebrow: 'Workspace locked',
-      tone: 'danger',
-      title: `${orgName} has been locked`,
-      blocks: [
-        { type: 'callout', tone: 'danger', text: `Your invoice of **${total}** is overdue, so the workspace is now read-only.` },
-        { type: 'p', text: 'Your team can still sign in and view projects, but new feedback, comments and changes are paused. Pay the outstanding invoice and access is restored **instantly**.' },
-        {
-          type: 'details',
-          rows: [
-            ['Workspace', orgName],
-            ['Status', 'Locked', { tone: 'danger', strong: true }],
-            ['Amount overdue', total, { strong: true }],
-          ],
-        },
-        { type: 'button', label: 'Pay & unlock workspace', url: payUrl, tone: 'danger' },
-      ],
-      ...billingFooter(orgName),
-    }),
-  };
+function orgLocked({ orgName, amount, currency, payUrl }, { email: c }, shared) {
+  const v = { workspace: orgName, amount: formatAmount(amount, currency) };
+  return build(c, v, shared, {
+    blocks: [
+      callout('danger', c.callout, v),
+      p(c.text, v),
+      details(c.rows, { workspace: [orgName], status: [c.status, { tone: 'danger', strong: true }], amountOverdue: [v.amount, { strong: true }] }),
+      button(c.submit, payUrl, { tone: 'danger' }),
+    ],
+    ...billingFooter(shared, orgName),
+  });
 }
 
-function paymentReceipt({ orgName, planName, amount, currency, invoiceNumber, periodEnd, invoicesUrl }) {
-  const total = formatAmount(amount, currency);
-  return {
-    subject: `Payment received — ${total} for ${orgName}`,
-    ...renderEmail({
-      preheader: `Thanks! Your ${planName} plan is active until ${formatDate(periodEnd)}.`,
-      eyebrow: 'Receipt',
-      tone: 'success',
-      title: 'Thanks for your payment',
-      blocks: [
-        { type: 'p', text: `We received your payment for **${orgName}**. Your invoice is ready to download.` },
-        {
-          type: 'details',
-          rows: [
-            ['Invoice', invoiceNumber || '—'],
-            ['Plan', `${planName} · Monthly`],
-            ['Paid until', formatDate(periodEnd)],
-            ['Amount paid', total, { strong: true }],
-          ],
-        },
-        { type: 'button', label: 'Download invoice', url: invoicesUrl },
-      ],
-      ...billingFooter(orgName),
-    }),
-  };
+function paymentReceipt({ orgName, planName, amount, currency, invoiceNumber, periodEnd, invoicesUrl }, { email: c }, shared) {
+  const v = { workspace: orgName, plan: planName, amount: formatAmount(amount, currency), date: formatDate(periodEnd) };
+  return build(c, v, shared, {
+    blocks: [
+      p(c.text, v),
+      details(c.rows, { invoice: [invoiceNumber || '—'], plan: [line(c.monthly, v)], paidUntil: [v.date], amountPaid: [v.amount, { strong: true }] }),
+      button(c.submit, invoicesUrl),
+    ],
+    ...billingFooter(shared, orgName),
+  });
 }
 
-function paymentFailed({ orgName, amount, currency, payUrl }) {
-  const total = formatAmount(amount, currency);
-  return {
-    subject: `Payment failed — ${orgName}`,
-    ...renderEmail({
-      preheader: `Your payment of ${total} didn't go through.`,
-      eyebrow: 'Payment failed',
-      tone: 'warning',
-      title: "Your payment didn't go through",
-      blocks: [
-        { type: 'p', text: `We couldn't complete your payment of **${total}** for **${orgName}**. No money was taken. Please try again, or use a different payment method.` },
-        { type: 'button', label: 'Try again', url: payUrl },
-        { type: 'note', text: 'If this keeps happening, your bank may have declined the charge. Contact your bank or reply to this email.' },
-      ],
-      ...billingFooter(orgName),
-    }),
-  };
+function paymentFailed({ orgName, amount, currency, payUrl }, { email: c }, shared) {
+  const v = { workspace: orgName, amount: formatAmount(amount, currency) };
+  return build(c, v, shared, {
+    blocks: [p(c.text, v), button(c.submit, payUrl), note(c.note, v)],
+    ...billingFooter(shared, orgName),
+  });
 }
 
-function subscriptionCanceled({ orgName, planName, endsAt, planUrl }) {
-  const ends = formatDate(endsAt);
-  return {
-    subject: `Your ${planName} plan is cancelled — ${orgName}`,
-    ...renderEmail({
-      preheader: `You keep ${planName} until ${ends}. You won't be charged again.`,
-      eyebrow: 'Subscription cancelled',
-      tone: 'neutral',
-      title: 'Your subscription is cancelled',
-      blocks: [
-        { type: 'p', text: `**${orgName}** keeps the ${planName} plan until **${ends}**. After that it moves to the Free plan and you won't be charged again. Your projects and comments are kept.` },
-        { type: 'button', label: 'Keep my subscription', url: planUrl },
-        { type: 'note', text: 'Changed your mind? You can resume any time before the end date.' },
-      ],
-      ...billingFooter(orgName),
-    }),
-  };
+function subscriptionCanceled({ orgName, planName, endsAt, planUrl }, { email: c }, shared) {
+  const v = { workspace: orgName, plan: planName, date: formatDate(endsAt) };
+  return build(c, v, shared, {
+    blocks: [p(c.text, v), button(c.submit, planUrl), note(c.note, v)],
+    ...billingFooter(shared, orgName),
+  });
 }
 
 // ── Trial ───────────────────────────────────────────────────────────────────
 
-function trialEnding({ orgName, daysLeft, endsAt, planUrl }) {
-  const days = plural(daysLeft, 'day');
-  const ends = formatDate(endsAt);
-  const urgent = daysLeft <= 1;
-  return {
-    subject: urgent
-      ? `Last day of your Kommently trial — ${orgName}`
-      : `Your Kommently trial ends in ${days} — ${orgName}`,
-    ...renderEmail({
-      preheader: `Choose a plan before ${ends} to keep ${orgName} active.`,
-      eyebrow: 'Free trial',
-      tone: urgent ? 'warning' : 'neutral',
-      title: urgent ? 'Your trial ends tomorrow' : `Your trial ends in ${days}`,
-      blocks: [
-        { type: 'p', text: `Your free trial of **${orgName}** ends on **${ends}**. Add your payment details and choose a plan to keep your projects, pins and comments available to your team.` },
-        {
-          type: 'details',
-          rows: [
-            ['Workspace', orgName],
-            ['Trial ends', ends, { tone: urgent ? 'warning' : undefined, strong: true }],
-          ],
-        },
-        { type: 'button', label: 'Choose a plan', url: planUrl },
-        { type: 'note', text: 'If you don\'t choose a plan, the workspace is locked when the trial ends. Your data is kept and access comes back as soon as you subscribe.' },
-      ],
-      ...billingFooter(orgName),
-    }),
-  };
+function trialEnding({ orgName, daysLeft, endsAt, planUrl }, content, shared) {
+  const lastDay = daysLeft <= 1;
+  const c = lastDay ? content.emailLastDay : content.email;
+  const v = { workspace: orgName, days: plural(daysLeft, 'day'), date: formatDate(endsAt) };
+  return build(c, v, shared, {
+    blocks: [
+      p(c.text, v),
+      details(c.rows, { workspace: [orgName], trialEnds: [v.date, { tone: lastDay ? 'warning' : undefined, strong: true }] }),
+      button(c.submit, planUrl),
+      note(c.note, v),
+    ],
+    ...billingFooter(shared, orgName),
+  });
 }
 
-function trialExpired({ orgName, planUrl }) {
-  return {
-    subject: `Your Kommently trial has ended — ${orgName} is locked`,
-    ...renderEmail({
-      preheader: `Choose a plan to unlock ${orgName}.`,
-      eyebrow: 'Trial ended',
-      tone: 'danger',
-      title: `${orgName} has been locked`,
-      blocks: [
-        { type: 'callout', tone: 'danger', text: 'Your free trial has ended, so the workspace is now read-only.' },
-        { type: 'p', text: 'Your team can still sign in and view projects, but new feedback, comments and changes are paused. Choose a plan and access is restored **instantly** — nothing has been deleted.' },
-        { type: 'button', label: 'Choose a plan & unlock', url: planUrl, tone: 'danger' },
-      ],
-      ...billingFooter(orgName),
-    }),
-  };
+function trialExpired({ orgName, planUrl }, { email: c }, shared) {
+  const v = { workspace: orgName };
+  return build(c, v, shared, {
+    blocks: [callout('danger', c.callout, v), p(c.text, v), button(c.submit, planUrl, { tone: 'danger' })],
+    ...billingFooter(shared, orgName),
+  });
 }
 
-function deadlineReminder({ projectName, deadlineAt, url, forGuest = false, deadlineMessage = '' }) {
-  const when = new Date(deadlineAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' });
-  return {
-    subject: `Feedback on ${projectName} closes ${when}`,
-    ...renderEmail({
-      preheader: `Feedback on ${projectName} closes in less than 24 hours.`,
-      eyebrow: 'Feedback deadline',
-      tone: 'warning',
-      title: 'Feedback closes in less than 24 hours',
-      blocks: [
-        { type: 'p', text: forGuest
-          ? `The team behind **${projectName}** collects feedback until **${when}**. Add anything you still want to say before then.`
-          : `Feedback on **${projectName}** closes at **${when}**. After that, only people who manage the project can reply.` },
-        deadlineMessage ? { type: 'callout', tone: 'neutral', text: deadlineMessage } : null,
-        { type: 'button', label: forGuest ? 'Open the review' : 'Open the project', url },
-      ].filter(Boolean),
-      // Guests have no account (no settings to mute in): only the unsubscribe link
-      ...(forGuest
-        ? { badge: projectName, reason: `You're receiving this because you left feedback on **${projectName}**.` }
-        : projectFooter(projectName)),
-    }),
-  };
+// ── Operational alerts to the team (utils/adminAlerts.js) ───────────────────
+
+// What happened is written by the code that reports it
+function adminAlert({ event, title, summary, details: facts = {}, link, severity = 'info' }, { email: c }, shared) {
+  const v = { alert: title, event };
+  return build(c, v, shared, {
+    preheader: summary,
+    eyebrow: c.levels[severity] ?? c.levels.info,
+    title,
+    blocks: [
+      { type: 'p', text: summary },
+      Object.keys(facts).length > 0 && { type: 'details', rows: Object.entries(facts).map(([k, value]) => [k, String(value ?? '')]) },
+      link && button(c.submit, link),
+      note(c.note, v),
+    ],
+  });
 }
 
-// Operational alert to the team (utils/adminAlerts.js). Every value is
-// customer-influenced text, so it goes through the layout's escaping blocks.
-const ALERT_TONES = { critical: 'danger', warning: 'warning', info: 'brand' };
-function adminAlert({ event, title, summary, details = {}, link, severity = 'info' }) {
-  return {
-    subject: `[Kommently alert] ${title}`,
-    ...renderEmail({
-      preheader: summary,
-      eyebrow: severity === 'critical' ? 'Needs action now' : severity === 'warning' ? 'Needs attention' : 'For your information',
-      tone: ALERT_TONES[severity] || 'brand',
-      title,
-      blocks: [
-        { type: 'p', text: summary },
-        Object.keys(details).length ? { type: 'details', rows: Object.entries(details).map(([k, v]) => [k, String(v ?? '')]) } : null,
-        link ? { type: 'button', label: 'Open in the admin panel', url: link } : null,
-        { type: 'note', text: `Automatic alert (${event}).` },
-      ],
-    }),
-  };
-}
+const templates = {
+  invitation, newPin, comment, mention, pinStatus, digest, deadlineReminder,
+  adminInvite, passwordReset, adminPasswordReset, verificationOtp,
+  supportRequest, supportTicketForTeam, supportReply,
+  invoiceCreated, paymentReminder, urgentPaymentReminder, orgLocked, paymentReceipt, paymentFailed, subscriptionCanceled,
+  trialEnding, trialExpired, adminAlert,
+};
 
 module.exports = {
-  deadlineReminder,
-  adminAlert,
-  supportRequest,
-  invitation,
-  newPin,
-  comment,
-  mention,
-  pinStatus,
-  digest,
-  passwordReset,
-  adminInvite,
-  supportTicketForTeam,
-  supportReply,
+  ...Object.fromEntries(Object.entries(templates).map(([name, render]) => [
+    name,
+    (data, content = ORIGINAL[KEYS[name]], shared = ORIGINAL[SHARED_KEY]) => render(data, content, shared),
+  ])),
+  KEYS,
+  SHARED_KEY,
   supportTicketUrl,
-  verificationOtp,
-  invoiceCreated,
-  paymentReminder,
-  urgentPaymentReminder,
-  orgLocked,
-  trialEnding,
-  trialExpired,
-  paymentReceipt,
-  paymentFailed,
-  subscriptionCanceled,
   formatAmount,
 };

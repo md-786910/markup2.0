@@ -169,10 +169,10 @@ function EditPlanDialog({ planId, plan, trialDays, onClose, onSaved }) {
 
   return (
     <Modal isOpen onClose={onClose} title={`Edit ${plan.name}`} maxWidth="max-w-3xl">
-      <div className="-mr-2 grid max-h-[70vh] items-start gap-6 overflow-y-auto pr-2 lg:grid-cols-2">
+      <div className="grid items-start gap-8 lg:grid-cols-2">
         <div className="space-y-6">
           <section className="space-y-4">
-            <h3 className="text-body-sm font-semibold text-gray-900">Name and price</h3>
+            <h3 className="text-body font-semibold text-gray-900">Name and price</h3>
             <Field label="Plan name">
               <input type="text" value={form.name} onChange={(e) => update('name', e.target.value)} maxLength={60} className={inputClass} />
             </Field>
@@ -228,7 +228,7 @@ function EditPlanDialog({ planId, plan, trialDays, onClose, onSaved }) {
 
           <section className="space-y-3 border-t border-gray-100 pt-5">
             <div>
-              <h3 className="text-body-sm font-semibold text-gray-900">Pricing page bullets</h3>
+              <h3 className="text-body font-semibold text-gray-900">Pricing page bullets</h3>
               <p className="mt-0.5 text-caption text-gray-500">
                 {form.customFeatures
                   ? 'Written by hand: they don\'t change when the limits do.'
@@ -243,7 +243,7 @@ function EditPlanDialog({ planId, plan, trialDays, onClose, onSaved }) {
             ) : (
               <>
                 {generated.length > 0 && (
-                  <ul className="space-y-1 rounded-lg border border-gray-100 bg-gray-50 px-3 py-2.5 text-body-sm text-gray-700">
+                  <ul className="space-y-1 rounded-lg bg-gray-50 px-3.5 py-3 text-body-sm text-gray-700">
                     {generated.map((f) => <li key={f}>✓ {f}</li>)}
                     <li className="pt-1 text-caption text-gray-500">Updated from your changes when you save.</li>
                   </ul>
@@ -265,7 +265,7 @@ function EditPlanDialog({ planId, plan, trialDays, onClose, onSaved }) {
         <div className="space-y-6">
           <section className="space-y-4">
             <div>
-              <h3 className="text-body-sm font-semibold text-gray-900">Limits</h3>
+              <h3 className="text-body font-semibold text-gray-900">Limits</h3>
               <p className="mt-0.5 text-caption text-gray-500">999 or more means unlimited (not for storage).{planId === 'pro' ? ` Trials (${trialDays} days) get the Pro limits too.` : ''}</p>
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -281,14 +281,14 @@ function EditPlanDialog({ planId, plan, trialDays, onClose, onSaved }) {
           </section>
 
           <section className="space-y-4 border-t border-gray-100 pt-5">
-            <h3 className="text-body-sm font-semibold text-gray-900">Features</h3>
+            <h3 className="text-body font-semibold text-gray-900">Features</h3>
             {FEATURE_TOGGLES.map(([key, label, hint]) => (
               <Toggle key={key} checked={form[key]} onChange={(v) => update(key, v)} label={label} hint={hint} />
             ))}
           </section>
 
           <section className="space-y-4 border-t border-gray-100 pt-5">
-            <h3 className="text-body-sm font-semibold text-gray-900">Support</h3>
+            <h3 className="text-body font-semibold text-gray-900">Support</h3>
             <div className="grid grid-cols-2 gap-4">
               <Field label="Priority">
                 <Select value={form.support.priority} onChange={(e) => updateSupport('priority', e.target.value)}>
@@ -332,7 +332,7 @@ function EditPlanDialog({ planId, plan, trialDays, onClose, onSaved }) {
         )}
       </div>
 
-      <div className="mt-6 flex justify-end gap-2 border-t border-gray-100 pt-5">
+      <div className="sticky bottom-0 -mx-6 -mb-6 mt-6 flex justify-end gap-2 rounded-b-2xl border-t border-gray-200 bg-white px-6 py-4">
         <Button variant="ghost" onClick={onClose}>Cancel</Button>
         <Button variant="primary" onClick={() => save()} disabled={saving}>{saving ? 'Saving…' : 'Save plan'}</Button>
       </div>
@@ -420,7 +420,7 @@ export default function PricingPage() {
           if (!plan) return null;
           const off = plan.enabled === false;
           return (
-            <Card key={key} className={`flex flex-col ${off ? 'bg-gray-50' : ''}`}>
+            <Card key={key} className={`flex flex-col ${plan.popular && !off ? 'ring-1 ring-blue-600' : ''}`} bodyClassName="flex flex-1 flex-col">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <PlanBadge plan={key} />
@@ -441,22 +441,22 @@ export default function PricingPage() {
                 </button>
               </div>
 
-              <p className="mt-4 text-h3 font-semibold text-gray-900">
+              <p className="mt-5 text-h3 font-semibold text-gray-900">
                 {plan.price != null ? `$${plan.price}` : plan.priceLabel || 'Custom'}
                 {plan.period && <span className="text-body-sm font-normal text-gray-500"> {plan.period}</span>}
               </p>
               {plan.price > 0 && plan.priceInr != null && (
-                <p className="mt-0.5 text-caption text-gray-500">₹{plan.priceInr.toLocaleString('en-IN')} through Razorpay{plan.priceInrCustom ? '' : ' (converted)'}</p>
+                <p className="mt-1 text-caption text-gray-500">₹{plan.priceInr.toLocaleString('en-IN')} through Razorpay{plan.priceInrCustom ? '' : ' (converted)'}</p>
               )}
 
-              <dl className="mt-4 space-y-2 text-body-sm">
+              <dl className="mt-5 divide-y divide-gray-100 border-t border-gray-100 text-body-sm">
                 {[
                   ['Projects', showCount(plan.limits?.maxProjects)],
                   ['Members', showCount(plan.limits?.maxMembers)],
                   ['Guests', showCount(plan.limits?.maxGuests)],
                   ['Storage', showStorage(plan.limits?.maxStorageMB)],
                 ].map(([label, value]) => (
-                  <div key={label} className="flex justify-between gap-3">
+                  <div key={label} className="flex justify-between gap-3 py-2">
                     <dt className="text-gray-500">{label}</dt>
                     <dd className="font-medium text-gray-900">{value}</dd>
                   </div>
@@ -464,7 +464,7 @@ export default function PricingPage() {
               </dl>
 
               {key === 'free' && (
-                <div className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-3">
+                <div className="mt-3 rounded-lg bg-gray-50 p-3">
                   <Toggle
                     checked={!!plan.assignToNewSignups}
                     disabled={busy === 'assign'}
@@ -475,7 +475,7 @@ export default function PricingPage() {
                 </div>
               )}
 
-              <div className="mt-auto pt-4">
+              <div className="mt-auto pt-5">
                 <Button className="w-full" onClick={() => setEditing(key)}>Edit plan</Button>
               </div>
             </Card>

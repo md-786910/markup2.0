@@ -130,6 +130,11 @@ function formatCommentForEmail(body) {
   if (!body || typeof body !== 'string') return '';
 
   let text = body.replace(/[\uFEFF\u200B]/g, '');
+  // A body without a complete tag is plain text: it is stored as typed (see
+  // sanitizeComment.js), so an unclosed "<a href=…" would become a tag here
+  if (!/<[a-z][\s\S]*>/i.test(text)) {
+    text = text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
 
   const mentionStyle = 'color: #003dff; font-weight: 600; background: #eef3ff; padding: 1px 4px; border-radius: 4px;';
 

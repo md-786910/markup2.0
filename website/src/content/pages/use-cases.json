@@ -1,0 +1,131 @@
+{
+  "hero": {
+    "eyebrow": "Use cases",
+    "title": "Review workflows that feel clear to every stakeholder",
+    "lead": "Kommently helps agencies, product teams, and web operations groups turn scattered visual feedback into accountable review cycles.",
+    "primary": {
+      "label": "Start free",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "View plans",
+      "href": "/pricing"
+    },
+    "imageLabel": "Review health of a campaign launch: homepage QA 12 resolved, client copy pass 4 open, mobile polish ready",
+    "health": {
+      "eyebrow": "Review health",
+      "title": "Campaign launch",
+      "status": "On track",
+      "rows": [
+        {
+          "label": "Homepage QA",
+          "status": "12 resolved",
+          "statusTone": "approved"
+        },
+        {
+          "label": "Client copy pass",
+          "status": "4 open",
+          "statusTone": "changes"
+        },
+        {
+          "label": "Mobile polish",
+          "status": "Ready",
+          "statusTone": "approved"
+        }
+      ]
+    }
+  },
+  "teams": {
+    "visible": true,
+    "eyebrow": "Teams",
+    "title": "Built for the teams that own review quality",
+    "lead": "",
+    "items": [
+      {
+        "icon": "share",
+        "title": "Agencies",
+        "text": "Collect client notes on live work without turning every review into screenshots, email threads, and status calls.",
+        "points": [
+          "A workspace for every client",
+          "Clients view with a link, or comment as guests",
+          "Version snapshots and activity history"
+        ]
+      },
+      {
+        "icon": "monitor",
+        "title": "Product teams",
+        "text": "Keep PMs, designers, engineers, and QA aligned around precise comments, before a release goes sideways.",
+        "points": [
+          "Screenshot and device size on every pin",
+          "Jira issues created from new pins",
+          "Real-time presence and threads"
+        ]
+      },
+      {
+        "icon": "globe",
+        "title": "Web operations",
+        "text": "Review landing pages, PDFs, and campaign assets with clear ownership and no account friction for stakeholders.",
+        "points": [
+          "Paste a URL, no install or snippet",
+          "PDF and image review in the same project",
+          "Slack, Discord, and Teams updates"
+        ]
+      }
+    ]
+  },
+  "access": {
+    "visible": true,
+    "eyebrow": "Access",
+    "title": "One workspace for every approval path",
+    "lead": "Give each client a workspace, and each person exactly the access they need.",
+    "levels": {
+      "title": "Access on each workspace and project",
+      "lead": "Set it once on a workspace and it applies to every project inside.",
+      "rows": [
+        {
+          "title": "Can manage",
+          "text": "Edit projects, share review links, invite people and manage versions."
+        },
+        {
+          "title": "Can comment",
+          "text": "Pin comments, reply, and resolve feedback."
+        },
+        {
+          "title": "Can view",
+          "text": "See the work and every comment, without changing anything."
+        }
+      ]
+    },
+    "roles": {
+      "title": "Roles in your organization",
+      "lead": "Who can run the account, and who joins as a guest.",
+      "rows": [
+        {
+          "title": "Owner and admins",
+          "text": "Manage every workspace, the team, integrations and billing."
+        },
+        {
+          "title": "Members",
+          "text": "Your team. They get access to the workspaces and projects you choose."
+        },
+        {
+          "title": "Guests",
+          "text": "Clients and outside reviewers. They can comment at most. To only look, a review link works with no account."
+        }
+      ]
+    }
+  },
+  "cta": {
+    "visible": true,
+    "title": "Your next review round starts with a link",
+    "text": "Paste a URL, invite your team or client, and resolve every comment where the work lives.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "Compare plans",
+      "href": "/pricing"
+    }
+  }
+}

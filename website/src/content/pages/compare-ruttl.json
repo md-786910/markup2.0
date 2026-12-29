@@ -1,0 +1,139 @@
+{
+  "tool": {
+    "name": "Ruttl",
+    "summary": "Ruttl is a feedback tool for live websites, web apps, mobile apps, images and PDFs.",
+    "sources": [
+      "https://ruttl.com/",
+      "https://ruttl.com/pricing",
+      "https://ruttl.com/features/comment-on-website"
+    ],
+    "values": {
+      "setup": "Paste the URL when creating a project",
+      "noInstall": "For websites; mobile apps need an npm package",
+      "docs": true,
+      "devInfo": null,
+      "board": true,
+      "integrations": "Trello, Slack, Asana, Jira, ClickUp, Zapier",
+      "free": "Up to 5 users, 1 project, 5 pages, 10 comments",
+      "from": "$18 per user/mo"
+    }
+  },
+  "hero": {
+    "title": "Kommently vs Ruttl",
+    "lead": "Ruttl is a feedback tool for live websites, web apps, mobile apps, images and PDFs. Choose Kommently if you want one price for the team and developer details on every comment.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+    },
+    "image": {
+      "src": "/images/product/app-projects.webp",
+      "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
+    }
+  },
+  "why": {
+    "visible": true,
+    "label": "Why Kommently",
+    "title": "Where Kommently stands out against Ruttl",
+    "items": [
+      {
+        "big": "{price}",
+        "title": "For the team, not per person",
+        "text": "Ruttl Pro is $18 per user per month, so the price grows with each person. Kommently {plan} covers up to {members} members."
+      },
+      {
+        "big": "Every plan",
+        "title": "Developer details on every pin",
+        "text": "Each comment saves the page, device, a screenshot, console errors and failed requests, on every Kommently plan, the free plan included."
+      },
+      {
+        "big": "Free",
+        "title": "No page or comment caps on the free plan",
+        "text": "The free plan has {freeProjects} projects and {freeMembers} members, with no limit on pages or comments. Ruttl’s free plan allows 5 pages and 10 comments."
+      }
+    ]
+  },
+  "table": {
+    "visible": true,
+    "label": "Feature comparison",
+    "title": "How they compare",
+    "text": "Feature by feature, from Kommently and Ruttl’s own websites.",
+    "capabilityColumn": "Capability"
+  },
+  "pricing": {
+    "visible": true,
+    "label": "Pricing",
+    "title": "One price for the whole team",
+    "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+    "teamOf10": {
+      "price": "$180/mo",
+      "how": "Ruttl Pro: 10 × $18 per user"
+    },
+    "lines": {
+      "tool": "Ruttl:",
+      "toolTeam": "A team of 10 on Ruttl:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+    },
+    "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+    }
+  },
+  "faq": {
+    "visible": true,
+    "label": "FAQ",
+    "title": "Questions about Kommently vs Ruttl",
+    "items": [
+      {
+        "question": "Do I need to install anything to use Kommently?",
+        "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+        "question": "Can I review PDFs and images too?",
+        "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+        "question": "What does Kommently save with each comment?",
+        "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+        "question": "How much does Kommently cost?",
+        "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+        "question": "Which integrations does Kommently have?",
+        "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+        "question": "Where do the facts about Ruttl come from?",
+        "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+    ]
+  },
+  "more": {
+    "visible": true,
+    "eyebrow": "More comparisons",
+    "title": "See how Kommently compares with other tools"
+  },
+  "cta": {
+    "visible": true,
+    "title": "Thinking about Ruttl? Try Kommently on your own site",
+    "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    }
+  }
+}

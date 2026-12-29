@@ -1,0 +1,138 @@
+{
+  "tool": {
+    "name": "BugHerd",
+    "summary": "BugHerd is a website feedback and bug tracker for agencies. It runs from a JavaScript snippet on the site or a browser extension.",
+    "sources": [
+      "https://bugherd.com/",
+      "https://bugherd.com/pricing"
+    ],
+    "values": {
+      "setup": "A JavaScript snippet on the site, or a browser extension",
+      "noInstall": false,
+      "docs": true,
+      "devInfo": "Browser, OS and screen size; console logs and session replay on Premium",
+      "board": true,
+      "integrations": "Slack, Teams, Trello, GitHub and more; Jira, Asana, ClickUp on Premium",
+      "free": "No (7-day trial)",
+      "from": "$50/mo (5 members); $42/mo billed yearly"
+    }
+  },
+  "hero": {
+    "title": "Kommently vs BugHerd",
+    "lead": "BugHerd is a website feedback and bug tracker for agencies. It runs from a JavaScript snippet on the site or a browser extension. Choose Kommently if you can’t or don’t want to install anything on client sites, and want developer details on every plan.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+    },
+    "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+    }
+  },
+  "why": {
+    "visible": true,
+    "label": "Why Kommently",
+    "title": "Where Kommently stands out against BugHerd",
+    "items": [
+      {
+        "big": "0",
+        "title": "Nothing to install",
+        "text": "No snippet on client sites and no browser extension. Paste a URL and review, even pages behind a login."
+      },
+      {
+        "big": "{price}",
+        "title": "Paid plans from {price}/mo",
+        "text": "For up to {members} members, plus a free plan. BugHerd starts at $50/mo for 5 members, with a 7-day trial."
+      },
+      {
+        "big": "Every plan",
+        "title": "Console errors on every plan",
+        "text": "BugHerd includes console logs on its Premium plan. Kommently saves console errors and failed requests with every pin, on every plan."
+      }
+    ]
+  },
+  "table": {
+    "visible": true,
+    "label": "Feature comparison",
+    "title": "How they compare",
+    "text": "Feature by feature, from Kommently and BugHerd’s own websites.",
+    "capabilityColumn": "Capability"
+  },
+  "pricing": {
+    "visible": true,
+    "label": "Pricing",
+    "title": "One price for the whole team",
+    "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+    "teamOf10": {
+      "price": "$80/mo",
+      "how": "BugHerd Studio: $80/mo for 10 members"
+    },
+    "lines": {
+      "tool": "BugHerd:",
+      "toolTeam": "A team of 10 on BugHerd:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+    },
+    "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+    }
+  },
+  "faq": {
+    "visible": true,
+    "label": "FAQ",
+    "title": "Questions about Kommently vs BugHerd",
+    "items": [
+      {
+        "question": "Do I need to install anything to use Kommently?",
+        "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+        "question": "Can I review PDFs and images too?",
+        "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+        "question": "What does Kommently save with each comment?",
+        "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+        "question": "How much does Kommently cost?",
+        "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+        "question": "Which integrations does Kommently have?",
+        "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+        "question": "Where do the facts about BugHerd come from?",
+        "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+    ]
+  },
+  "more": {
+    "visible": true,
+    "eyebrow": "More comparisons",
+    "title": "See how Kommently compares with other tools"
+  },
+  "cta": {
+    "visible": true,
+    "title": "Thinking about BugHerd? Try Kommently on your own site",
+    "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    }
+  }
+}

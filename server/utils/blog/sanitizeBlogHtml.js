@@ -5,6 +5,11 @@ const { URLS } = require('../../config/env');
 // (getSemanticHTML), and nothing that can run script or load other documents.
 const ALIGN = ['ql-align-center', 'ql-align-right', 'ql-align-justify'];
 
+const SITE_ORIGIN = new URL(URLS.site).origin;
+function isOwnAddress(href) {
+  try { return new URL(href).origin === SITE_ORIGIN; } catch { return false; }
+}
+
 const OPTIONS = {
   allowedTags: [
     'h1', 'h2', 'h3', 'h4', 'p', 'br', 'strong', 'b', 'em', 'i', 'u', 's',
@@ -34,7 +39,7 @@ const OPTIONS = {
     // links to our own site stay plain (internal links)
     a: (tagName, attribs) => {
       const href = attribs.href || '';
-      const internal = href.startsWith('/') || href.startsWith(URLS.site) || href.startsWith('#');
+      const internal = href.startsWith('/') || href.startsWith('#') || isOwnAddress(href);
       const attrs = { href };
       if (!internal && /^https?:/i.test(href)) {
         attrs.target = '_blank';

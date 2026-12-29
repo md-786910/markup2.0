@@ -4,6 +4,7 @@ const BlogCategory = require('../models/BlogCategory');
 const BlogTag = require('../models/BlogTag');
 const BlogAuthor = require('../models/BlogAuthor');
 const BlogMedia = require('../models/BlogMedia');
+const SitePage = require('../models/SitePage');
 const asyncHandler = require('../utils/asyncHandler');
 const { logAdminAction } = require('../utils/activityLogger');
 const { sanitizeBlogHtml, htmlToText, readingMinutes } = require('../utils/blog/sanitizeBlogHtml');
@@ -526,15 +527,16 @@ exports.updateMedia = handler(async (req, res) => {
   res.json({ item: mediaOut(media.toObject()) });
 });
 
-/** Where a stored image is used (posts, categories, authors). */
+/** Where a stored image is used (posts, categories, authors, landing pages). */
 async function mediaUsage(path) {
   const inContent = new RegExp(escapeRegex(path));
-  const [posts, categories, authors] = await Promise.all([
+  const [posts, categories, authors, sitePages] = await Promise.all([
     BlogPost.countDocuments({ $or: [{ 'featuredImage.path': path }, { 'seo.ogImage': path }, { content: inContent }] }),
     BlogCategory.countDocuments({ image: path }),
     BlogAuthor.countDocuments({ photo: path }),
+    SitePage.find().select('content seo').lean(),
   ]);
-  return posts + categories + authors;
+  return posts + categories + authors + sitePages.filter((p) => JSON.stringify([p.content, p.seo]).includes(path)).length;
 }
 
 // Refused while anything uses the image, so no page shows a broken image
@@ -543,7 +545,7 @@ exports.deleteMedia = handler(async (req, res) => {
   if (!media) return res.status(404).json({ message: 'Not found' });
   const used = await mediaUsage(media.path);
   if (used) {
-    return res.status(409).json({ message: 'This image is still used by a post, category or author. Replace it there first.', code: 'MEDIA_IN_USE' });
+    return res.status(409).json({ message: 'This image is still used by a post, category, author or landing page. Replace it there first.', code: 'MEDIA_IN_USE' });
   }
   await media.deleteOne();
   deleteStoredFiles([media.path]);

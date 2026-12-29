@@ -21,9 +21,11 @@ const OPTIONS = {
   },
 };
 
-// Returns a safe comment body. Non-HTML bodies are returned unchanged.
-function sanitizeCommentBody(body) {
-  if (typeof body !== 'string') return '';
+// Returns a safe comment body. The Quill editor writes every space as a
+// non-breaking one, which breaks search and line wrapping: store normal spaces.
+function sanitizeCommentBody(rawBody) {
+  if (typeof rawBody !== 'string') return '';
+  const body = rawBody.replace(/&nbsp;|\u00a0/g, ' ');
   if (!HAS_HTML_TAG.test(body)) return body;
   return sanitizeHtml(body, OPTIONS);
 }

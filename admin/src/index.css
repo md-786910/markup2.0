@@ -20,6 +20,109 @@ body {
   outline-offset: 2px;
 }
 
+/* The sidebar is dark: a light focus ring and a quieter scrollbar */
+.admin-sidebar :focus-visible {
+  outline-color: #94a3b8;
+  outline-offset: -2px;
+}
+.admin-sidebar .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+/* StatGroup: the cards inside share one frame, hairlines between them */
+.stat-group > * {
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px #e2e8f0;
+}
+
+/* DataTable on phones: one block per row instead of sideways scrolling */
+@media (max-width: 639px) {
+  .data-table,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td {
+    display: block;
+    width: 100%;
+  }
+  .data-table thead {
+    display: none;
+  }
+  .data-table tr {
+    padding: 14px 16px;
+  }
+  .data-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 5px 0 !important;
+    text-align: right;
+  }
+  .data-table td:first-child {
+    display: block;
+    padding: 0 0 6px !important;
+    text-align: left;
+  }
+  .data-table td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    color: #64748b;
+    text-align: left;
+  }
+  .data-table td:not([data-label]) {
+    justify-content: flex-end;
+  }
+  .data-table td:empty {
+    display: none;
+  }
+}
+
+/* Wide DataTables between phone and laptop: when the table has less than 940px,
+   one block per row with labelled values side by side */
+.data-table-box {
+  container-type: inline-size;
+}
+@media (min-width: 640px) {
+  @container (max-width: 939px) {
+    .data-table-wide,
+    .data-table-wide tbody {
+      display: block;
+      width: 100%;
+    }
+    .data-table-wide thead {
+      display: none;
+    }
+    .data-table-wide tr {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 14px 16px;
+      padding: 16px 20px;
+    }
+    .data-table-wide td {
+      display: block;
+      min-width: 0;
+      padding: 0 !important;
+      text-align: left;
+    }
+    .data-table-wide td:first-child,
+    .data-table-wide td:not([data-label]) {
+      grid-column: 1 / -1;
+    }
+    .data-table-wide td:not(:first-child)[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #64748b;
+    }
+    .data-table-wide td:empty {
+      display: none;
+    }
+  }
+}
+
 @layer utilities {
   .scrollbar-none {
     scrollbar-width: none;

@@ -150,14 +150,14 @@ export default function BlogTermsPage({ kind }) {
         </div>
       ),
     },
-    ...(kind !== 'authors' ? [{ key: 'description', label: 'Description', render: (r) => <span className="line-clamp-1 text-gray-500">{r.description || '—'}</span> }] : []),
+    ...(kind !== 'authors' ? [{ key: 'description', label: 'Description', render: (r) => <span className="text-gray-500 sm:line-clamp-1">{r.description || '—'}</span> }] : []),
     { key: 'postCount', label: 'Posts', align: 'right' },
     {
       key: 'actions',
       label: '',
       align: 'right',
       render: (r) => (
-        <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
+        <div className="-mr-3 flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
           <Button size="sm" variant="ghost" onClick={() => setEditing({ id: r._id, form: cfg.fromItem(r) })}>Edit</Button>
           <Button size="sm" variant="ghost" className="text-red-600 hover:bg-red-50 hover:text-red-700" onClick={() => remove(r)}>Delete</Button>
         </div>

@@ -1,0 +1,234 @@
+{
+  "hero": {
+    "eyebrow": "Approvals",
+    "title": "Know where every project stands",
+    "lead": "Every project has a review status on its card and in the Projects panel, and the activity log shows who moved it and when. No more status meetings.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    },
+    "note": "30-day Pro trial · No credit card",
+    "imageLabel": "A project moving from Changes requested to Approved in its activity log",
+    "project": {
+      "name": "example.com redesign",
+      "workspace": "Furniture",
+      "status": "Approved",
+      "counts": "0 open · 18 resolved",
+      "people": [
+        "AD",
+        "DL",
+        "DR"
+      ]
+    },
+    "activityTitle": "Activity",
+    "activity": [
+      {
+        "initials": "DL",
+        "name": "Dana Lee",
+        "text": "changed status to",
+        "statusTone": "changes",
+        "status": "Changes requested",
+        "time": "Mon 10:12"
+      },
+      {
+        "initials": "DR",
+        "name": "Dani Rojas",
+        "text": "resolved Pin #3, Pin #5 and Pin #8",
+        "statusTone": "none",
+        "status": "",
+        "time": "Tue 16:40"
+      },
+      {
+        "initials": "DL",
+        "name": "Dana Lee",
+        "text": "changed status to",
+        "statusTone": "review",
+        "status": "In review",
+        "time": "Wed 09:05"
+      },
+      {
+        "initials": "AD",
+        "name": "Adelina",
+        "text": "changed status to",
+        "statusTone": "approved",
+        "status": "Approved",
+        "time": "Today 11:30"
+      }
+    ]
+  },
+  "states": {
+    "visible": true,
+    "eyebrow": "Three states",
+    "title": "Every project, sorted by where it stands",
+    "lead": "Open In review, Changes requested or Approved from the Projects panel, with open and resolved counts on every card.",
+    "imageLabel": "Projects grouped into In review, Changes requested and Approved",
+    "columns": [
+      {
+        "label": "In review",
+        "text": "Reviewers are dropping pins and replying.",
+        "cards": [
+          {
+            "name": "example.com redesign",
+            "counts": "12 open · 18 resolved",
+            "percent": "60",
+            "people": [
+              "AD",
+              "DL",
+              "DR"
+            ]
+          },
+          {
+            "name": "Checkout flow",
+            "counts": "8 open · 2 resolved",
+            "percent": "20",
+            "people": [
+              "DR",
+              "PS"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Changes requested",
+        "text": "Pins are open and someone has work to do.",
+        "cards": [
+          {
+            "name": "Spring campaign landing",
+            "counts": "5 open · 9 resolved",
+            "percent": "64",
+            "people": [
+              "DL",
+              "PS"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Approved",
+        "text": "Signed off. New feedback puts it back in review.",
+        "cards": [
+          {
+            "name": "Brand guidelines.pdf",
+            "counts": "0 open · 14 resolved",
+            "percent": "100",
+            "people": [
+              "AD",
+              "PS"
+            ]
+          },
+          {
+            "name": "Showroom finder",
+            "counts": "0 open · 22 resolved",
+            "percent": "100",
+            "people": [
+              "DR"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "board": {
+    "visible": true,
+    "pill": "Pin by pin",
+    "title": "See every task move to done",
+    "text": "Inside a project, each pin moves from Open to In progress, In review and Resolved, with an assignee, priority and due date.",
+    "points": [
+      "Filter by assignee and priority",
+      "Overdue pins counted at a glance",
+      "Resolve a pin with one click"
+    ],
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See integrations",
+      "href": "/integrations"
+    },
+    "card": {
+      "icon": "check",
+      "title": "All Feedback Handled",
+      "text": "Status moved to Approved"
+    },
+    "image": {
+      "src": "/images/product/app-board.webp",
+      "alt": "The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees"
+    }
+  },
+  "deadlines": {
+    "visible": true,
+    "eyebrow": "Feedback deadlines",
+    "title": "Close a review round on time",
+    "text": "Set a date for the feedback round. Everyone who reviews gets a reminder 24 hours before, and after the deadline new pins and comments are closed, except for the people who manage the project.",
+    "points": [
+      "One deadline per project",
+      "Reminder email to members and guest reviewers",
+      "Managers can still reply after it closes"
+    ],
+    "imageLabel": "A feedback deadline with its reminder and the closed state",
+    "card": {
+      "title": "Feedback closes",
+      "project": "example.com redesign",
+      "date": "Fri, Nov 14 · 18:00",
+      "steps": [
+        {
+          "title": "Reminder sent",
+          "text": "24 hours before, to 6 reviewers"
+        },
+        {
+          "title": "Feedback open",
+          "text": "New pins and comments welcome"
+        },
+        {
+          "title": "Feedback closed",
+          "text": "Only managers can still comment"
+        }
+      ]
+    },
+    "reminder": {
+      "label": "Reminder:",
+      "text": "feedback on example.com redesign closes tomorrow"
+    }
+  },
+  "features": {
+    "visible": true,
+    "eyebrow": "",
+    "title": "Stay on top of it",
+    "lead": "",
+    "items": [
+      {
+        "icon": "bell",
+        "title": "Hear about new feedback",
+        "text": "In-app and email notifications for new pins, replies and mentions."
+      },
+      {
+        "icon": "activity",
+        "title": "Activity log",
+        "text": "See who changed a status, resolved a pin or joined the project."
+      },
+      {
+        "icon": "archive",
+        "title": "Archive and restore",
+        "text": "Tidy finished work away without losing it."
+      }
+    ]
+  },
+  "cta": {
+    "visible": true,
+    "title": "Give every project a clear status",
+    "text": "",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    }
+  }
+}

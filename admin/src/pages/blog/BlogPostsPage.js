@@ -7,7 +7,7 @@ import DataTable from '../../components/common/DataTable';
 import Pagination from '../../components/common/Pagination';
 import SearchInput from '../../components/common/SearchInput';
 import FilterDropdown from '../../components/common/FilterDropdown';
-import { Button, Card, PageHeader, Tabs } from '../../components/common/ui';
+import { Button, Card, FilterBar, PageHeader, Tabs } from '../../components/common/ui';
 import BlogStatus, { BLOG_STATUSES } from '../../components/blog/BlogStatus';
 import { formatDateTime, timeAgo } from '../../utils/formatters';
 import { confirmDialog } from '../../utils/confirm';
@@ -113,15 +113,15 @@ export default function BlogPostsPage() {
         tabs={[{ id: '', label: 'All' }, ...BLOG_STATUSES.map(([id, label]) => ({ id, label }))]}
       />
       <Card padded={false}>
-        <div className="flex flex-col gap-2 border-b border-gray-100 p-3 sm:flex-row sm:items-center">
-          <div className="sm:w-72"><SearchInput value={q} onChange={(v) => set('q', v)} placeholder="Search title or slug" /></div>
+        <FilterBar>
+          <div className="w-full sm:mr-auto sm:w-80"><SearchInput value={q} onChange={(v) => set('q', v)} placeholder="Search title or slug" /></div>
           <FilterDropdown label="Category" placeholder="All categories" value={category} onChange={(v) => set('category', v)}
             options={[{ value: 'none', label: 'No category' }, ...categories.map((c) => ({ value: c._id, label: c.name }))]} />
           <FilterDropdown label="Author" placeholder="All authors" value={author} onChange={(v) => set('author', v)}
             options={[{ value: 'none', label: 'No author' }, ...authors.map((a) => ({ value: a._id, label: a.name }))]} />
           <FilterDropdown label="Sort" placeholder="Last updated" value={sort === 'updated' ? '' : sort} onChange={(v) => set('sort', v)}
             options={[{ value: 'published', label: 'Publication date' }, { value: 'created', label: 'Newest first' }, { value: 'title', label: 'Title A–Z' }]} />
-        </div>
+        </FilterBar>
         <DataTable
           loading={!data}
           data={data?.posts || []}
@@ -135,21 +135,22 @@ export default function BlogPostsPage() {
               render: (r) => (
                 <div className="flex min-w-0 items-center gap-3">
                   {r.featuredImage?.url
-                    ? <img src={r.featuredImage.url} alt="" className="h-10 w-16 shrink-0 rounded-md bg-gray-100 object-cover" />
-                    : <span className="h-10 w-16 shrink-0 rounded-md bg-gray-100" />}
+                    ? <img src={r.featuredImage.url} alt="" className="h-11 w-[72px] shrink-0 rounded-md border border-gray-200 bg-gray-100 object-cover" />
+                    : <span className="h-11 w-[72px] shrink-0 rounded-md border border-gray-200 bg-gray-100" />}
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-gray-900">{r.title}{r.featured && <span className="ml-2 text-caption font-normal text-blue-600">Featured</span>}</p>
-                    <p className="truncate text-caption text-gray-500">/blog/{r.slug}</p>
+                    <p className="font-medium text-gray-900">{r.title}{r.featured && <span className="ml-2 text-caption font-normal text-blue-600">Featured</span>}</p>
+                    <p className="break-all text-caption text-gray-500">/blog/{r.slug}</p>
                   </div>
                 </div>
               ),
             },
             { key: 'status', label: 'Status', render: (r) => <BlogStatus status={r.status} /> },
-            { key: 'category', label: 'Category', render: (r) => r.category?.name || <span className="text-gray-400">—</span> },
-            { key: 'author', label: 'Author', render: (r) => r.author?.name || <span className="text-gray-400">—</span> },
+            { key: 'category', label: 'Category', className: '2xl:whitespace-nowrap', render: (r) => r.category?.name || <span className="text-gray-400">—</span> },
+            { key: 'author', label: 'Author', className: '2xl:whitespace-nowrap', render: (r) => r.author?.name || <span className="text-gray-400">—</span> },
             {
               key: 'publishedAt',
               label: 'Date',
+              className: '2xl:whitespace-nowrap',
               render: (r) => (r.status === 'scheduled' ? `Goes live ${formatDateTime(r.publishedAt)}`
                 : r.status === 'published' ? formatDateTime(r.publishedAt) : `Updated ${timeAgo(r.updatedAt)}`),
             },

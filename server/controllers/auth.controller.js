@@ -114,6 +114,10 @@ const userResponse = (user, org, dynamicLimits) => ({
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+// Names appear in emails to other people: long ones are used to send spam text
+const MAX_NAME_LENGTH = 120;
+const NAME_ERROR = `Enter a name of up to ${MAX_NAME_LENGTH} characters`;
+
 /**
  * Fetch the most recent pending invoice for the org and attach a minimal
  * projection to org._pendingInvoice. Safe to call with a null org (no-op).
@@ -189,6 +193,9 @@ exports.signup = asyncHandler(async (req, res) => {
   }
   if (typeof email !== "string" || typeof password !== "string") {
     return res.status(400).json({ message: "Enter a valid email and password" });
+  }
+  if (typeof name !== "string" || !name.trim() || name.trim().length > MAX_NAME_LENGTH) {
+    return res.status(400).json({ message: NAME_ERROR });
   }
 
   const policy = validatePassword(password);
@@ -501,13 +508,18 @@ exports.updateProfile = asyncHandler(async (req, res) => {
   }
 
   if (name !== undefined) {
-    if (!name.trim()) {
+    if (typeof name !== "string" || !name.trim()) {
       return res.status(400).json({ message: "Name cannot be empty" });
+    }
+    if (name.trim().length > MAX_NAME_LENGTH && name.trim() !== user.name) {
+      return res.status(400).json({ message: NAME_ERROR });
     }
     user.name = name.trim();
   }
 
+  let emailChanged = false;
   if (email !== undefined) {
+    if (typeof email !== "string") return res.status(400).json({ message: "Enter a valid email" });
     const normalizedEmail = email.toLowerCase().trim();
     if (!normalizedEmail) {
       return res.status(400).json({ message: "Email cannot be empty" });
@@ -520,7 +532,7 @@ exports.updateProfile = asyncHandler(async (req, res) => {
       // Changing the login email needs the current password and proof of the
       // new inbox (OTP from /auth/send-otp + /auth/verify-otp, as at signup)
       const withHash = await User.findById(user._id).select("+passwordHash");
-      if (!currentPassword || !(await withHash.comparePassword(currentPassword))) {
+      if (typeof currentPassword !== "string" || !currentPassword || !(await withHash.comparePassword(currentPassword))) {
         return res.status(400).json({ message: "Enter your current password to change your email.", code: "PASSWORD_REQUIRED" });
       }
       const EmailVerification = require("../models/EmailVerification");
@@ -532,10 +544,13 @@ exports.updateProfile = asyncHandler(async (req, res) => {
       }
       await EmailVerification.deleteOne({ email: normalizedEmail });
       user.email = normalizedEmail;
+      emailChanged = true;
     }
   }
 
   await user.save({ validateBeforeSave: true });
+  // A password reset link sent to the old address must not work any more
+  if (emailChanged) await User.updateOne({ _id: user._id }, { $unset: { resetPasswordToken: 1, resetPasswordExpires: 1 } });
   const org = req.organization || null;
   res.json({ user: userResponse(user, org) });
 });
@@ -544,7 +559,7 @@ exports.updateProfile = asyncHandler(async (req, res) => {
 exports.changePassword = asyncHandler(async (req, res) => {
   const { currentPassword, newPassword } = req.body;
 
-  if (!currentPassword || !newPassword) {
+  if (typeof currentPassword !== "string" || !currentPassword || !newPassword) {
     return res
       .status(400)
       .json({ message: "Current password and new password are required" });
@@ -674,6 +689,7 @@ exports.forgotPassword = asyncHandler(async (req, res) => {
   if (!email) {
     return res.status(400).json({ message: "Email is required" });
   }
+  if (typeof email !== "string") return res.status(400).json({ message: "Enter a valid email" });
 
   const user = await User.findOne({ email: email.toLowerCase().trim() });
 
@@ -691,7 +707,7 @@ exports.forgotPassword = asyncHandler(async (req, res) => {
     const resetUrl = `${URLS.app}/reset-password/${rawToken}`;
 
     try {
-      await sendPasswordResetEmail(user.email, resetUrl);
+      await sendPasswordResetEmail(user.email, resetUrl, "1 hour");
     } catch (err) {
       req.log.error({ err, smtpCode: err.code }, "password reset email failed to send");
       user.resetPasswordToken = undefined;
@@ -752,7 +768,7 @@ exports.updateOrganization = asyncHandler(async (req, res) => {
     const { name } = req.body;
     const planFields = await buildSignupPlanFields();
     org = await Organization.create({
-      name: (name && name.trim()) || req.user.name + "'s Workspace",
+      name: (typeof name === "string" && name.trim().slice(0, MAX_NAME_LENGTH)) || req.user.name + "'s Workspace",
       owner: req.user._id,
       ...planFields,
     });
@@ -780,6 +796,10 @@ exports.updateOrganization = asyncHandler(async (req, res) => {
         .json({ message: "Organization name cannot be empty" });
     }
     const trimmed = name.trim();
+    if (trimmed !== org.name && trimmed.length > MAX_NAME_LENGTH) {
+      if (req.file) deleteStoredFiles([storedUploadPath(req.file.filename)]);
+      return res.status(400).json({ message: NAME_ERROR });
+    }
     if (trimmed !== org.name) {
       org.name = trimmed;
       nameChanged = true;
@@ -831,7 +851,7 @@ exports.validateEmail = asyncHandler(async (req, res) => {
 
   // Format check
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
+  if (typeof email !== "string" || !emailRegex.test(email)) {
     return res
       .status(400)
       .json({ valid: false, message: "Invalid email format" });
@@ -859,6 +879,7 @@ const MAX_VERIFY_ATTEMPTS = 5;
 exports.sendOtp = asyncHandler(async (req, res) => {
   const { email } = req.body;
   if (!email) return res.status(400).json({ message: "Email is required" });
+  if (typeof email !== "string") return res.status(400).json({ message: "Enter a valid email" });
 
   const emailNorm = email.toLowerCase().trim();
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -921,6 +942,7 @@ exports.sendOtp = asyncHandler(async (req, res) => {
 exports.verifyOtp = asyncHandler(async (req, res) => {
   const { email, otp } = req.body;
   if (!email || !otp) return res.status(400).json({ message: "Email and code are required" });
+  if (typeof email !== "string") return res.status(400).json({ message: "Enter a valid email" });
 
   const emailNorm = email.toLowerCase().trim();
   // Claim one attempt atomically BEFORE comparing, so parallel guesses can't
@@ -1091,7 +1113,7 @@ exports.requestOrganizationDeletion = asyncHandler(async (req, res) => {
   }
 
   const { password, confirmName } = req.body || {};
-  if (!password) {
+  if (typeof password !== "string" || !password) {
     return res.status(400).json({ message: "Password is required." });
   }
 
@@ -1100,7 +1122,7 @@ exports.requestOrganizationDeletion = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: "Incorrect password." }); // 400, not 401: a typo is not an expired session
   }
 
-  const trimmedConfirm = (confirmName || "").trim().toLowerCase();
+  const trimmedConfirm = String(confirmName || "").trim().toLowerCase();
   const orgNameLower = (org.name || "").trim().toLowerCase();
   const userEmailLower = (req.user.email || "").trim().toLowerCase();
 

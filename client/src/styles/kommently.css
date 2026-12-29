@@ -4316,6 +4316,14 @@ button.kr-row:hover {
 
 /* Phones: the review panel fills the screen */
 @media (max-width: 767px) {
+  .kr {
+    flex-direction: column;
+  }
+
+  .kr>.kc-rail {
+    display: none;
+  }
+
   .kr-panel {
     width: 100%;
     border-right: 0;

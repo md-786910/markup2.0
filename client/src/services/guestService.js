@@ -25,8 +25,9 @@ guestApi.interceptors.request.use((config) => {
 });
 
 export const getGuestProjectApi = (shareToken, password) => {
+  // In a header, not the address: addresses end up in server logs
   if (!password) guestAccessToken = readToken(shareToken);
-  return guestApi.get(`/guest/${shareToken}`, { params: { password } }).then((res) => {
+  return guestApi.get(`/guest/${shareToken}`, password ? { headers: { 'X-Guest-Password': encodeURIComponent(password) } } : {}).then((res) => {
     guestAccessToken = res.data.guestAccessToken || null;
     storeToken(shareToken, guestAccessToken);
     return res;

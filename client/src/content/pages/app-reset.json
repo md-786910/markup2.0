@@ -1,0 +1,23 @@
+{
+  "form": {
+    "title": "Reset password",
+    "lead": "Enter your new password below.",
+    "password": {
+      "field": "New password",
+      "example": "Min 8 characters",
+      "hint": "At least 8 characters."
+    },
+    "confirm": {
+      "field": "Confirm password",
+      "example": "Re-enter password"
+    },
+    "submit": "Reset password",
+    "busy": "Resetting…",
+    "linkLabel": "Back to log in"
+  },
+  "done": {
+    "title": "Password reset",
+    "text": "Your password has been reset. You can now log in with your new password.",
+    "linkLabel": "Go to log in"
+  }
+}

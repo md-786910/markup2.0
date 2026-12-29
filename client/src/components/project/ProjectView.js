@@ -52,7 +52,7 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
   const feedbackClosed = Boolean(project.review?.deadlineAt && new Date() > new Date(project.review.deadlineAt));
   const canComment = (project.access === 'comment' || project.access === 'manage') && !orgLocked && (!feedbackClosed || canManageProject);
   const limits = user?.orgLimits || {};
-  const workspaceName = project.workspace?.name || project.workspaceName || user?.workspaceName || user?.companyName || 'Leanport';
+  const { workspaceName } = project;
 
   // Every pin of the project (all pages and devices), from one request. The
   // device's pins (sidebar) and the current page's pins (overlay) are derived
@@ -73,6 +73,8 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
   const pinsAwaitingShotRef = useRef(new Map());
   const pendingPinRef = useRef(null);
   const [targetUrl, setTargetUrl] = useState(project.websiteUrl);
+  // Go to a page now, also when targetUrl already names it (see IframeContainer)
+  const [navigateTo, setNavigateTo] = useState(null);
   const [iframeLoading, setIframeLoading] = useState(true);
   const [viewportWidth, setViewportWidth] = useState(1440);
   const [deviceMode, setDeviceMode] = useState('desktop');
@@ -154,7 +156,9 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
   );
   const pins = useMemo(() => {
     const canonical = normalizePageUrl(currentPageUrl);
-    return allPins.filter((p) => p.pageUrl === currentPageUrl || p.pageUrl === canonical);
+    // Normalize the stored URL too: pins saved before URLs were normalized (or
+    // restored from an older backup) keep a trailing slash, #hash or tracking query
+    return allPins.filter((p) => p.pageUrl === currentPageUrl || normalizePageUrl(p.pageUrl) === canonical);
   }, [allPins, currentPageUrl]);
 
   const reloadPins = useCallback(async () => {
@@ -315,11 +319,17 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
       if (fullPin.deviceMode && fullPin.deviceMode !== deviceMode) {
         handleDeviceChange(fullPin.deviceMode);
       }
-      if (fullPin.pageUrl && normalizePageUrl(fullPin.pageUrl) !== normalizePageUrl(targetUrl)) {
-        setTargetUrl(fullPin.pageUrl);
+      if (fullPin.pageUrl) {
+        // The page shown can differ from targetUrl: people also browse by the site's own links
+        const pinPage = normalizePageUrl(fullPin.pageUrl);
+        const shown = normalizePageUrl((iframeState.ready && iframeState.currentPageUrl) || targetUrl);
+        if (pinPage !== shown) {
+          if (pinPage !== normalizePageUrl(targetUrl)) setTargetUrl(fullPin.pageUrl);
+          else setNavigateTo({ url: fullPin.pageUrl, at: Date.now() });
+        }
       }
     }
-  }, [pinMode, sidebarTab, isDocumentProject, project.documents, currentDocIndex, currentDocPage, deviceMode, targetUrl, setSearchParams, handleDeviceChange, allPins, pins]);
+  }, [pinMode, sidebarTab, isDocumentProject, project.documents, currentDocIndex, currentDocPage, deviceMode, targetUrl, iframeState.ready, iframeState.currentPageUrl, setSearchParams, handleDeviceChange, allPins, pins]);
 
   const handleClosePin = useCallback(() => {
     setSelectedPin(null);
@@ -595,13 +605,7 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
         onNavigate={(target) => {
           if (target === 'projects') navigate('/dashboard');
           else if (target === 'canvas') setViewLayout('canvas');
-          else if (target === 'board') {
-            if (!limits.hasTaskWorkflow) {
-              navigate('/pricing');
-              return;
-            }
-            setViewLayout('board');
-          }
+          else if (target === 'board') setViewLayout('board');
         }}
         projectId={project?._id}
         user={user}
@@ -609,7 +613,7 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
       />
 
       {/* Left Feedback Panel / Sidebar */}
-      <div className={`${mobilePane === 'comments' ? 'flex' : 'hidden'} md:flex w-full md:w-auto shrink-0 h-full min-h-0`}>
+      <div className={`${mobilePane === 'comments' ? 'flex' : 'hidden'} md:flex w-full md:w-auto flex-1 md:flex-none md:h-full min-h-0`}>
         {sidebarTab === 'pins' ? (
           <PinListSidebar
             readOnly={!canComment}
@@ -660,12 +664,12 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
       </div>
 
       {/* Right Column: kr-main (ReviewTopBar + kr-stage) */}
-      <div className={`${mobilePane === 'page' ? 'flex' : 'hidden md:flex'} kr-main flex-1 min-w-0 flex-col h-full min-h-0 relative`}>
+      <div className={`${mobilePane === 'page' ? 'flex' : 'max-md:!hidden md:flex'} kr-main flex-1 min-w-0 flex-col md:h-full min-h-0 relative`}>
         {/* Review Top Bar */}
         <header className="kr-top relative shrink-0">
           {/* Left: Workspace / Project + Status + URL */}
           <div className="grp">
-            <span className="ws">{workspaceName} <span className="sep">/</span></span>
+            {workspaceName && <span className="ws">{workspaceName} <span className="sep">/</span></span>}
             <span className="name truncate max-w-[200px]" title={project.name}>{project.name}</span>
             {project.projectStatus === 'approved' && <Badge status="approved" />}
             {project.projectStatus === 'in_review' && <Badge status="review" />}
@@ -785,7 +789,14 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
 
         {/* Content / Stage area */}
         <div className="kr-stage flex-1 min-w-0 relative">
-          {viewLayout === 'board' ? (
+          {viewLayout === 'board' && !limits.hasTaskWorkflow ? (
+            <LockedFeature
+              className="h-full"
+              title="Board"
+              plan="Starter"
+              description="See this project's feedback as a board and move each pin through your team's steps."
+            />
+          ) : viewLayout === 'board' ? (
             <TaskBoard
               projectId={project?._id}
               project={project}
@@ -827,6 +838,7 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
               key={(() => { try { return new URL(targetUrl).origin; } catch { return targetUrl; } })()}
               proxyUrl={proxyUrl}
               targetUrl={targetUrl}
+              navigateTo={navigateTo}
               hidePins={!pinMode}
               pinMode={capturingClicks}
               pins={shownPins}
@@ -860,30 +872,42 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
                   </svg>
                 </div>
                 <h3 className="text-body font-semibold text-gray-900">
-                  {iframeState.blocked.kind === 'blocked' ? 'This site blocks review tools' : "This site couldn't be reached"}
+                  {{ blocked: 'This site blocks review tools', left: 'This link leaves the website' }[iframeState.blocked.kind] || "This site couldn't be reached"}
                 </h3>
                 <p className="mt-2 text-body-sm text-gray-600">
                   {iframeState.blocked.kind === 'blocked'
                     ? `${iframeState.blocked.domain || 'The site'} uses firewall protection that stops it from loading here. You can still collect feedback on screenshots or a PDF of the pages.`
+                    : iframeState.blocked.kind === 'left'
+                    ? `The website tried to open ${iframeState.blocked.domain || 'another site'}, which can't be shown in the review. Go back to continue, or open that site in a new tab.`
                     : `${iframeState.blocked.domain || 'The site'} didn't respond. Check the address, or try again in a moment.`}
                 </p>
                 <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
-                  <button
-                    type="button"
-                    onClick={() => window.location.reload()}
-                    className="rounded-lg border border-gray-300 px-4 py-2 text-label text-gray-700 hover:bg-gray-50"
-                  >
-                    Try again
-                  </button>
+                  {iframeState.blocked.kind === 'left' ? (
+                    <button
+                      type="button"
+                      onClick={iframeState.clearBlocked}
+                      className="rounded-lg bg-blue-600 px-4 py-2 text-label text-white hover:bg-blue-700"
+                    >
+                      Go back
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => window.location.reload()}
+                      className="rounded-lg border border-gray-300 px-4 py-2 text-label text-gray-700 hover:bg-gray-50"
+                    >
+                      Try again
+                    </button>
+                  )}
                   <a
-                    href={targetUrl}
+                    href={iframeState.blocked.kind === 'left' ? `https://${iframeState.blocked.domain}` : targetUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="rounded-lg border border-gray-300 px-4 py-2 text-label text-gray-700 hover:bg-gray-50"
                   >
                     Open the site
                   </a>
-                  {canManageProject && (
+                  {canManageProject && iframeState.blocked.kind !== 'left' && (
                     <button
                       type="button"
                       onClick={() => navigate('/dashboard?create=document')}
@@ -907,7 +931,7 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
             type="button"
             onClick={() => setMobilePane(id)}
             aria-pressed={mobilePane === id}
-            className={`py-3 text-label ${mobilePane === id ? 'text-blue-600' : 'text-gray-500'}`}
+            className={`py-3 !text-center text-label ${mobilePane === id ? 'text-blue-600' : 'text-gray-500'}`}
           >
             {label}
           </button>

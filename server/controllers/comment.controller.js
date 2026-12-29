@@ -155,6 +155,8 @@ exports.getComments = asyncHandler(async (req, res) => {
   const { pinId } = req.params;
 
   const comments = await Comment.find({ pin: pinId })
+    // Reviewers' email addresses are for the team, not for guests
+    .select(req.user.role === 'guest' ? '-authorGuest.email' : '')
     .populate('author', 'name email')
     .sort({ createdAt: 1 });
 

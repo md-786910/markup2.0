@@ -87,23 +87,23 @@ export default function SiteNoticePage() {
         title="Site notice"
         description="A bar at the bottom of every page of the app, the sign-in pages and the client review pages, e.g. planned maintenance or an incident."
       />
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card title="Notice" className="lg:col-span-2">
-          <div className="space-y-4">
-            <label className="flex items-center gap-2 text-body-sm font-medium text-gray-800">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <Card title="Notice" className="order-2 lg:order-1">
+          <div className="space-y-5">
+            <label className="flex items-center gap-2.5 rounded-lg bg-gray-50 px-3.5 py-3 text-body-sm font-medium text-gray-900">
               <input type="checkbox" checked={form.enabled} onChange={set('enabled')} className="h-4 w-4 rounded border-gray-300 text-blue-600" />
               Show the notice
             </label>
             <Field label="Message" hint="Up to 500 characters, plain text.">
               <textarea value={form.message} onChange={set('message')} rows={3} maxLength={500} className={`${inputClass} h-auto py-2`} placeholder="e.g. Kommently is down for maintenance on Sunday 02:00–03:00 UTC." />
             </Field>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
               <Field label="Type">
                 <Select value={form.level} onChange={set('level')}>
                   {LEVELS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </Select>
               </Field>
-              <label className="flex items-center gap-2 pt-7 text-body-sm text-gray-700">
+              <label className="flex items-center gap-2.5 text-body-sm sm:pt-6 text-gray-700">
                 <input type="checkbox" checked={form.dismissible} onChange={set('dismissible')} className="h-4 w-4 rounded border-gray-300 text-blue-600" />
                 People can close it
               </label>
@@ -120,14 +120,14 @@ export default function SiteNoticePage() {
                 <input type="datetime-local" value={form.expiresAt} onChange={set('expiresAt')} className={inputClass} />
               </Field>
             </div>
-            <div className="flex justify-end">
+            <div className="flex justify-end border-t border-gray-100 pt-5">
               <Button variant="primary" onClick={save} disabled={saving || (form.enabled && !form.message.trim())}>{saving ? 'Saving…' : 'Save'}</Button>
             </div>
           </div>
         </Card>
-        <Card title="Preview">
+        <Card title="Preview" className="order-1 lg:sticky lg:top-20 lg:order-2">
           {form.message.trim() ? (
-            <div className={`rounded-xl px-4 py-2.5 text-body-sm shadow-lg ${tone}`}>
+            <div className={`rounded-lg px-4 py-3 text-body-sm ${tone}`}>
               {form.message}
               {form.link && <span className="ml-2 font-semibold underline">{form.linkText || 'Learn more'}</span>}
             </div>

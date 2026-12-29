@@ -3,8 +3,8 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigationType 
 import CookieConsentManager from './components/CookieConsentManager';
 import SEO from './components/SEO';
 import { SiteLayout, CTA } from './components/site';
-import { getRouteSeo } from './seo/seoUtils';
-import { RIVALS } from './data/competitors';
+import { IS_PREVIEW } from './content/preview';
+import { COMPARE_SLUGS, SiteContentProvider, useRouteSeo } from './content/siteContent';
 
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const CustomersPage = lazy(() => import('./pages/CustomersPage'));
@@ -41,7 +41,7 @@ function ScrollToTop() {
 function Page({ path, children }) {
   return (
     <>
-      <SEO route={getRouteSeo(path)} />
+      <SEO route={useRouteSeo(path)} />
       {children}
     </>
   );
@@ -71,9 +71,10 @@ function NotFoundPage() {
 
 function App() {
   return (
+    <SiteContentProvider>
     <BrowserRouter>
       <ScrollToTop />
-      <CookieConsentManager />
+      {IS_PREVIEW ? null : <CookieConsentManager />}
       <Suspense fallback={<div className="min-h-screen bg-white" />}>
         <Routes>
           <Route path="/" element={<Page path="/"><LandingPage /></Page>} />
@@ -91,8 +92,8 @@ function App() {
           <Route path="/terms" element={<Page path="/terms"><TermsPage /></Page>} />
           <Route path="/cookie-policy" element={<Page path="/cookie-policy"><CookiePolicyPage /></Page>} />
           <Route path="/compare" element={<Page path="/compare"><CompareHubPage /></Page>} />
-          {RIVALS.map((r) => (
-            <Route key={r.slug} path={`/compare/${r.slug}`} element={<Page path={`/compare/${r.slug}`}><CompetitorPage slug={r.slug} /></Page>} />
+          {COMPARE_SLUGS.map((slug) => (
+            <Route key={slug} path={`/compare/${slug}`} element={<Page path={`/compare/${slug}`}><CompetitorPage key={slug} slug={slug} /></Page>} />
           ))}
           {/* Blog: content from the API; each page sets its own SEO */}
           <Route path="/blog" element={<BlogListPage />} />
@@ -103,6 +104,7 @@ function App() {
         </Routes>
       </Suspense>
     </BrowserRouter>
+    </SiteContentProvider>
   );
 }
 

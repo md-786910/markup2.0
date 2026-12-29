@@ -1,0 +1,49 @@
+{
+  "hero": {
+    "title": "Cookie policy",
+    "updated": "Last updated: December 29, 2026"
+  },
+  "contents": {
+    "visible": true,
+    "title": "Table of contents"
+  },
+  "sections": {
+    "items": [
+      {
+        "title": "1. Overview",
+        "anchor": "overview",
+        "text": "This Cookie Policy explains how Kommently uses cookies and similar technologies on our landing pages and product surfaces. Cookies help us keep the site secure, remember your consent settings, improve usability, and understand how visitors interact with the experience.\n\nEssential cookies are required for the website to function. Optional cookies are only used where you have given permission through our cookie banner or preferences panel."
+      },
+      {
+        "title": "2. Types of cookies we use",
+        "anchor": "types",
+        "text": "## 2.1 Essential cookies\n\nThese cookies support core functions such as page navigation, security protections, and remembering your cookie consent choice. They cannot be turned off in our system because the site depends on them to operate correctly.\n\n## 2.2 Analytics cookies\n\nAnalytics cookies help us understand page traffic, content engagement, conversion behavior, and performance bottlenecks. We use this information to improve the landing experience and prioritize product communication more effectively.\n\n## 2.3 Preference cookies\n\nPreference cookies remember optional settings such as UI choices or non-essential interface behavior that makes the site easier to use across sessions.\n\n## 2.4 Marketing cookies\n\nMarketing cookies are used only where permitted to understand campaign effectiveness, attribution, and related landing-page performance. They are optional and can be rejected without affecting core website functionality.\n\n## 2.5 Live chat cookies\n\nOur live chat is provided by Crisp. It loads only when you choose to open a chat, and then sets cookies that keep your conversation available across pages and visits. If you never open the chat, no chat cookies are set."
+      },
+      {
+        "title": "3. Consent and lawful basis",
+        "anchor": "lawful-basis",
+        "text": "For visitors in jurisdictions that require consent, including under GDPR-style rules, we request permission before enabling any non-essential cookies. Your preferences are stored locally in your browser so we can remember your selection.\n\nEssential cookies are processed on the basis of legitimate operation and security of the service. Optional cookies are processed only after consent."
+      },
+      {
+        "title": "4. How to manage preferences",
+        "anchor": "manage",
+        "text": "You can accept all optional cookies, reject optional cookies, or customize your settings through the cookie banner and preferences modal on the site.\n\n- Use the cookie banner on first visit to make an initial choice.\n- Change your choice at any time with the \"Cookie settings\" link at the bottom of every page.\n- Clear browser storage if you want to remove saved local consent data manually."
+      },
+      {
+        "title": "5. Retention and storage",
+        "anchor": "retention",
+        "text": "Consent preferences are stored locally in your browser using localStorage so the site can remember your cookie settings between visits. This stored consent record includes your selected preferences, a status value, and the time the decision was saved."
+      },
+      {
+        "title": "6. Updates to this policy",
+        "anchor": "updates",
+        "text": "We may update this Cookie Policy to reflect legal, product, or operational changes. When we make significant changes, we will update the revision date and may refresh the consent request where required."
+      },
+      {
+        "title": "7. Contact us",
+        "anchor": "contact",
+        "text": "If you have questions about this Cookie Policy or how consent is handled, contact us at [hello@kommently.app](mailto:hello@kommently.app)."
+      }
+    ]
+  }
+}

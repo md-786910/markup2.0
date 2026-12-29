@@ -1,0 +1,73 @@
+{
+  "organization": {
+    "step": "Organization",
+    "title": "Set up your workspace",
+    "lead": "This is your team's shared space for all projects.",
+    "banner": "Includes a {trial} with full Pro features. No credit card required.",
+    "name": {
+      "field": "Workspace name",
+      "example": "Acme Inc."
+    },
+    "logo": {
+      "field": "Workspace logo",
+      "upload": "Click to upload",
+      "hint": "PNG, JPG or GIF, max 5MB"
+    },
+    "back": "Back",
+    "submit": "Continue",
+    "login": {
+      "text": "Already have an account?",
+      "linkLabel": "Sign in"
+    }
+  },
+  "account": {
+    "step": "Account",
+    "title": "Create your account",
+    "lead": "Set up your account for {organization}",
+    "banner": "Your workspace starts with a {trial}. No card needed to begin.",
+    "name": {
+      "field": "Full name",
+      "example": "John Doe"
+    },
+    "email": {
+      "field": "Work email",
+      "example": "you@company.com"
+    },
+    "password": {
+      "field": "Password",
+      "example": "Min 8 characters",
+      "hint": "At least 8 characters."
+    },
+    "confirm": {
+      "field": "Confirm password",
+      "example": "Re-enter password"
+    },
+    "photo": {
+      "field": "Profile photo",
+      "upload": "Upload photo"
+    },
+    "back": "Back",
+    "submit": "Continue"
+  },
+  "plan": {
+    "step": "Plan",
+    "title": "Choose your plan",
+    "lead": "Start free without a card, or subscribe now.",
+    "trial": {
+      "title": "Free trial",
+      "points": [
+        "All Pro features",
+        "No credit card required",
+        "Choose a plan any time before the trial ends"
+      ]
+    },
+    "popular": "Most popular",
+    "back": "Back",
+    "trialButton": "Start {trialDays}-day free trial",
+    "freeButton": "Start with Free",
+    "paidButton": "Continue to payment",
+    "trialNote": "No credit card required. We'll email you before your {trialDays}-day trial ends so you can pick a plan in Settings → Billing.",
+    "freeNote": "No credit card required. You can upgrade any time from Settings → Billing.",
+    "paidNote": "You'll be redirected to a secure payment gateway after we set up your workspace."
+  }
+}

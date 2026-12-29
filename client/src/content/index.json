@@ -1,0 +1,53 @@
+[
+  {
+    "key": "app-login",
+    "app": true,
+    "path": null,
+    "appPath": "/login",
+    "previewPath": "/login",
+    "name": "Log in",
+    "group": "Log in and sign up"
+  },
+  {
+    "key": "app-signup",
+    "app": true,
+    "path": null,
+    "appPath": "/onboarding",
+    "previewPath": "/onboarding",
+    "name": "Sign up",
+    "group": "Log in and sign up"
+  },
+  {
+    "key": "app-invite",
+    "app": true,
+    "path": null,
+    "previewPath": "/signup",
+    "name": "Sign up with an invitation",
+    "group": "Log in and sign up"
+  },
+  {
+    "key": "app-forgot",
+    "app": true,
+    "path": null,
+    "appPath": "/forgot-password",
+    "previewPath": "/forgot-password",
+    "name": "Forgot password",
+    "group": "Log in and sign up"
+  },
+  {
+    "key": "app-reset",
+    "app": true,
+    "path": null,
+    "previewPath": "/reset-password/preview",
+    "name": "Reset password",
+    "group": "Log in and sign up"
+  },
+  {
+    "key": "app-panel",
+    "app": true,
+    "path": null,
+    "previewPath": "/login",
+    "name": "Left side of these screens",
+    "group": "Log in and sign up"
+  }
+]

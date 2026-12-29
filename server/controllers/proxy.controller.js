@@ -24,7 +24,7 @@ const { SECURE_COOKIES } = require("../config/env");
 // --- Outbound proxy for blocked connections ---
 const OUTBOUND_PROXY = process.env.OUTBOUND_PROXY;
 const proxyAgent = OUTBOUND_PROXY ? new HttpsProxyAgent(OUTBOUND_PROXY) : null;
-if (proxyAgent) console.log(`Outbound proxy configured: ${OUTBOUND_PROXY}`);
+if (proxyAgent) console.log("Outbound proxy configured"); // not its URL: it can hold a password
 
 // --- Cloudflare Worker relay (fast fallback for blocked domains) ---
 const FALLBACK_RELAY_URL = process.env.FALLBACK_RELAY_URL;
@@ -470,6 +470,14 @@ async function processResponse(req, res, response, url, projectId, serverBase, w
     "service-worker-allowed", "clear-site-data",
     // Keep our no-referrer policy: the proxied URL carries the project proxy token
     "referrer-policy",
+    // These would apply to the whole API origin, not to the reviewed site:
+    // error reporting to the site's server, other hosts for our address, and
+    // which sites may read or embed the response
+    "nel", "report-to", "reporting-endpoints", "alt-svc", "set-cookie2",
+    "cross-origin-opener-policy", "cross-origin-opener-policy-report-only",
+    "cross-origin-embedder-policy", "cross-origin-embedder-policy-report-only",
+    "cross-origin-resource-policy", "origin-agent-cluster",
+    "access-control-allow-origin", "access-control-allow-credentials",
   ]);
   Object.entries(response.headers).forEach(([key, value]) => {
     if (!headersToSkip.has(key.toLowerCase())) {
@@ -488,6 +496,12 @@ async function processResponse(req, res, response, url, projectId, serverBase, w
   }
 
   const isGetRequest = req.method === 'GET';
+
+  // Fetched with the reviewer's sign-in on that site: nobody else may get this copy
+  const personal = !!res.locals.siteCredentials;
+  if (personal && /^public/.test(res.getHeader('Cache-Control') || '')) {
+    res.setHeader('Cache-Control', res.getHeader('Cache-Control').replace('public', 'private'));
+  }
 
   // Pass the site's own status through (a 404 or 401 from its API must stay one:
   // site code checks response.ok, and failed requests are captured on pins)
@@ -522,14 +536,14 @@ async function processResponse(req, res, response, url, projectId, serverBase, w
   const isCssUrl = /\.css(\?|$)/i.test(url);
   if (isGetRequest && (contentType.includes("text/css") || (isCssUrl && !contentType.includes("javascript") && !contentType.includes("text/html")))) {
     const cacheKey = `css:${url}:${projectId}:${serverBase}:${workerBase || ''}:${isGuest ? 'g' : 'u'}`;
-    const cached = rewriteCache.get(cacheKey);
+    const cached = personal ? null : rewriteCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < REWRITE_CACHE_TTL) {
       res.setHeader("Content-Type", "text/css; charset=utf-8");
       return res.send(cached.value);
     }
     const css = response.data.toString("utf-8");
     const rewritten = rewriteCssUrls(css, url, projectId, serverBase, workerBase, isGuest);
-    if (response.status < 300) rewriteCacheSet(cacheKey, rewritten);
+    if (response.status < 300 && !personal) rewriteCacheSet(cacheKey, rewritten);
     res.setHeader("Content-Type", "text/css; charset=utf-8");
     return res.send(rewritten);
   }
@@ -537,14 +551,14 @@ async function processResponse(req, res, response, url, projectId, serverBase, w
   if (isGetRequest && (contentType.includes("javascript") || contentType.includes("text/javascript") ||
       contentType.includes("application/x-javascript"))) {
     const cacheKey = `js:${url}:${projectId}:${serverBase}:${workerBase || ''}:${isGuest ? 'g' : 'u'}`;
-    const cached = rewriteCache.get(cacheKey);
+    const cached = personal ? null : rewriteCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < REWRITE_CACHE_TTL) {
       res.setHeader("Content-Type", contentType);
       return res.send(cached.value);
     }
     const js = response.data.toString("utf-8");
     const rewritten = rewriteJsUrls(js, url, projectId, serverBase, workerBase, isGuest);
-    if (response.status < 300) rewriteCacheSet(cacheKey, rewritten);
+    if (response.status < 300 && !personal) rewriteCacheSet(cacheKey, rewritten);
     res.setHeader("Content-Type", contentType);
     return res.send(rewritten);
   }
@@ -772,6 +786,8 @@ exports.proxyPage = asyncHandler(async (req, res) => {
         axiosConfig.headers['Authorization'] = 'Bearer ' + lsAuth[1];
       }
     }
+
+    res.locals.siteCredentials = !!(axiosConfig.headers['Cookie'] || axiosConfig.headers['Authorization']);
 
     // Forward raw body for non-GET/HEAD requests (body is a Buffer from express.raw())
     if (req.method !== 'GET' && req.method !== 'HEAD' && req.body && req.body.length > 0) {

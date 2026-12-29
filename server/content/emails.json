@@ -1,0 +1,802 @@
+[
+  {
+    "key": "email-invitation",
+    "email": true,
+    "path": null,
+    "name": "Invitation",
+    "group": "Accounts and invitations",
+    "when": "When someone is invited to a project or workspace",
+    "vars": {
+      "inviter": "who sent the invitation",
+      "project": "the project or workspace",
+      "expires": "how long the invitation works"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "{inviter} invited you to {project} on Kommently",
+        "preheader": "Join {project} and start reviewing with your team.",
+        "pill": "Invitation",
+        "title": "Join {project} on Kommently",
+        "text": "**{inviter}** invited you to review and collaborate on **{project}**.",
+        "more": "Drop pins directly on the page, leave comments, and resolve feedback together — all in one place.",
+        "submit": "Accept invitation",
+        "note": "This invitation expires in {expires}. If you weren't expecting it, you can safely ignore this email."
+      }
+    }
+  },
+  {
+    "key": "email-verification",
+    "email": true,
+    "path": null,
+    "name": "Verification code",
+    "group": "Accounts and invitations",
+    "when": "When someone signs up and confirms their email address",
+    "vars": {
+      "code": "the 6-digit code",
+      "expires": "how long the code works"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "{code} is your Kommently verification code",
+        "preheader": "Your verification code is {code}. It expires in {expires}.",
+        "pill": "Verify email",
+        "title": "Confirm your email address",
+        "text": "Enter this code to finish creating your Kommently workspace.",
+        "caption": "Expires in {expires}",
+        "note": "Never share this code with anyone. If you didn't try to sign up, you can safely ignore this email."
+      }
+    }
+  },
+  {
+    "key": "email-password-reset",
+    "email": true,
+    "path": null,
+    "name": "Password reset",
+    "group": "Accounts and invitations",
+    "when": "When a customer forgot their password",
+    "vars": {
+      "expires": "how long the link works"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Reset your Kommently password",
+        "preheader": "Use this link to choose a new password. It expires in {expires}.",
+        "pill": "Security",
+        "title": "Reset your password",
+        "text": "We received a request to reset the password for your Kommently account. Click below to choose a new one.",
+        "submit": "Reset password",
+        "note": "This link expires in **{expires}**. If you didn't request a reset, you can ignore this email — your password won't change."
+      }
+    }
+  },
+  {
+    "key": "email-new-pin",
+    "email": true,
+    "path": null,
+    "name": "New feedback",
+    "group": "Feedback on projects",
+    "when": "When someone adds a pin",
+    "vars": {
+      "actor": "who did it",
+      "project": "the project",
+      "pin": "the pin number, like #12",
+      "page": "the page it is on"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "New feedback {pin} on {project}",
+        "preheader": "{actor} left new feedback on {project}.",
+        "title": "{actor} left new feedback",
+        "subtitle": "on **{project}**",
+        "submit": "View feedback",
+        "rows": {
+          "pin": "Pin",
+          "page": "Page",
+          "addedBy": "Added by"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-comment",
+    "email": true,
+    "path": null,
+    "name": "New comment",
+    "group": "Feedback on projects",
+    "when": "When someone comments on a pin",
+    "vars": {
+      "actor": "who did it",
+      "project": "the project",
+      "pin": "the pin number, like #12"
+    },
+    "varsFor": {
+      "preheader": {
+        "actor": "who did it",
+        "project": "the project",
+        "pin": "the pin number, like #12",
+        "comment": "the start of the comment"
+      }
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "{actor} commented on {pin} in {project}",
+        "preheader": "{actor}: {comment}",
+        "title": "New comment",
+        "subtitle": "on **{project}**",
+        "line": "**{actor}** commented on **{pin}**",
+        "submit": "Reply in Kommently"
+      }
+    }
+  },
+  {
+    "key": "email-mention",
+    "email": true,
+    "path": null,
+    "name": "Mention",
+    "group": "Feedback on projects",
+    "when": "When someone is mentioned with @ in a comment",
+    "vars": {
+      "actor": "who did it",
+      "project": "the project",
+      "pin": "the pin number, like #12"
+    },
+    "varsFor": {
+      "preheader": {
+        "actor": "who did it",
+        "project": "the project",
+        "pin": "the pin number, like #12",
+        "comment": "the start of the comment"
+      }
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "{actor} mentioned you in {project}",
+        "preheader": "{actor}: {comment}",
+        "title": "{actor} mentioned you",
+        "subtitle": "on **{project}**",
+        "line": "**{actor}** mentioned you on **{pin}**",
+        "submit": "Reply in Kommently",
+        "reason": "You're receiving this because **{actor}** mentioned you."
+      }
+    }
+  },
+  {
+    "key": "email-pin-status",
+    "email": true,
+    "path": null,
+    "name": "Pin resolved or reopened",
+    "group": "Feedback on projects",
+    "when": "When someone resolves a pin or opens it again",
+    "vars": {
+      "actor": "who did it",
+      "project": "the project",
+      "pin": "the pin number, like #12"
+    },
+    "sections": {
+      "email": "When a pin is resolved",
+      "emailReopened": "When a pin is opened again"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "{actor} resolved {pin} in {project}",
+        "preheader": "{actor} marked {pin} as resolved.",
+        "title": "Feedback {pin} resolved",
+        "subtitle": "on **{project}**",
+        "text": "**{actor}** resolved pin **{pin}**.",
+        "status": "Resolved",
+        "submit": "View feedback",
+        "rows": {
+          "pin": "Pin",
+          "status": "Status",
+          "updatedBy": "Updated by"
+        }
+      },
+      "emailReopened": {
+        "subject": "{actor} reopened {pin} in {project}",
+        "preheader": "{actor} marked {pin} as open.",
+        "title": "Feedback {pin} reopened",
+        "subtitle": "on **{project}**",
+        "text": "**{actor}** reopened pin **{pin}**.",
+        "status": "Open",
+        "submit": "View feedback",
+        "rows": {
+          "pin": "Pin",
+          "status": "Status",
+          "updatedBy": "Updated by"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-digest",
+    "email": true,
+    "path": null,
+    "name": "Several updates in one email",
+    "group": "Feedback on projects",
+    "when": "When several things happen in a project within a few minutes",
+    "vars": {
+      "count": "how many updates there are",
+      "what": "the matching words from “Words for the updates”",
+      "project": "the project",
+      "time": "when the first one happened"
+    },
+    "varsFor": {
+      "lines": {
+        "actor": "who did it",
+        "pin": "the pin number, like #12",
+        "page": "the page the pin is on"
+      }
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "{count} {what} on {project}",
+        "since": "since {time}",
+        "submit": "Review all in Kommently",
+        "what": {
+          "comment": "new comment",
+          "comments": "new comments",
+          "mention": "new mention",
+          "mentions": "new mentions",
+          "pin": "new pin",
+          "pins": "new pins",
+          "status": "new status change",
+          "statuses": "new status changes",
+          "update": "new update",
+          "updates": "new updates"
+        },
+        "lines": {
+          "pin": "**{actor}** added feedback **{pin}** on {page}",
+          "comment": "**{actor}** commented on **{pin}**",
+          "mention": "**{actor}** mentioned you on **{pin}**",
+          "resolved": "**{actor}** resolved **{pin}**",
+          "reopened": "**{actor}** reopened **{pin}**"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-deadline",
+    "email": true,
+    "path": null,
+    "name": "Feedback deadline",
+    "group": "Feedback on projects",
+    "when": "One day before feedback on a project closes",
+    "vars": {
+      "project": "the project",
+      "deadline": "when feedback closes"
+    },
+    "sections": {
+      "email": "To members of the project",
+      "emailGuest": "To guests who left feedback"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Feedback on {project} closes {deadline}",
+        "preheader": "Feedback on {project} closes in less than 24 hours.",
+        "title": "Feedback closes in less than 24 hours",
+        "text": "Feedback on **{project}** closes at **{deadline}**. After that, only people who manage the project can reply.",
+        "submit": "Open the project"
+      },
+      "emailGuest": {
+        "subject": "Feedback on {project} closes {deadline}",
+        "preheader": "Feedback on {project} closes in less than 24 hours.",
+        "title": "Feedback closes in less than 24 hours",
+        "text": "The team behind **{project}** collects feedback until **{deadline}**. Add anything you still want to say before then.",
+        "submit": "Open the review",
+        "reason": "You're receiving this because you left feedback on **{project}**."
+      }
+    }
+  },
+  {
+    "key": "email-trial-ending",
+    "email": true,
+    "path": null,
+    "name": "Trial ends soon",
+    "group": "Free trial",
+    "when": "7, 3 and 1 days before the free trial ends",
+    "vars": {
+      "workspace": "the workspace name",
+      "days": "the days left, like “3 days”",
+      "date": "the day the trial ends"
+    },
+    "sections": {
+      "email": "7 and 3 days before",
+      "emailLastDay": "On the last day"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Your Kommently trial ends in {days} — {workspace}",
+        "preheader": "Choose a plan before {date} to keep {workspace} active.",
+        "pill": "Free trial",
+        "title": "Your trial ends in {days}",
+        "text": "Your free trial of **{workspace}** ends on **{date}**. Add your payment details and choose a plan to keep your projects, pins and comments available to your team.",
+        "submit": "Choose a plan",
+        "note": "If you don't choose a plan, the workspace is locked when the trial ends. Your data is kept and access comes back as soon as you subscribe.",
+        "rows": {
+          "workspace": "Workspace",
+          "trialEnds": "Trial ends"
+        }
+      },
+      "emailLastDay": {
+        "subject": "Last day of your Kommently trial — {workspace}",
+        "preheader": "Choose a plan before {date} to keep {workspace} active.",
+        "pill": "Free trial",
+        "title": "Your trial ends tomorrow",
+        "text": "Your free trial of **{workspace}** ends on **{date}**. Add your payment details and choose a plan to keep your projects, pins and comments available to your team.",
+        "submit": "Choose a plan",
+        "note": "If you don't choose a plan, the workspace is locked when the trial ends. Your data is kept and access comes back as soon as you subscribe.",
+        "rows": {
+          "workspace": "Workspace",
+          "trialEnds": "Trial ends"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-trial-ended",
+    "email": true,
+    "path": null,
+    "name": "Trial has ended",
+    "group": "Free trial",
+    "when": "When the free trial is over and the workspace is locked",
+    "vars": {
+      "workspace": "the workspace name"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Your Kommently trial has ended — {workspace} is locked",
+        "preheader": "Choose a plan to unlock {workspace}.",
+        "pill": "Trial ended",
+        "title": "{workspace} has been locked",
+        "callout": "Your free trial has ended, so the workspace is now read-only.",
+        "text": "Your team can still sign in and view projects, but new feedback, comments and changes are paused. Choose a plan and access is restored **instantly** — nothing has been deleted.",
+        "submit": "Choose a plan & unlock"
+      }
+    }
+  },
+  {
+    "key": "email-invoice",
+    "email": true,
+    "path": null,
+    "name": "New invoice",
+    "group": "Payments",
+    "when": "When the monthly invoice is ready",
+    "vars": {
+      "workspace": "the workspace name",
+      "plan": "the plan name",
+      "amount": "the amount, with its currency",
+      "date": "the due date"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Your Kommently invoice for {workspace} — {amount} due {date}",
+        "preheader": "{amount} for the {plan} plan, due {date}.",
+        "pill": "Invoice",
+        "title": "Your monthly invoice is ready",
+        "text": "Thanks for using Kommently! Here's the invoice for **{workspace}**.",
+        "monthly": "{plan} · Monthly",
+        "submit": "Pay invoice",
+        "note": "Pay before the due date to keep your workspace active for your whole team.",
+        "rows": {
+          "workspace": "Workspace",
+          "plan": "Plan",
+          "dueDate": "Due date",
+          "amountDue": "Amount due"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-payment-reminder",
+    "email": true,
+    "path": null,
+    "name": "Payment reminder",
+    "group": "Payments",
+    "when": "When an invoice is not paid yet",
+    "vars": {
+      "workspace": "the workspace name",
+      "days": "the days left, like “3 days”",
+      "amount": "the amount, with its currency"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Reminder: {amount} due in {days} — {workspace}",
+        "preheader": "Your invoice for {workspace} is due in {days}.",
+        "pill": "Payment reminder",
+        "title": "Your invoice is due soon",
+        "text": "A friendly reminder that the invoice for **{workspace}** is still unpaid.",
+        "submit": "Pay now",
+        "note": "Already paid? Thanks — you can ignore this email.",
+        "rows": {
+          "workspace": "Workspace",
+          "timeLeft": "Time left",
+          "amountDue": "Amount due"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-payment-urgent",
+    "email": true,
+    "path": null,
+    "name": "Last payment reminder",
+    "group": "Payments",
+    "when": "Shortly before a workspace is locked for an unpaid invoice",
+    "vars": {
+      "workspace": "the workspace name",
+      "days": "the days left, like “3 days”",
+      "amount": "the amount, with its currency"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Action needed: {workspace} will be locked in {days}",
+        "preheader": "Pay {amount} within {days} to keep your workspace active.",
+        "pill": "Action needed",
+        "title": "Pay now to avoid losing access",
+        "callout": "**{workspace}** will be locked in **{days}** if the invoice remains unpaid.",
+        "text": "Once locked, your team can still sign in, but won't be able to add feedback, comments or projects until payment is received.",
+        "submit": "Pay now",
+        "rows": {
+          "workspace": "Workspace",
+          "timeLeft": "Time left",
+          "amountDue": "Amount due"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-locked",
+    "email": true,
+    "path": null,
+    "name": "Workspace locked",
+    "group": "Payments",
+    "when": "When a workspace is locked for an unpaid invoice",
+    "vars": {
+      "workspace": "the workspace name",
+      "amount": "the amount, with its currency"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "{workspace} is locked — pay to restore access",
+        "preheader": "Your workspace is locked because {amount} is overdue.",
+        "pill": "Workspace locked",
+        "title": "{workspace} has been locked",
+        "callout": "Your invoice of **{amount}** is overdue, so the workspace is now read-only.",
+        "text": "Your team can still sign in and view projects, but new feedback, comments and changes are paused. Pay the outstanding invoice and access is restored **instantly**.",
+        "status": "Locked",
+        "submit": "Pay & unlock workspace",
+        "rows": {
+          "workspace": "Workspace",
+          "status": "Status",
+          "amountOverdue": "Amount overdue"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-receipt",
+    "email": true,
+    "path": null,
+    "name": "Payment received",
+    "group": "Payments",
+    "when": "When a payment went through",
+    "vars": {
+      "workspace": "the workspace name",
+      "plan": "the plan name",
+      "amount": "the amount, with its currency",
+      "date": "the day the plan is paid until"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Payment received — {amount} for {workspace}",
+        "preheader": "Thanks! Your {plan} plan is active until {date}.",
+        "pill": "Receipt",
+        "title": "Thanks for your payment",
+        "text": "We received your payment for **{workspace}**. Your invoice is ready to download.",
+        "monthly": "{plan} · Monthly",
+        "submit": "Download invoice",
+        "rows": {
+          "invoice": "Invoice",
+          "plan": "Plan",
+          "paidUntil": "Paid until",
+          "amountPaid": "Amount paid"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-payment-failed",
+    "email": true,
+    "path": null,
+    "name": "Payment failed",
+    "group": "Payments",
+    "when": "When a payment did not go through",
+    "vars": {
+      "workspace": "the workspace name",
+      "amount": "the amount, with its currency"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Payment failed — {workspace}",
+        "preheader": "Your payment of {amount} didn't go through.",
+        "pill": "Payment failed",
+        "title": "Your payment didn't go through",
+        "text": "We couldn't complete your payment of **{amount}** for **{workspace}**. No money was taken. Please try again, or use a different payment method.",
+        "submit": "Try again",
+        "note": "If this keeps happening, your bank may have declined the charge. Contact your bank or reply to this email."
+      }
+    }
+  },
+  {
+    "key": "email-cancelled",
+    "email": true,
+    "path": null,
+    "name": "Subscription cancelled",
+    "group": "Payments",
+    "when": "When a customer cancels their plan",
+    "vars": {
+      "workspace": "the workspace name",
+      "plan": "the plan name",
+      "date": "the last day of the plan"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Your {plan} plan is cancelled — {workspace}",
+        "preheader": "You keep {plan} until {date}. You won't be charged again.",
+        "pill": "Subscription cancelled",
+        "title": "Your subscription is cancelled",
+        "text": "**{workspace}** keeps the {plan} plan until **{date}**. After that it moves to the Free plan and you won't be charged again. Your projects and comments are kept.",
+        "submit": "Keep my subscription",
+        "note": "Changed your mind? You can resume any time before the end date."
+      }
+    }
+  },
+  {
+    "key": "email-support-reply",
+    "email": true,
+    "path": null,
+    "name": "Support reply",
+    "group": "Support",
+    "when": "When you answer or resolve a support request",
+    "vars": {
+      "number": "the number of the request",
+      "topic": "the subject the customer wrote",
+      "name": "who of your team replied"
+    },
+    "sections": {
+      "email": "When you reply",
+      "emailResolved": "When you mark it as resolved"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Re: #{number} {topic}",
+        "preheader": "{name} from Kommently support replied.",
+        "pill": "Kommently support",
+        "title": "{name} replied to your request",
+        "sender": "Kommently support",
+        "text": "Reply in the app to continue the conversation.",
+        "submit": "View your request"
+      },
+      "emailResolved": {
+        "subject": "Resolved: #{number} {topic}",
+        "preheader": "We marked your request as resolved.",
+        "pill": "Kommently support",
+        "title": "Your request is resolved",
+        "sender": "Kommently support",
+        "text": "If something is still not right, reply in the app and the request opens again.",
+        "submit": "View your request"
+      }
+    }
+  },
+  {
+    "key": "email-contact-form",
+    "email": true,
+    "path": null,
+    "name": "Contact form message",
+    "group": "To your own team",
+    "when": "When someone uses the contact form of the website",
+    "vars": {
+      "name": "the sender",
+      "email": "their email address",
+      "topic": "the topic they chose"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "[Support] {topic} from {name}",
+        "preheader": "{name} ({email}) wrote about {topic}.",
+        "pill": "Website contact form",
+        "title": "{topic}",
+        "note": "Reply to this email to answer the sender directly.",
+        "rows": {
+          "from": "From",
+          "email": "Email",
+          "topic": "Topic"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-support-team",
+    "email": true,
+    "path": null,
+    "name": "Support request",
+    "group": "To your own team",
+    "when": "When a customer opens a support request or replies to one",
+    "vars": {
+      "number": "the number of the request",
+      "topic": "the subject the customer wrote",
+      "name": "the customer",
+      "workspace": "the workspace name"
+    },
+    "sections": {
+      "email": "New request",
+      "emailReply": "Reply from the customer"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "#{number} {topic}",
+        "preheader": "{name} ({workspace}) opened a request.",
+        "pill": "New support request",
+        "title": "{topic}",
+        "submit": "Open in the admin panel",
+        "note": "Reply from the admin panel so the answer is kept with the request.",
+        "rows": {
+          "request": "Request",
+          "from": "From",
+          "organization": "Organization",
+          "category": "Category",
+          "priority": "Priority",
+          "replyBy": "Reply by"
+        }
+      },
+      "emailReply": {
+        "subject": "#{number} New reply: {topic}",
+        "preheader": "{name} ({workspace}) replied.",
+        "pill": "Support reply",
+        "title": "{topic}",
+        "submit": "Open in the admin panel",
+        "note": "Reply from the admin panel so the answer is kept with the request.",
+        "rows": {
+          "request": "Request",
+          "from": "From",
+          "organization": "Organization",
+          "category": "Category",
+          "priority": "Priority"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-alert",
+    "email": true,
+    "path": null,
+    "name": "Alert",
+    "group": "To your own team",
+    "when": "When something needs your attention, like a failed payment",
+    "vars": {
+      "alert": "what happened",
+      "event": "the technical name of the alert"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "[Kommently alert] {alert}",
+        "submit": "Open in the admin panel",
+        "note": "Automatic alert ({event}).",
+        "levels": {
+          "critical": "Needs action now",
+          "warning": "Needs attention",
+          "info": "For your information"
+        }
+      }
+    }
+  },
+  {
+    "key": "email-admin-invite",
+    "email": true,
+    "path": null,
+    "name": "Invitation to the admin team",
+    "group": "To your own team",
+    "when": "When someone is added to the admin team",
+    "vars": {
+      "name": "the new admin",
+      "inviter": "who added them",
+      "expires": "how long the link works"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "{inviter} added you to the Kommently admin team",
+        "preheader": "Set your password to open the admin panel. The link works for {expires}.",
+        "pill": "Admin team",
+        "title": "Welcome to the admin team, {name}",
+        "text": "**{inviter}** gave you access to the Kommently admin panel, where we manage customers, plans and billing.",
+        "submit": "Set your password",
+        "note": "This link works for **{expires}**. After setting your password you will turn on two-step sign-in with an authenticator app on your phone."
+      }
+    }
+  },
+  {
+    "key": "email-admin-reset",
+    "email": true,
+    "path": null,
+    "name": "Password reset for admins",
+    "group": "To your own team",
+    "when": "When someone forgot their password for this admin panel",
+    "vars": {
+      "expires": "how long the link works"
+    },
+    "seo": null,
+    "content": {
+      "email": {
+        "subject": "Reset your Kommently password",
+        "preheader": "Use this link to choose a new password. It expires in {expires}.",
+        "pill": "Security",
+        "title": "Reset your password",
+        "text": "We received a request to reset the password for your Kommently account. Click below to choose a new one.",
+        "submit": "Reset password",
+        "note": "This link expires in **{expires}**. If you didn't request a reset, you can ignore this email — your password won't change."
+      }
+    }
+  },
+  {
+    "key": "email-shared",
+    "email": true,
+    "path": null,
+    "name": "Footers",
+    "group": "Shared by several emails",
+    "when": "The end of every email",
+    "vars": {},
+    "varsFor": {
+      "emailProject": {
+        "project": "the project"
+      },
+      "emailBilling": {
+        "workspace": "the workspace name"
+      }
+    },
+    "sections": {
+      "emailProject": "Feedback emails",
+      "emailBilling": "Trial and payment emails",
+      "emailEvery": "All emails"
+    },
+    "seo": null,
+    "content": {
+      "emailProject": {
+        "prefs": "Too many emails?",
+        "mute": "Mute {project}",
+        "reason": "You're receiving this because you're a member of **{project}**.",
+        "manage": "Manage notifications"
+      },
+      "emailBilling": {
+        "reason": "You're receiving this as the owner of **{workspace}**.",
+        "manage": "View billing"
+      },
+      "emailEvery": {
+        "linkHelp": "Button not working? Paste this link into your browser:",
+        "tagline": "Visual feedback for websites and documents"
+      }
+    }
+  }
+]

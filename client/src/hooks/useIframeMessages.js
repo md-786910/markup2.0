@@ -95,7 +95,7 @@ export function useIframeMessages() {
     screenshot: null,
     // The pin-mode click the screenshot belongs to (frame's clickId)
     screenshotClickId: null,
-    // Set when the proxy could not load the site: { kind: 'blocked'|'unreachable', domain }
+    // Set when the proxy could not load the site: { kind: 'blocked'|'unreachable'|'left', domain }
     blocked: null,
   });
 
@@ -130,7 +130,7 @@ export function useIframeMessages() {
         case "MARKUP_BLOCKED":
           setState((prev) => ({
             ...prev,
-            blocked: { kind: data.kind === 'blocked' ? 'blocked' : 'unreachable', domain: data.domain || '' },
+            blocked: { kind: ['blocked', 'left'].includes(data.kind) ? data.kind : 'unreachable', domain: data.domain || '' },
           }));
           break;
         case "MARKUP_READY":
@@ -200,6 +200,11 @@ export function useIframeMessages() {
     setState((prev) => ({ ...prev, lastClick: null }));
   }, []);
 
+  // The page is still there behind the message (kind 'left')
+  const clearBlocked = useCallback(() => {
+    setState((prev) => ({ ...prev, blocked: null }));
+  }, []);
+
   const resetReady = useCallback(() => {
     setState((prev) => ({ ...prev, ready: false }));
   }, []);
@@ -208,5 +213,5 @@ export function useIframeMessages() {
     setState((prev) => ({ ...prev, screenshot: null, screenshotClickId: null }));
   }, []);
 
-  return { ...state, scroll: scrollRef, clearLastClick, resetReady, clearScreenshot, onScreenshot };
+  return { ...state, scroll: scrollRef, clearLastClick, clearBlocked, resetReady, clearScreenshot, onScreenshot };
 }

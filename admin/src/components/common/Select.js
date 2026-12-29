@@ -77,11 +77,11 @@ export default function Select({ value, onChange, children, variant = 'field', h
   };
 
   const filter = variant === 'filter';
-  const tone = filter && highlight ? 'border-blue-200 text-blue-700' : 'border-gray-200 text-gray-900';
+  const tone = filter && highlight ? 'border-blue-300 bg-blue-50 font-medium text-blue-700' : 'border-gray-200 text-gray-900';
   const ring = open ? 'border-blue-600 ring-2 ring-blue-600/15' : '';
 
   return (
-    <div ref={rootRef} className={`relative ${filter ? 'inline-block' : 'w-full'} ${className}`}>
+    <div ref={rootRef} className={`relative ${filter ? 'inline-block max-sm:flex-1' : 'w-full'} ${className}`}>
       <button
         ref={buttonRef}
         type="button"
@@ -92,7 +92,7 @@ export default function Select({ value, onChange, children, variant = 'field', h
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
         aria-label={rest['aria-label']}
-        className={`flex h-9 items-center justify-between gap-2 rounded-lg border bg-white px-3 text-left text-body transition-colors hover:border-gray-300 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-400 ${filter ? 'min-w-[9rem]' : 'w-full'} ${tone} ${ring}`}
+        className={`flex h-9 items-center justify-between gap-2 rounded-lg border bg-white px-3 text-left text-body shadow-sm transition-colors sm:text-body-sm hover:border-gray-300 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-400 ${filter ? 'min-w-[8.5rem] max-sm:w-full' : 'w-full'} ${tone} ${ring}`}
       >
         <span className="truncate">{selected ? selected.label : ''}</span>
         <svg viewBox="0 0 20 20" className={`h-4 w-4 shrink-0 text-gray-400 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -121,7 +121,7 @@ export default function Select({ value, onChange, children, variant = 'field', h
                 onMouseEnter={() => !opt.disabled && setActive(i)}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => choose(opt)}
-                className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-body ${
+                className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-body sm:text-body-sm ${
                   opt.disabled ? 'cursor-not-allowed text-gray-400'
                     : `${i === active ? 'bg-gray-100' : ''} ${isSel ? 'font-medium text-gray-900' : 'text-gray-700'}`}`}
               >

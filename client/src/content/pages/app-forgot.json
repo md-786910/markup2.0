@@ -1,0 +1,22 @@
+{
+  "form": {
+    "title": "Forgot password?",
+    "lead": "Enter your email and we'll send you a reset link.",
+    "email": {
+      "field": "Email",
+      "example": "you@example.com"
+    },
+    "back": "Back",
+    "submit": "Send reset link",
+    "busy": "Sending…"
+  },
+  "under": {
+    "text": "Remember your password?",
+    "linkLabel": "Log in"
+  },
+  "sent": {
+    "title": "Check your email",
+    "text": "If an account with that email exists, we've sent a password reset link. The link expires in 1 hour.",
+    "linkLabel": "Back to log in"
+  }
+}

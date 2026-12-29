@@ -29,6 +29,9 @@ const BlogPostsPage = lazy(() => import('./pages/blog/BlogPostsPage'));
 const BlogPostEditorPage = lazy(() => import('./pages/blog/BlogPostEditorPage'));
 const BlogTermsPage = lazy(() => import('./pages/blog/BlogTermsPage'));
 const BlogMediaPage = lazy(() => import('./pages/blog/BlogMediaPage'));
+const SitePagesPage = lazy(() => import('./pages/site/SitePagesPage'));
+const SitePageEditorPage = lazy(() => import('./pages/site/SitePageEditorPage'));
+const EmailsPage = lazy(() => import('./pages/site/EmailsPage'));
 
 function PageLoader() {
   return (
@@ -74,6 +77,10 @@ function App() {
                 <Route path="/blog/tags" element={<BlogTermsPage kind="tags" />} />
                 <Route path="/blog/authors" element={<BlogTermsPage kind="authors" />} />
                 <Route path="/blog/media" element={<BlogMediaPage />} />
+                <Route path="/site-pages" element={<SitePagesPage />} />
+                <Route path="/site-pages/:pageKey" element={<SitePageEditorPage />} />
+                <Route path="/emails" element={<EmailsPage />} />
+                <Route path="/emails/:pageKey" element={<SitePageEditorPage kind="emails" />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/dashboard" />} />

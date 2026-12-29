@@ -3,12 +3,14 @@
 // `project:<id>:guests` by org role, and `user:<id>` per user).
 
 // Pin events: the team gets the whole pin; org guests get it without the
-// technical details (console errors, failed requests, environment), as on
+// technical details (console errors, failed requests, environment) and
+// without other reviewers' email addresses, as on
 // the REST API (pin.controller getPins) and on share links.
 function emitPin(io, projectId, event, pin) {
   if (!io || !pin) return;
   const full = typeof pin.toJSON === 'function' ? pin.toJSON() : pin;
   const { context, ...forGuests } = full;
+  if (forGuests.createdByGuest) forGuests.createdByGuest = { name: forGuests.createdByGuest.name };
   io.to(`project:${projectId}:team`).emit(event, { pin: full });
   io.to(`project:${projectId}:guests`).emit(event, { pin: forGuests });
 }

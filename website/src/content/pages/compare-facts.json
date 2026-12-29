@@ -1,0 +1,32 @@
+{
+  "table": {
+    "labels": {
+      "setup": "How reviewers open the site",
+      "noInstall": "Nothing to install on the site or in the browser",
+      "docs": "PDFs and images in the same tool",
+      "devInfo": "Developer details on comments (console errors, browser)",
+      "board": "Task board with assignees",
+      "integrations": "Integrations",
+      "free": "Free plan",
+      "from": "Paid plans from"
+    },
+    "kommently": {
+      "setup": "Paste the URL; the site loads in Kommently",
+      "noInstall": true,
+      "docs": true,
+      "devInfo": "Yes, on every plan: page, device, screenshot, console errors, failed requests",
+      "board": "Kanban board, assignees and priorities ({plan} and up)",
+      "integrations": "Slack, Jira, Discord, Microsoft Teams ({plan} and up)",
+      "free": "{freeProjects} projects, {freeMembers} members",
+      "from": "{price}/mo for up to {members} members"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Not stated on their site"
+  },
+  "sources": {
+    "checkedOn": "9 December 2026",
+    "before": "Checked on {checkedOn} on each vendor’s own website",
+    "after": "Prices are published list prices in USD. Products change, so check their site before you decide. Product names are trademarks of their owners; Kommently is not affiliated with them."
+  }
+}

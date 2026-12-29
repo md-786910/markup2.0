@@ -45,7 +45,8 @@ export function buildWebSiteSchema() {
   };
 }
 
-export function buildSoftwareSchema() {
+// offers: today's [name, price] pairs from the API (else the list below)
+export function buildSoftwareSchema(offers) {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -55,9 +56,9 @@ export function buildSoftwareSchema() {
     url: getSiteUrl(),
     image: absoluteUrl(site.defaultOgImage),
     description: 'Visual comment software for pinning feedback on live websites, PDFs, and launch assets with real-time collaboration and guest review links.',
-    offers: [
+    offers: (offers?.length ? offers : [
       ['Free', '0'], ['Starter', '12'], ['Pro', '29'],
-    ].map(([name, price]) => ({ '@type': 'Offer', name, price, priceCurrency: 'USD', url: absoluteUrl('/pricing') })),
+    ]).map(([name, price]) => ({ '@type': 'Offer', name, price, priceCurrency: 'USD', url: absoluteUrl('/pricing') })),
   };
 }
 
@@ -97,7 +98,7 @@ export function buildJsonLd(route) {
   return [
     schema.includes('Organization') ? buildOrganizationSchema() : null,
     schema.includes('WebSite') ? buildWebSiteSchema() : null,
-    schema.includes('SoftwareApplication') ? buildSoftwareSchema() : null,
+    schema.includes('SoftwareApplication') ? buildSoftwareSchema(route.offers) : null,
     schema.includes('FAQPage') ? buildFAQSchema(route) : null,
     schema.includes('BreadcrumbList') ? buildBreadcrumbSchema(route) : null,
   ].filter(Boolean);

@@ -4,7 +4,7 @@ import { getProjectsApi } from '../services/adminService';
 import DataTable from '../components/common/DataTable';
 import Pagination from '../components/common/Pagination';
 import FilterDropdown from '../components/common/FilterDropdown';
-import { Button, PageHeader } from '../components/common/ui';
+import { Button, FilterBar, PageHeader } from '../components/common/ui';
 import { PlanBadge, Pill } from '../components/common/StatusBadge';
 import { formatDate } from '../utils/formatters';
 
@@ -106,13 +106,13 @@ export default function ProjectsPage() {
     <div className="animate-fade-in">
       <PageHeader title="Projects" description={`${total} ${total === 1 ? 'project' : 'projects'} across all organizations`} />
 
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-        <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 p-4">
+      <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
+        <FilterBar>
           <FilterDropdown value={type} onChange={(v) => setParam('type', v)} placeholder="All types" options={[{ value: 'website', label: 'Website' }, { value: 'document', label: 'Document' }]} />
           <FilterDropdown value={status} onChange={(v) => setParam('status', v)} placeholder="Active and archived" options={[{ value: 'active', label: 'Active' }, { value: 'archived', label: 'Archived' }]} />
           <FilterDropdown value={projectStatus} onChange={(v) => setParam('progress', v)} placeholder="Any progress" options={Object.entries(PROGRESS).map(([value, label]) => ({ value, label }))} />
           {hasFilters && <Button variant="ghost" onClick={() => setParams({})}>Clear</Button>}
-        </div>
+        </FilterBar>
         <DataTable columns={columns} data={projects} loading={loading} emptyMessage={hasFilters ? 'No projects match these filters' : 'No projects yet'} />
         <Pagination page={page} totalPages={totalPages} total={total} pageSize={PAGE_SIZE} onPageChange={(p) => setParam('page', p > 1 ? String(p) : null)} />
       </div>

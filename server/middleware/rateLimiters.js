@@ -1,4 +1,5 @@
 const rateLimit = require('express-rate-limit');
+const jwt = require('jsonwebtoken');
 const { RedisStore } = require('rate-limit-redis');
 const { redisEnabled, getRedis } = require('../utils/redis');
 
@@ -70,13 +71,28 @@ const adminLimiter = rateLimit({
   ...shared,
 });
 
+// Signed-in people count on their own, so an office behind one internet address
+// doesn't share a limit. Only a token we signed counts as signed in (a made-up
+// one can't open a fresh allowance); everyone else counts per IP.
+function userOrIpKey(req) {
+  const header = req.headers.authorization || '';
+  if (header.startsWith('Bearer ')) {
+    try {
+      const { id } = jwt.verify(header.slice(7), process.env.JWT_SECRET, { algorithms: ['HS256'] });
+      if (id) return `u:${id}`;
+    } catch { /* not a customer session: count per IP */ }
+  }
+  return rateLimit.ipKeyGenerator(req.ip || '');
+}
+
 // Catch-all default for everything else.
 const globalLimiter = rateLimit({
   windowMs: FIFTEEN_MIN,
   max: 600,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: 'Rate limit exceeded.' },
+  keyGenerator: userOrIpKey,
+  message: { message: 'Too many requests in a short time. Please wait a few minutes and try again.' },
   store: store('global'),
   ...shared,
 });
@@ -84,7 +100,7 @@ const globalLimiter = rateLimit({
 // Per-email-address limits: the IP limiter above can't stop a distributed
 // password guess against one account, or someone flooding a victim's inbox
 // with reset / verification emails from many IPs.
-function emailLimiter(name, windowMs, max, { skipSuccessfulRequests = false } = {}) {
+function emailLimiter(name, windowMs, max, { skipSuccessfulRequests = false, perIp = false } = {}) {
   return rateLimit({
     windowMs,
     max,
@@ -93,7 +109,10 @@ function emailLimiter(name, windowMs, max, { skipSuccessfulRequests = false } = 
     legacyHeaders: false,
     // Requests without an email fall back to the IP limiter only
     skip: (req) => typeof req.body?.email !== 'string' || !req.body.email.trim(),
-    keyGenerator: (req) => req.body.email.trim().toLowerCase(),
+    keyGenerator: (req) => {
+      const email = req.body.email.trim().toLowerCase();
+      return perIp ? `${email}|${rateLimit.ipKeyGenerator(req.ip || '')}` : email;
+    },
     message: { message: 'Too many attempts for this email. Please wait and try again.' },
     store: store(`email-${name}`),
     ...shared,
@@ -168,7 +187,7 @@ const guestPasswordLimiter = rateLimit({
   skipSuccessfulRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
-  skip: (req) => !req.query?.password,
+  skip: (req) => !req.query?.password && !req.get('X-Guest-Password'),
   keyGenerator: (req) => `${String(req.params.shareToken || req.params.workspaceToken || '').slice(0, 128)}:${rateLimit.ipKeyGenerator(req.ip || '')}`,
   // Shaped like a wrong-password answer so the review page shows it under the field
   message: { message: 'Too many wrong passwords. Please wait 15 minutes and try again.', requiresPassword: true, invalidPassword: true },
@@ -204,12 +223,30 @@ const proxyLimiter = rateLimit({
   ...shared,
 });
 
-const loginEmailLimiter = emailLimiter('login', FIFTEEN_MIN, 10, { skipSuccessfulRequests: true });
+// Wrong passwords for one account: few per visitor, and many more over all
+// visitors together. A low limit on the email alone would let anyone who knows
+// it lock that person out.
+const loginEmailLimiter = [
+  emailLimiter('login', FIFTEEN_MIN, 10, { skipSuccessfulRequests: true, perIp: true }),
+  emailLimiter('login-all', 60 * 60 * 1000, 100, { skipSuccessfulRequests: true }),
+];
+
+// Payment webhooks: refuses floods before the signature check (PayPal's asks PayPal)
+const webhookLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many requests.' },
+  store: store('webhook'),
+  ...shared,
+});
 const passwordResetEmailLimiter = emailLimiter('reset', 60 * 60 * 1000, 3);
 const otpEmailLimiter = emailLimiter('otp', 60 * 60 * 1000, 6);
 
 module.exports = {
   authLimiter,
+  webhookLimiter,
   supportLimiter,
   adminLimiter,
   globalLimiter,

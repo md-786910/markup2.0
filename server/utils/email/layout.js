@@ -58,6 +58,9 @@ function rich(value, boldColor = BRAND.ink) {
   return esc(value).replace(/\*\*(.+?)\*\*/g, `<strong style="color:${boldColor};font-weight:600;">$1</strong>`);
 }
 
+// With its line breaks
+const paragraph = (value, boldColor) => rich(value, boldColor).replace(/\n/g, '<br>');
+
 function plain(value) {
   return String(value ?? '').replace(/\*\*(.+?)\*\*/g, '$1');
 }
@@ -121,7 +124,7 @@ const blocks = {
   p({ text, muted }) {
     const color = muted ? BRAND.muted : BRAND.body;
     return {
-      html: `<p style="margin:0 0 16px;font-size:15px;line-height:24px;color:${color};">${rich(text)}</p>`,
+      html: `<p style="margin:0 0 16px;font-size:15px;line-height:24px;color:${color};">${paragraph(text)}</p>`,
       text: plain(text),
     };
   },
@@ -182,11 +185,11 @@ const blocks = {
     };
   },
 
-  // Full-width dark button (red for danger)
+  // Full-width dark button (red for danger). `fallback`: words above the bare link
   button({ label, url, tone = 'brand', fallback }) {
     const bg = tone === 'danger' ? TONES.danger.fg : BRAND.ink;
     const fallbackHtml = fallback
-      ? `<p style="margin:0 0 16px;font-size:12px;line-height:18px;color:${BRAND.subtle};">Button not working? Paste this link into your browser:<br><a href="${esc(url)}" style="color:${BRAND.primary};word-break:break-all;text-decoration:underline;">${esc(url)}</a></p>`
+      ? `<p style="margin:0 0 16px;font-size:12px;line-height:18px;color:${BRAND.subtle};">${esc(fallback)}<br><a href="${esc(url)}" style="color:${BRAND.primary};word-break:break-all;text-decoration:underline;">${esc(url)}</a></p>`
       : '';
     return {
       html: `
@@ -204,7 +207,7 @@ const blocks = {
     return {
       html: `
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 24px;">
-          <tr><td style="padding:12px 16px;background:${t.bg};border:1px solid ${t.border};border-radius:10px;font-size:13px;line-height:20px;color:${t.fg};">${rich(text, t.fg)}</td></tr>
+          <tr><td style="padding:12px 16px;background:${t.bg};border:1px solid ${t.border};border-radius:10px;font-size:13px;line-height:20px;color:${t.fg};">${paragraph(text, t.fg)}</td></tr>
         </table>`,
       text: plain(text),
     };
@@ -236,7 +239,7 @@ const blocks = {
 
   note({ text }) {
     return {
-      html: `<p style="margin:0;font-size:12px;line-height:18px;color:${BRAND.subtle};">${rich(text)}</p>`,
+      html: `<p style="margin:0;font-size:12px;line-height:18px;color:${BRAND.subtle};">${paragraph(text)}</p>`,
       text: plain(text),
     };
   },
@@ -270,9 +273,10 @@ function logoHtml() {
  * @param {Object} [opts.prefs]     { title, links: [{ label, url }] }: "Too many emails?" card
  * @param {string} [opts.reason]    "why am I getting this" footer line (supports **bold**)
  * @param {Object} [opts.manage]    { label, url } footer link
+ * @param {string} [opts.tagline]   after "© Kommently"
  * @returns {{ html: string, text: string }}
  */
-function renderEmail({ preheader, badge, eyebrow, title, subtitle, hero, blocks: list, prefs, reason, manage }) {
+function renderEmail({ preheader, badge, eyebrow, title, subtitle, hero, blocks: list, prefs, reason, manage, tagline = BRAND.tagline }) {
   const rendered = list.filter(Boolean).map((b) => blocks[b.type](b));
   const year = new Date().getFullYear();
   const pill = badge || eyebrow;
@@ -359,7 +363,7 @@ function renderEmail({ preheader, badge, eyebrow, title, subtitle, hero, blocks:
       ${prefsHtml}
       <tr><td style="padding:22px 8px 0;font-family:${BRAND.font};">
         ${reasonHtml}
-        <p style="margin:0;font-size:12px;line-height:18px;color:${BRAND.muted};">&copy; ${year} ${BRAND.name} &middot; ${BRAND.tagline}</p>
+        <p style="margin:0;font-size:12px;line-height:18px;color:${BRAND.muted};">&copy; ${year} ${BRAND.name}${tagline ? ` &middot; ${esc(tagline)}` : ''}</p>
         ${postalAddress() ? `<p style="margin:4px 0 0;font-size:12px;line-height:18px;color:${BRAND.subtle};">${esc(postalAddress())}</p>` : ''}
       </td></tr>
     </table>
@@ -379,7 +383,7 @@ function renderEmail({ preheader, badge, eyebrow, title, subtitle, hero, blocks:
     '',
     '---',
     reason ? plain(reason) + (manage ? ` ${manage.label}: ${manage.url}` : '') : null,
-    `© ${year} ${BRAND.name} · ${BRAND.tagline}`,
+    `© ${year} ${BRAND.name}${tagline ? ` · ${tagline}` : ''}`,
     postalAddress() || null,
   ].filter((line) => line !== null).join('\n');
 

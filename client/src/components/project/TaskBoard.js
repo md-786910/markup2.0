@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { commentPlainText } from '../../utils/htmlUtils';
 import { getAvatarColor } from '../../utils/avatarColors';
 import { Select } from '../kc';
 
@@ -209,9 +210,9 @@ export default function TaskBoard({
       }
 
       if (search.trim()) {
-        const query = search.toLowerCase();
+        const query = search.trim().replace(/\s+/g, ' ').toLowerCase();
         const pinNum = String(pin.pinNumber || '');
-        const commentText = (pin.firstComment?.body || '').toLowerCase();
+        const commentText = commentPlainText(pin.firstComment?.body).toLowerCase();
         const labelsMatch = (pin.labels || []).some((l) => l.toLowerCase().includes(query));
         const numberQuery = query.replace(/^#/, '');
         if (!(numberQuery && pinNum.includes(numberQuery)) && !commentText.includes(query) && !labelsMatch) {
@@ -437,7 +438,7 @@ export default function TaskBoard({
                     const isOverdue = pin.dueAt && new Date(pin.dueAt) < new Date() && pin.status !== 'resolved';
                     const priority = pin.priority || 'normal';
                     const pConfig = PRIORITY_CONFIG[priority] || PRIORITY_CONFIG.normal;
-                    const text = pin.firstComment?.body ? pin.firstComment.body.replace(/<[^>]*>?/gm, '') : '';
+                    const text = commentPlainText(pin.firstComment?.body);
                     const assigneeName = pin.assignee ? pin.assignee.name || pin.assignee.email || 'Member' : '';
                     const assigneeColor = getAvatarColor(pin.assignee?._id || assigneeName);
                     const hasFooter = Boolean(pin.dueAt || pin.assignee);

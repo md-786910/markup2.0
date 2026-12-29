@@ -1,6 +1,8 @@
 import React from 'react';
-import { Logo } from '../kc';
+import { Logo, cx } from '../kc';
 import { SITE_URL } from '../../config/site';
+import { DEFAULT_ART, setEdited, setPreviewFocus, useAuthContent, useAuthContentReady } from '../../content/authContent';
+import { IS_PREVIEW, PreviewBridge } from '../../content/preview';
 
 // The design system's cover artwork (kommently-design-system/preview/Cover.html):
 // four brand blocks (brand-600, slate-900, brand-100, brand-400, radius-2xl)
@@ -38,24 +40,38 @@ export function CoverArt({ className }) {
 // Right: the form, centred in a 400px column on the surface. Below 960px the
 // brand panel hides and the logo moves above the form.
 // Headlines use the design system's display-xl (Plus Jakarta Sans 28/34 700).
-export default function AuthLayout({ children }) {
+// `wide`: a wider form column. Texts and artwork: content/pages/app-panel.json,
+// editable in the admin panel.
+export default function AuthLayout({ wide = false, children }) {
   const year = new Date().getFullYear();
+  const { panel } = useAuthContent('app-panel');
+  const ready = useAuthContentReady();
+  if (!ready) {
+    return (
+      <div className="flex min-h-screen items-center justify-center" role="status" aria-label="Loading">
+        <span className="h-6 w-6 animate-spin rounded-full border-2 border-gray-200 border-t-blue-600" />
+      </div>
+    );
+  }
   return (
     <div className="kc kc-auth">
-      <aside className="kc-auth-art">
+      <aside className="kc-auth-art" data-edit>
         <a href={SITE_URL} className="kc-auth-logo" aria-label="Kommently home"><Logo size={28} wordmark onDark /></a>
         <div className="kc-auth-art-in" aria-hidden="true">
-          <CoverArt className="kc-auth-cover" />
-          <p className="kc-auth-promise">Point at the page. Say what to change.</p>
-          <p className="kc-auth-sub">Pins on live websites and PDFs, a thread on each one, and a clear status for every project.</p>
+          {panel.image.src.endsWith(DEFAULT_ART) /* a full address in the admin preview */
+            ? <CoverArt className="kc-auth-cover" />
+            : <img src={panel.image.src} alt="" className="kc-auth-cover object-contain" style={{ maxHeight: 340 }} />}
+          <p className="kc-auth-promise">{panel.title}</p>
+          {panel.text ? <p className="kc-auth-sub">{panel.text}</p> : null}
         </div>
-        <p className="kc-auth-foot">&copy; {year} Kommently</p>
+        <p className="kc-auth-foot">&copy; {year} {panel.copyright}</p>
       </aside>
       <main className="kc-auth-form">
         <a href={SITE_URL} className="kc-auth-logo kc-auth-logo-sm" aria-label="Kommently home"><Logo size={28} wordmark /></a>
-        <div className="kc-auth-body">{children}</div>
-        <p className="kc-auth-foot kc-auth-foot-sm">&copy; {year} Kommently</p>
+        <div className={cx('kc-auth-body', wide && 'kc-onb-wide')} data-edit>{children}</div>
+        <p className="kc-auth-foot kc-auth-foot-sm">&copy; {year} {panel.copyright}</p>
       </main>
+      {IS_PREVIEW ? <PreviewBridge onContent={setEdited} onFocus={setPreviewFocus} /> : null}
     </div>
   );
 }

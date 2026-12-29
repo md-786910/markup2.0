@@ -3,7 +3,6 @@ const path = require('path');
 const { absoluteUrl, indexingAllowed, metadata } = require('./seo-build-utils.cjs');
 
 const publicDir = path.resolve(__dirname, '..', 'public');
-const today = new Date().toISOString().slice(0, 10);
 
 // Search results cut titles after ~60 characters and descriptions after ~160
 metadata.routes.forEach((route) => {
@@ -11,11 +10,12 @@ metadata.routes.forEach((route) => {
   if (route.description.length > 160) console.warn(`SEO: description of ${route.path} is ${route.description.length} characters (keep it under 160)`);
 });
 
+// Fallback: nginx serves /sitemap.xml from the API, which knows when a page was
+// last changed (server/controllers/sitePage.controller.js)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${metadata.routes.map((route) => `  <url>
     <loc>${absoluteUrl(route.path)}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority.toFixed(1)}</priority>
   </url>`).join('\n')}

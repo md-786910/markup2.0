@@ -58,16 +58,16 @@ export default function SetGlobalTrialModal({ isOpen, onClose, currentDays, acti
           </Field>
         )}
 
-        <fieldset className="space-y-3 border-t border-gray-100 pt-4">
-          <legend className="mb-2 text-label text-gray-700">Applies to</legend>
-          <label className="flex cursor-pointer items-start gap-2.5">
+        <fieldset className="space-y-3">
+          <legend className="float-left mb-3 w-full text-label text-gray-700">Applies to</legend>
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-gray-200 p-3 transition-colors hover:bg-gray-50">
             <input type="radio" name="scope" checked={!syncActive} onChange={() => setSyncActive(false)} className="mt-1 text-blue-600 focus:ring-blue-600" />
             <span>
               <span className="block text-body-sm font-medium text-gray-900">New signups only</span>
               <span className="block text-caption text-gray-500">Running trials keep their end dates.</span>
             </span>
           </label>
-          <label className="flex cursor-pointer items-start gap-2.5">
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-gray-200 p-3 transition-colors hover:bg-gray-50">
             <input type="radio" name="scope" checked={syncActive} onChange={() => setSyncActive(true)} className="mt-1 text-blue-600 focus:ring-blue-600" />
             <span>
               <span className="block text-body-sm font-medium text-gray-900">New signups and running trials ({activeTrialOrgsCount})</span>

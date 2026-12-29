@@ -1,0 +1,22 @@
+{
+  "login": {
+    "title": "Welcome back",
+    "lead": "Log in to your account to continue.",
+    "email": {
+      "field": "Email",
+      "example": "you@example.com"
+    },
+    "password": {
+      "field": "Password",
+      "example": "Enter your password"
+    },
+    "forgot": "Forgot password?",
+    "back": "Back",
+    "submit": "Log in",
+    "busy": "Logging in…"
+  },
+  "signup": {
+    "text": "Don't have an account?",
+    "linkLabel": "Start free trial"
+  }
+}

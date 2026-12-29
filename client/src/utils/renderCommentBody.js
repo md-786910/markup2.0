@@ -14,8 +14,10 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
 // Renders a comment body with @mention highlighting. Bodies that contain HTML
 // (rich-text editor output) are rendered as HTML; plain-text bodies are
 // rendered as React children with mention spans interpolated.
-export default function renderCommentBody(body) {
-  if (!body) return null;
+export default function renderCommentBody(rawBody) {
+  if (!rawBody) return null;
+  // Comments saved before the server normalized them have non-breaking spaces only
+  const body = rawBody.replace(/&nbsp;|\u00a0/g, ' ');
 
   if (HAS_HTML_TAG.test(body)) {
     const processed = body.replace(

@@ -20,6 +20,14 @@ function isPinAuthorOrManager(req, pin) {
   return !!author && String(author) === String(req.user._id);
 }
 
+// Technical details of a pin are for the team (as in getPins and emitPin)
+function pinFor(req, pin) {
+  if (req.user?.role !== 'guest' || !pin) return pin;
+  const { context, ...rest } = pin.toJSON();
+  if (rest.createdByGuest) rest.createdByGuest = { name: rest.createdByGuest.name };
+  return rest;
+}
+
 exports.createPin = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
 
@@ -286,7 +294,10 @@ exports.getPins = asyncHandler(async (req, res) => {
     const obj = withPinDefaults(pin);
     // Technical details (console errors, requests, environment) are for the
     // team, not outside collaborators (org guests), as on share links
-    if (req.user?.role === 'guest') delete obj.context;
+    if (req.user?.role === 'guest') {
+      delete obj.context;
+      if (obj.createdByGuest) obj.createdByGuest = { name: obj.createdByGuest.name };
+    }
     return {
       ...obj,
       commentsCount: info.count || 0,
@@ -442,7 +453,7 @@ exports.updatePin = asyncHandler(async (req, res) => {
     }
   }
 
-  res.json({ pin: populated });
+  res.json({ pin: pinFor(req, populated) });
 });
 
 exports.attachScreenshot = asyncHandler(async (req, res) => {
@@ -483,7 +494,7 @@ exports.attachScreenshot = asyncHandler(async (req, res) => {
   const io = req.app.get('io');
   if (io) emitPin(io, req.project._id.toString(), 'pin:updated', populated);
 
-  res.json({ pin: populated });
+  res.json({ pin: pinFor(req, populated) });
 });
 
 exports.deletePin = asyncHandler(async (req, res) => {

@@ -121,7 +121,12 @@ async function loadSharedProject(req, res, { write = false } = {}) {
  */
 exports.getGuestProject = asyncHandler(async (req, res) => {
   const { shareToken } = req.params;
-  const { password } = req.query;
+  // In a header (URL-encoded): an address ends up in server logs. Pages opened
+  // before this change still send ?password=
+  let password = req.query.password;
+  if (req.get('X-Guest-Password')) {
+    try { password = decodeURIComponent(req.get('X-Guest-Password')); } catch { password = req.get('X-Guest-Password'); }
+  }
 
   const found = await findShared(shareToken, 'name projectType websiteUrl documents shareSettings projectStatus workspace review organization');
   if (!found.project) {
@@ -442,7 +447,11 @@ exports.createGuestComment = asyncHandler(async (req, res) => {
   // Real-time event
   const io = req.app.get('io');
   if (io) {
-    io.to(`project:${project._id}`).emit('comment:created', { comment, pinId });
+    // Organization guests get it without the reviewer's email address
+    const forGuests = comment.toJSON();
+    if (forGuests.authorGuest) forGuests.authorGuest = { name: forGuests.authorGuest.name };
+    io.to(`project:${project._id}:team`).emit('comment:created', { comment, pinId });
+    io.to(`project:${project._id}:guests`).emit('comment:created', { comment: forGuests, pinId });
   }
 
   // Email the team and post to the connected integrations, as for members.

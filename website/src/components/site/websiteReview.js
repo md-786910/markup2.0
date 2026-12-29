@@ -1,13 +1,11 @@
 import React from 'react';
 import { TrialText } from '../../utils/livePlans';
-import { CTA, Container, Icon, SmartLink, TRIAL } from './index';
+import { ArrowLink, Container, CtaLink, Icon } from './index';
 
 // Website review page sections: the anatomy of a pin (hero), the pages you can
 // review, and one page at three screen sizes. Images: public/images/product/
 // acme-{desktop,tablet,mobile}.webp (a sample client page, 2x).
-// Styles: styles/website-review.css.
-
-const IMG = (n) => `/images/product/acme-${n}.webp`;
+// Styles: styles/website-review.css. Content: content/pages/website-review.json.
 
 function Pin({ n, x, y, resolved }) {
   return (
@@ -27,33 +25,33 @@ function Browser({ url, children, className = '' }) {
 }
 
 // Hero: what one pin captures, called out around a real page
-export function HeroAnatomy({ eyebrow, title, lead, secondary, note }) {
+export function HeroAnatomy({ eyebrow, title, lead, primary, secondary, note, image, imageLabel, callouts }) {
   return (
     <section className="wr-hero">
       <Container className="wr-hero-in">
         <div className="wr-hero-copy">
-          <div className="km-hx-pill"><span className="km-hx-dot" />{eyebrow}</div>
+          {eyebrow ? <div className="km-hx-pill"><span className="km-hx-dot" />{eyebrow}</div> : null}
           <h1 className="wr-h1">{title}</h1>
           <p className="km-hb-lead">{lead}</p>
           <div className="km-hb-actions">
-            <CTA href={TRIAL.href} icon="arrow">{TRIAL.label}</CTA>
-            {secondary ? <SmartLink className="km-hb-link" href={secondary.href}>{secondary.label} <Icon name="arrow" size={16} stroke={2} /></SmartLink> : null}
+            <CtaLink link={primary} icon="arrow" />
+            <ArrowLink link={secondary} />
           </div>
           {note ? <p className="km-hb-note"><TrialText text={note} /></p> : null}
         </div>
-        <div className="wr-anatomy" role="img" aria-label="A pin on a client homepage with what it captures: the element, the device, a screenshot and its thread">
+        <div className="wr-anatomy" role="img" aria-label={imageLabel}>
           <Browser>
-            <img src={IMG('desktop')} alt="" width="1440" height="900" />
+            <img src={image.src} alt={image.alt} width="1440" height="900" />
             <Pin n={1} x={40} y={41.5} />
             <span className="wr-ring" style={{ left: '40%', top: '41.5%' }} aria-hidden="true" />
           </Browser>
-          <div className="wr-call c1"><span className="k">Element</span><b>h1.hero-title</b></div>
-          <div className="wr-call c2"><span className="k">Device</span><b>Desktop · 1440 × 900</b></div>
-          <div className="wr-call c3"><span className="k">Screenshot</span><b>Attached automatically</b></div>
+          <div className="wr-call c1"><span className="k">{callouts.element.label}</span><b>{callouts.element.text}</b></div>
+          <div className="wr-call c2"><span className="k">{callouts.device.label}</span><b>{callouts.device.text}</b></div>
+          <div className="wr-call c3"><span className="k">{callouts.screenshot.label}</span><b>{callouts.screenshot.text}</b></div>
           <div className="wr-call c4">
-            <span className="k">Thread</span>
-            <b>3 comments · assigned to Dani</b>
-            <span className="wr-tags"><span className="kc-st changes"><i />In progress</span><span className="kc-st danger"><i />Urgent</span></span>
+            <span className="k">{callouts.thread.label}</span>
+            <b>{callouts.thread.text}</b>
+            <span className="wr-tags"><span className="kc-st changes"><i />{callouts.thread.status}</span><span className="kc-st danger"><i />{callouts.thread.priority}</span></span>
           </div>
         </div>
       </Container>
@@ -62,23 +60,19 @@ export function HeroAnatomy({ eyebrow, title, lead, secondary, note }) {
 }
 
 // The pages you can review: production, staging, behind a login
-const SURFACES = [
-  { icon: 'globe', label: 'Production', url: 'example.com', text: 'Review the live site your customers see, exactly as it is today.' },
-  { icon: 'layers', label: 'Staging', url: 'staging.example.com', text: 'Catch problems on the staging site before they ship.' },
-  { icon: 'lock', label: 'Behind a login', url: 'example.com/account', text: 'Sign in inside the review and keep commenting on account pages.' },
-];
-export function Surfaces() {
+export function Surfaces({ visible, eyebrow, title, lead, items }) {
+  if (!visible) return null;
   return (
     <section className="km-sec muted">
       <Container>
         <div className="km-sh center">
-          <div className="km-eyebrow">Nothing to install</div>
-          <h2 className="km-h2">Review the pages you actually ship</h2>
-          <p className="km-lead">No script on your site and no browser extension. Kommently loads the page for you.</p>
+          {eyebrow ? <div className="km-eyebrow">{eyebrow}</div> : null}
+          <h2 className="km-h2">{title}</h2>
+          {lead ? <p className="km-lead">{lead}</p> : null}
         </div>
         <div className="wr-surfaces">
-          {SURFACES.map((s, i) => (
-            <article key={s.label} className="wr-surface">
+          {items.map((s, i) => (
+            <article key={i} className="wr-surface">
               <div className="wr-mini">
                 <div className="wr-mini-bar">
                   {s.icon === 'lock' ? <Icon name="lock" size={12} /> : null}
@@ -91,7 +85,7 @@ export function Surfaces() {
               </div>
               <div className="wr-surface-t">
                 <span className="km-ico"><Icon name={s.icon} size={20} /></span>
-                <h3 className="km-h3">{s.label}</h3>
+                <h3 className="km-h3">{s.title}</h3>
                 <p>{s.text}</p>
               </div>
             </article>
@@ -103,27 +97,28 @@ export function Surfaces() {
 }
 
 // One page at three screen sizes, each with its own pins
-export function Devices() {
+export function Devices({ visible, eyebrow, title, lead, imageLabel, desktop, tablet, mobile }) {
+  if (!visible) return null;
   return (
     <section className="km-sec light">
       <Container>
         <div className="km-sh center">
-          <div className="km-eyebrow">Every screen size</div>
-          <h2 className="km-h2">Desktop, tablet and mobile each get their own pins</h2>
-          <p className="km-lead">Switch the preview to 1440, 768 or 375 pixels wide. A mobile layout bug never hides among desktop notes.</p>
+          {eyebrow ? <div className="km-eyebrow">{eyebrow}</div> : null}
+          <h2 className="km-h2">{title}</h2>
+          {lead ? <p className="km-lead">{lead}</p> : null}
         </div>
-        <div className="wr-devices" role="img" aria-label="The same client page at desktop, tablet and mobile width with different pins on each">
+        <div className="wr-devices" role="img" aria-label={imageLabel}>
           <figure className="wr-dev desk">
-            <Browser><img src={IMG('desktop')} alt="" width="1440" height="900" /><Pin n={1} x={40} y={41.5} /><Pin n={2} x={24.5} y={65} /></Browser>
-            <figcaption><Icon name="monitor" size={16} />Desktop · 1440<span>2 pins</span></figcaption>
+            <Browser><img src={desktop.image.src} alt={desktop.image.alt} width="1440" height="900" /><Pin n={1} x={40} y={41.5} /><Pin n={2} x={24.5} y={65} /></Browser>
+            <figcaption><Icon name="monitor" size={16} />{desktop.label}<span>{desktop.pins}</span></figcaption>
           </figure>
           <figure className="wr-dev tab">
-            <div className="wr-tablet"><img src={IMG('tablet')} alt="" width="768" height="1024" /><Pin n={7} x={93} y={3.5} /><Pin n={8} x={56} y={43} /></div>
-            <figcaption><Icon name="tablet" size={16} />Tablet · 768<span>2 pins</span></figcaption>
+            <div className="wr-tablet"><img src={tablet.image.src} alt={tablet.image.alt} width="768" height="1024" /><Pin n={7} x={93} y={3.5} /><Pin n={8} x={56} y={43} /></div>
+            <figcaption><Icon name="tablet" size={16} />{tablet.label}<span>{tablet.pins}</span></figcaption>
           </figure>
           <figure className="wr-dev mob">
-            <div className="wr-phone"><img src={IMG('mobile')} alt="" width="390" height="844" /><Pin n={9} x={75} y={25.5} /></div>
-            <figcaption><Icon name="phone" size={16} />Mobile · 375<span>1 pin</span></figcaption>
+            <div className="wr-phone"><img src={mobile.image.src} alt={mobile.image.alt} width="390" height="844" /><Pin n={9} x={75} y={25.5} /></div>
+            <figcaption><Icon name="phone" size={16} />{mobile.label}<span>{mobile.pins}</span></figcaption>
           </figure>
         </div>
       </Container>

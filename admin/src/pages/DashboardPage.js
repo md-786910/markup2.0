@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getStatsApi } from '../services/adminService';
 import StatCard from '../components/common/StatCard';
-import { Avatar, Card, PageHeader } from '../components/common/ui';
-import { PlanBadge } from '../components/common/StatusBadge';
+import { Avatar, Card, PageHeader, StatGroup } from '../components/common/ui';
+import { Pill, PlanBadge } from '../components/common/StatusBadge';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { formatMoney, formatUsd, relativeDays, timeAgo } from '../utils/formatters';
 import { PLAN_LABELS } from '../config/plans';
@@ -27,16 +27,18 @@ function SignupChart({ rows }) {
   const months = lastSixMonths(rows);
   const max = Math.max(1, ...months.map((m) => m.count));
   return (
-    <div className="flex h-40 items-end gap-3">
+    <div className="flex min-h-[9rem] flex-1 gap-2">
       {months.map((m) => (
-        <div key={m.key} className="flex flex-1 flex-col items-center gap-2">
-          <span className="text-caption font-medium tabular-nums text-gray-700">{m.count}</span>
-          <div className="flex h-24 w-full items-end">
-            <div
-              className="w-full rounded-md bg-blue-600/85 transition-all"
-              style={{ height: `${Math.max(4, (m.count / max) * 100)}%`, opacity: m.count ? 1 : 0.25 }}
-              title={`${m.count} signups`}
-            />
+        <div key={m.key} className="flex min-w-0 flex-1 flex-col items-center gap-2">
+          <div className="relative w-full flex-1 border-b border-gray-200">
+            <div className="absolute inset-0 flex flex-col items-center justify-end">
+              <span className="mb-1 text-caption font-medium tabular-nums text-gray-900">{m.count}</span>
+              <div
+                className={`w-full max-w-[32px] shrink-0 rounded-t ${m.count ? 'bg-blue-600' : 'bg-gray-200'}`}
+                style={{ height: `${Math.max(2, (m.count / max) * 80)}%` }}
+                title={`${m.count} signups`}
+              />
+            </div>
           </div>
           <span className="text-caption text-gray-500">{m.label}</span>
         </div>
@@ -51,14 +53,14 @@ const PLAN_BAR = { free: 'bg-gray-300', trial: 'bg-amber-400', starter: 'bg-blue
 function PlanMix({ breakdown, total }) {
   return (
     <div>
-      <div className="flex h-2.5 overflow-hidden rounded-full bg-gray-100">
+      <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-gray-100">
         {PLAN_ORDER.map((p) => breakdown[p] ? (
           <div key={p} className={PLAN_BAR[p]} style={{ width: `${(breakdown[p] / Math.max(total, 1)) * 100}%` }} />
         ) : null)}
       </div>
-      <ul className="mt-4 space-y-2.5">
+      <ul className="mt-4 divide-y divide-gray-100">
         {PLAN_ORDER.map((p) => (
-          <li key={p} className="flex items-center justify-between text-body-sm">
+          <li key={p} className="flex items-center justify-between py-2 text-body-sm last:pb-0">
             <Link to={`/organizations?plan=${p}`} className="flex items-center gap-2 text-gray-600 hover:text-gray-900">
               <span className={`h-2 w-2 rounded-full ${PLAN_BAR[p]}`} />
               {PLAN_LABELS[p]}
@@ -82,8 +84,8 @@ function AttentionRow({ to, title, detail, badge }) {
     </>
   );
   // No link when the organization was deleted (its invoices are kept)
-  if (!to) return <div className="flex items-center justify-between gap-3 px-5 py-3">{body}</div>;
-  return <Link to={to} className="flex items-center justify-between gap-3 px-5 py-3 hover:bg-gray-50">{body}</Link>;
+  if (!to) return <div className="flex items-center justify-between gap-4 px-5 py-3">{body}</div>;
+  return <Link to={to} className="flex items-center justify-between gap-4 px-5 py-3 transition-colors hover:bg-gray-50">{body}</Link>;
 }
 
 export default function DashboardPage() {
@@ -116,7 +118,7 @@ export default function DashboardPage() {
         description={new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
       />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <StatGroup className="grid-cols-2 lg:grid-cols-4">
         {showBilling ? (
           <StatCard label="Monthly revenue" value={formatUsd(kpis.mrr)} hint={`${kpis.payingOrgs} paying ${kpis.payingOrgs === 1 ? 'organization' : 'organizations'}`} to="/organizations?status=paying" />
         ) : (
@@ -152,9 +154,6 @@ export default function DashboardPage() {
             to="/organizations?status=locked"
           />
         )}
-      </div>
-
-      <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard label="New organizations" value={kpis.newOrgs30d} hint="Last 30 days" />
         <StatCard label="People" value={kpis.totalUsers} hint={`${kpis.activeUsers} active in the last 7 days`} to="/users" />
         <StatCard label="Projects" value={kpis.totalProjects} to="/projects" />
@@ -165,19 +164,11 @@ export default function DashboardPage() {
           tone={kpis.overdueTickets ? 'bad' : 'default'}
           to="/support"
         />
-      </div>
+      </StatGroup>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
-        <Card title="Signups" description="New people per month" className="lg:col-span-2">
-          <SignupChart rows={data.monthlySignups} />
-        </Card>
-        <Card title="Plan mix" description={`${kpis.totalOrgs} organizations`}>
-          <PlanMix breakdown={data.planBreakdown} total={kpis.totalOrgs} />
-        </Card>
-      </div>
-
-      <div className={`mt-6 grid gap-6 ${showBilling ? 'lg:grid-cols-3' : 'lg:grid-cols-2'}`}>
         <Card
+          className="lg:col-span-2"
           title="Needs attention"
           description={attentionCount ? (showBilling ? 'Late replies, overdue invoices, trials ending soon and locked accounts' : 'Late replies, trials ending soon and locked accounts') : undefined}
           padded={false}
@@ -192,7 +183,7 @@ export default function DashboardPage() {
                   to={`/organizations/${org._id}`}
                   title={org.name}
                   detail={`Health score ${org.health?.score != null ? org.health.score : 0}/100 · ${org.health?.reasons?.[0] || 'At risk of churn'}`}
-                  badge={<span className="shrink-0 rounded-full bg-red-100 px-2 py-0.5 text-caption font-medium text-red-700">At risk</span>}
+                  badge={<Pill tone="red" dot>At risk</Pill>}
                 />
               ))}
               {(attention.overdueInvoices || []).map((inv) => (
@@ -201,7 +192,7 @@ export default function DashboardPage() {
                   to={inv.organization?._id ? `/organizations/${inv.organization._id}?tab=billing` : null}
                   title={inv.organization?.name || 'Deleted organization'}
                   detail={`Invoice ${formatMoney(inv.amount, inv.currency)} was due ${relativeDays(inv.dueAt)}`}
-                  badge={<span className="shrink-0 text-caption font-medium text-red-600">Overdue</span>}
+                  badge={<Pill tone="red" dot>Overdue</Pill>}
                 />
               ))}
               {attention.trialsEnding.map((org) => (
@@ -210,7 +201,7 @@ export default function DashboardPage() {
                   to={`/organizations/${org._id}`}
                   title={org.name}
                   detail={`Trial ends ${relativeDays(org.trialEndsAt)} · last active ${timeAgo(org.lastActiveAt)}`}
-                  badge={<span className="shrink-0 text-caption font-medium text-amber-600">Trial ending</span>}
+                  badge={<Pill tone="amber" dot>Trial ending</Pill>}
                 />
               ))}
               {overdueTickets.map((tk) => (
@@ -219,7 +210,7 @@ export default function DashboardPage() {
                   to={`/support/${tk._id}`}
                   title={`#${tk.number} ${tk.subject}`}
                   detail={`${tk.organization?.name || 'Organization'} · first reply was due ${relativeDays(tk.dueAt)}`}
-                  badge={<span className="shrink-0 text-caption font-medium text-red-600">Reply overdue</span>}
+                  badge={<Pill tone="red" dot>Reply overdue</Pill>}
                 />
               ))}
               {attention.lockedOrgs.map((org) => (
@@ -228,43 +219,49 @@ export default function DashboardPage() {
                   to={`/organizations/${org._id}`}
                   title={org.name}
                   detail={org.lockedReason || 'Locked'}
-                  badge={<span className="shrink-0 text-caption font-medium text-red-600">Locked</span>}
+                  badge={<Pill tone="red" dot>Locked</Pill>}
                 />
               ))}
             </div>
           )}
         </Card>
-
-        <Card title="Recent signups" padded={false} actions={<Link to="/users" className="text-body-sm font-medium text-blue-600 hover:text-blue-700">View all</Link>}>
+        <Card title="Plan mix" className="lg:self-start" description={`${kpis.totalOrgs} organizations`}>
+          <PlanMix breakdown={data.planBreakdown} total={kpis.totalOrgs} />
+        </Card>
+        <Card title="Signups" description="New people per month" className="flex flex-col lg:col-span-3 xl:col-span-1" bodyClassName="flex flex-1 flex-col">
+          <SignupChart rows={data.monthlySignups} />
+        </Card>
+        <Card className="lg:col-span-3 xl:col-span-2" title="Recent signups" padded={false} actions={<Link to="/users" className="text-body-sm font-medium text-blue-600 hover:text-blue-700">View all</Link>}>
           {data.recentSignups.length === 0 ? (
             <p className="px-5 py-8 text-center text-body-sm text-gray-500">No signups yet.</p>
           ) : (
-            <div className="divide-y divide-gray-100">
+            <div className="grid gap-px border-b border-gray-100 bg-gray-100 sm:grid-cols-2">
               {data.recentSignups.map((u) => (
-                <Link key={u._id} to={`/users/${u._id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-gray-50">
+                <Link key={u._id} to={`/users/${u._id}`} className="flex min-w-0 items-center gap-3 bg-white px-5 py-2 hover:bg-gray-50 sm:last:odd:col-span-2">
                   <Avatar name={u.name} size="sm" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-body-sm font-medium text-gray-900">{u.name}</span>
                     <span className="block truncate text-caption text-gray-500">{u.organization?.name || u.email}</span>
                   </span>
-                  <span className="flex shrink-0 flex-col items-end gap-1">
-                    {u.organization?.plan && <PlanBadge plan={u.organization.plan} />}
+                  <span className="flex shrink-0 items-center gap-2">
                     <span className="text-caption text-gray-400">{timeAgo(u.createdAt)}</span>
+                    {u.organization?.plan && <PlanBadge plan={u.organization.plan} />}
                   </span>
                 </Link>
               ))}
             </div>
           )}
         </Card>
+      </div>
 
-        {showBilling && (
-        <Card title="Admin actions" padded={false} actions={<Link to="/audit" className="text-body-sm font-medium text-blue-600 hover:text-blue-700">View log</Link>}>
+      {showBilling && (
+        <Card className="mt-6" title="Admin actions" padded={false} actions={<Link to="/audit" className="text-body-sm font-medium text-blue-600 hover:text-blue-700">View log</Link>}>
           {data.recentAdminActions.length === 0 ? (
             <p className="px-5 py-8 text-center text-body-sm text-gray-500">Plan changes, trial extensions, locks and refunds show up here.</p>
           ) : (
-            <div className="divide-y divide-gray-100">
+            <div className="grid gap-px bg-gray-100 lg:grid-cols-2">
               {data.recentAdminActions.map((a) => (
-                <div key={a._id} className="px-5 py-3">
+                <div key={a._id} className="bg-white px-5 py-3">
                   <p className="text-body-sm text-gray-700">
                     <span className="font-medium text-gray-900">{actorName(a, 'Admin')}</span> {describeAction(a)}
                     {a.organization && (
@@ -277,8 +274,7 @@ export default function DashboardPage() {
             </div>
           )}
         </Card>
-        )}
-      </div>
+      )}
 
       {data.activationFunnel && data.activationFunnel.steps && (
         <div className="mt-6">
@@ -286,31 +282,31 @@ export default function DashboardPage() {
             title="Signup-to-activation funnel"
             description="30-day cohort progression from workspace signup through first project, pin, team invite, guest link, and paid plan"
           >
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            <ol className="grid grid-cols-2 gap-x-4 gap-y-6 pt-2 sm:grid-cols-3 lg:grid-cols-6">
               {data.activationFunnel.steps.map((step, idx) => (
-                <div key={step.key} className="relative rounded-lg border border-gray-100 bg-gray-50 p-4">
-                  <div className="text-overline text-gray-400">
-                    Step {idx + 1}
-                  </div>
-                  <div className="mt-1 text-body-sm font-medium text-gray-900 truncate" title={step.label}>
-                    {step.label}
-                  </div>
-                  <div className="mt-2 text-h3 font-semibold text-gray-900">
-                    {step.count}
-                  </div>
-                  <div className="mt-1 flex items-center text-caption font-medium text-gray-500">
-                    <span className="font-semibold text-blue-600">{step.conversionRate}%</span>
-                    <span className="ml-1 text-gray-400">conversion</span>
-                  </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-gray-200">
+                <li key={step.key} className="min-w-0">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
                     <div
-                      className="h-full rounded-full bg-blue-600 transition-all duration-300"
+                      className="h-full rounded-full bg-blue-600"
                       style={{ width: `${Math.min(100, Math.max(0, step.conversionRate))}%` }}
                     />
                   </div>
-                </div>
+                  <p className="mt-3 text-caption text-gray-500">
+                    Step {idx + 1}
+                  </p>
+                  <p className="mt-0.5 truncate text-body-sm font-medium text-gray-900" title={step.label}>
+                    {step.label}
+                  </p>
+                  <p className="mt-2 text-h4 font-semibold tabular-nums text-gray-900">
+                    {step.count}
+                  </p>
+                  <p className="mt-0.5 text-caption text-gray-500">
+                    <span className="font-medium text-gray-900">{step.conversionRate}%</span>
+                    <span className="ml-1">conversion</span>
+                  </p>
+                </li>
               ))}
-            </div>
+            </ol>
           </Card>
         </div>
       )}

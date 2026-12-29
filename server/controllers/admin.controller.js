@@ -533,7 +533,7 @@ exports.getOrganizationDetail = asyncHandler(async (req, res) => {
 });
 
 exports.lockOrganization = asyncHandler(async (req, res) => {
-  const { reason } = req.body;
+  const reason = String(req.body?.reason || '').trim().slice(0, 500);
   const org = await Organization.findByIdAndUpdate(
     req.params.id,
     { isLocked: true, lockedAt: new Date(), lockedReason: reason || 'Locked by admin' },
@@ -1058,9 +1058,9 @@ exports.extendTrial = asyncHandler(async (req, res) => {
     days,
     trialEndsAt: org.trialEndsAt,
     previousPlan: previousPlan !== 'trial' ? previousPlan : undefined,
-    reason: req.body?.reason ? String(req.body.reason).trim() : undefined,
+    reason: req.body?.reason ? String(req.body.reason).trim().slice(0, 500) : undefined,
   });
-  res.json({ organization: org });
+  res.json({ organization: isAgent ? orgWithoutBilling(org) : org });
 });
 
 /**

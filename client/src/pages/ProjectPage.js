@@ -22,7 +22,7 @@ export default function ProjectPage() {
     getProjectApi(projectId, controller.signal)
       .then((res) => {
         if (controller.signal.aborted) return;
-        setProject({ ...res.data.project, access: res.data.access, workspaceMembers: res.data.workspaceMembers || [] });
+        setProject({ ...res.data.project, access: res.data.access, workspaceMembers: res.data.workspaceMembers || [], workspaceName: res.data.workspaceName || '' });
         setProxyToken(res.data.proxyToken || null);
       })
       .catch((err) => {
@@ -43,7 +43,7 @@ export default function ProjectPage() {
   useLiveSync(['project', 'workspaces', 'team'], () => {
     getProjectApi(projectId)
       .then((res) => {
-        setProject((prev) => (prev ? { ...res.data.project, access: res.data.access, workspaceMembers: res.data.workspaceMembers || [] } : prev));
+        setProject((prev) => (prev ? { ...res.data.project, access: res.data.access, workspaceMembers: res.data.workspaceMembers || [], workspaceName: res.data.workspaceName || '' } : prev));
         if (res.data.proxyToken) setProxyToken((prev) => prev || res.data.proxyToken);
       })
       .catch((err) => {
@@ -79,7 +79,7 @@ export default function ProjectPage() {
       <ProjectView
         project={project}
         proxyToken={proxyToken}
-        onProjectUpdate={(updated) => setProject((prev) => ({ ...updated, access: updated.access || prev?.access, workspaceMembers: updated.workspaceMembers || prev?.workspaceMembers || [] }))}
+        onProjectUpdate={(updated) => setProject((prev) => ({ ...updated, access: updated.access || prev?.access, workspaceMembers: updated.workspaceMembers || prev?.workspaceMembers || [], workspaceName: prev?.workspaceName || '' }))}
         initialPinId={initialPinId}
       />
     </div>

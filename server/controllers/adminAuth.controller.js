@@ -126,7 +126,7 @@ exports.forgotPassword = asyncHandler(async (req, res) => {
     admin.resetPasswordExpires = new Date(Date.now() + RESET_TTL_MS);
     await admin.save({ validateBeforeSave: false });
     // Not awaited: waiting for the send would make real admins answer slower
-    sendPasswordResetEmail(admin.email, `${URLS.admin}/reset-password/${raw}`, '30 minutes')
+    sendPasswordResetEmail(admin.email, `${URLS.admin}/reset-password/${raw}`, '30 minutes', { admin: true })
       .catch((err) => req.log.error({ err }, 'admin password reset email failed to send'));
   }
   // Same answer either way, so the form doesn't reveal who is an admin

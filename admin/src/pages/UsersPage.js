@@ -5,7 +5,7 @@ import DataTable from '../components/common/DataTable';
 import Pagination from '../components/common/Pagination';
 import SearchInput from '../components/common/SearchInput';
 import FilterDropdown from '../components/common/FilterDropdown';
-import { Avatar, PageHeader } from '../components/common/ui';
+import { Avatar, FilterBar, PageHeader } from '../components/common/ui';
 import { PlanBadge, RoleBadge } from '../components/common/StatusBadge';
 import { formatDate, timeAgo, formatLocation } from '../utils/formatters';
 
@@ -84,9 +84,9 @@ export default function UsersPage() {
     <div className="animate-fade-in">
       <PageHeader title="People" description={`${total} ${total === 1 ? 'person' : 'people'} across all organizations`} />
 
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-        <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 p-4">
-          <div className="min-w-[220px] flex-1">
+      <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
+        <FilterBar>
+          <div className="w-full sm:mr-auto sm:w-80">
             <SearchInput value={search} onChange={(v) => setParam('search', v)} placeholder="Search by name or email" />
           </div>
           <FilterDropdown
@@ -100,7 +100,7 @@ export default function UsersPage() {
               { value: 'guest', label: 'Guest' },
             ]}
           />
-        </div>
+        </FilterBar>
 
         <DataTable
           columns={columns}

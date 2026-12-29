@@ -1,0 +1,120 @@
+{
+  "hero": {
+    "eyebrow": "Document review",
+    "title": "Review PDFs and images the same way",
+    "lead": "Upload up to 10 PDFs or images per project. Brochures, decks and mockups get the same numbered pins, threads, tasks and review status as your websites.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    },
+    "note": "30-day Pro trial · No credit card",
+    "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+    },
+    "filesTitle": "Files in this project",
+    "files": [
+      {
+        "name": "example.com home.jpg",
+        "meta": "Image · 1440 × 1100",
+        "kind": "img",
+        "pins": "4"
+      },
+      {
+        "name": "Lookbook 2026.pdf",
+        "meta": "PDF · 24 pages",
+        "kind": "pdf",
+        "pins": "9"
+      },
+      {
+        "name": "Brand guidelines.pdf",
+        "meta": "PDF · 12 pages",
+        "kind": "pdf",
+        "pins": "3"
+      }
+    ]
+  },
+  "features": {
+    "visible": true,
+    "eyebrow": "",
+    "title": "Pin the line, not the whole file",
+    "lead": "",
+    "items": [
+      {
+        "icon": "doc",
+        "title": "Multi-page PDFs",
+        "text": "Move between pages and files and pin a comment on any of them."
+      },
+      {
+        "icon": "image",
+        "title": "Images and design exports",
+        "text": "Review mockups and exports next to the live site they belong to."
+      },
+      {
+        "icon": "chat",
+        "title": "Same threads and mentions",
+        "text": "Discuss each pin, mention teammates and attach files."
+      },
+      {
+        "icon": "board",
+        "title": "Same task board",
+        "text": "Assign, prioritize and track document feedback like any other task."
+      },
+      {
+        "icon": "okc",
+        "title": "Approve the final version",
+        "text": "Set the project to Approved when the feedback is done."
+      },
+      {
+        "icon": "archive",
+        "title": "Archive when done",
+        "text": "Move finished documents out of the way and restore them any time."
+      }
+    ]
+  },
+  "workflow": {
+    "visible": true,
+    "pill": "One workflow",
+    "title": "Websites and documents in one Projects list",
+    "text": "Both live in the same workspace, with the same statuses, filters and counts.",
+    "points": [
+      "Filter websites and documents",
+      "Open and resolved counts on every card",
+      "A view-only review link for each project"
+    ],
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "Client workspaces",
+      "href": "/teams"
+    },
+    "card": {
+      "icon": "doc",
+      "title": "Lookbook 2026.pdf",
+      "text": "24 pages · 9 pins resolved"
+    },
+    "image": {
+      "src": "/images/product/app-projects.webp",
+      "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
+    }
+  },
+  "cta": {
+    "visible": true,
+    "title": "Send your first document for review",
+    "text": "",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "Review websites too",
+      "href": "/website-review"
+    }
+  }
+}

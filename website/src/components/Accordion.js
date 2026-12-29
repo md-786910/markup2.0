@@ -11,7 +11,7 @@ export default function Accordion({ items, idPrefix = 'faq', defaultOpen = 0, cl
         const isOpen = openIndex === index;
         const id = `${idPrefix}-${index}`;
         return (
-          <div key={item.question} className={`km-q${isOpen ? ' on' : ''}`}>
+          <div key={index} className={`km-q${isOpen ? ' on' : ''}`}>
             <h3>
               <button
                 type="button"

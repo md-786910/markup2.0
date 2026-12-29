@@ -281,11 +281,11 @@ export default function BlogPostEditorPage() {
         )}
       >
         {post && (
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-caption text-gray-500">
+          <div className="mt-2.5 flex flex-wrap items-center gap-2 text-body-sm text-gray-500">
             <BlogStatus status={status} />
             {status === 'scheduled' && <span>Goes live {formatDateTime(post.publishedAt)}</span>}
             {status === 'published' && <span>Published {formatDateTime(post.publishedAt)}</span>}
-            {dirty && <span className="text-amber-600">Unsaved changes</span>}
+            {dirty && <span className="text-amber-700">Unsaved changes</span>}
           </div>
         )}
       </PageHeader>
@@ -296,8 +296,8 @@ export default function BlogPostEditorPage() {
         </div>
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0 space-y-4">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0 space-y-6">
           <Card>
             <div className="space-y-4">
               <Field label="Title">
@@ -329,7 +329,7 @@ export default function BlogPostEditorPage() {
           />
 
           <Card title="Search and sharing" description="How the post appears in search results and when shared. Empty fields use the title, short description and featured image.">
-            <div className="mb-5 rounded-lg border border-gray-200 p-4">
+            <div className="mb-5 rounded-lg bg-gray-50 p-4">
               <p className="truncate text-caption text-gray-500">kommently.app › blog › {form.slug || 'your-post'}</p>
               <p className="mt-0.5 truncate text-body-lg text-blue-700">{seoTitle || 'Post title'}</p>
               <p className="mt-0.5 line-clamp-2 text-body-sm text-gray-600">{seoDesc || 'Add a short description or a meta description.'}</p>
@@ -354,7 +354,7 @@ export default function BlogPostEditorPage() {
               {checks.length > 0 && (
                 <ul className="flex flex-wrap gap-2 md:col-span-2">
                   {checks.map(([label, ok]) => (
-                    <li key={label} className={`rounded-full px-2.5 py-0.5 text-caption ${ok ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-600'}`}>
+                    <li key={label} className={`rounded-md px-2 py-1 text-caption font-medium ${ok ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-600'}`}>
                       {ok ? '✓' : '–'} {label}
                     </li>
                   ))}
@@ -381,7 +381,7 @@ export default function BlogPostEditorPage() {
           </Card>
         </div>
 
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-6">
           <Card title="Publishing">
             <div className="space-y-4">
               <DateTimePicker label="Publication date" hint={dateInFuture ? 'In the future: the post goes live then.' : 'Empty: the moment you publish.'}
@@ -437,7 +437,7 @@ export default function BlogPostEditorPage() {
                         type="button"
                         aria-pressed={on}
                         onClick={() => update({ tags: on ? form.tags.filter((id) => id !== t._id) : [...form.tags, t._id] })}
-                        className={`rounded-full border px-2.5 py-0.5 text-caption font-medium ${on ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}
+                        className={`rounded-md border px-2.5 py-1 text-caption font-medium transition-colors ${on ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-gray-200 text-gray-600 hover:bg-gray-50'}`}
                       >
                         {t.name}
                       </button>

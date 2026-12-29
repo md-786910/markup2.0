@@ -18,10 +18,11 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "prebuild": "node scripts/generate-seo-files.cjs",
+    "prebuild": "node scripts/sync-site-content.cjs && node scripts/generate-seo-files.cjs",
     "build": "react-scripts build",
     "postbuild": "node scripts/postbuild-seo.cjs",
-    "seo:generate": "node scripts/generate-seo-files.cjs"
+    "seo:generate": "node scripts/generate-seo-files.cjs",
+    "content:sync": "node scripts/sync-site-content.cjs"
   },
   "browserslist": {
     "production": [

@@ -1,0 +1,69 @@
+{
+  "hero": {
+    "title": "Privacy policy",
+    "updated": "Last updated: December 29, 2026"
+  },
+  "contents": {
+    "visible": true,
+    "title": "Table of contents"
+  },
+  "sections": {
+    "items": [
+      {
+        "title": "1. Introduction",
+        "anchor": "introduction",
+        "text": "Welcome to Kommently. Kommently (\"we,\" \"us,\" or \"our\") operates the website [kommently.app](https://kommently.app) and the application platform at [app.kommently.app](https://app.kommently.app) (collectively, the \"Service\").\n\nThis Privacy Policy describes how we collect, use, disclose, and protect your personal information when you access or use our Service. By using Kommently, you agree to the collection and use of information in accordance with this policy. If you do not agree with any part of this policy, please do not use our Service."
+      },
+      {
+        "title": "2. Information we collect",
+        "anchor": "information-we-collect",
+        "text": "## 2.1 Account information\n\nWhen you create an account, we collect information that you provide directly, including:\n\n- Full name and display name\n- Email address\n- Password (stored in hashed form only)\n- Profile photo (optional)\n- Organization or company name (optional)\n\n## 2.2 Project and comment data\n\nWhen you use our Service, we store the content you create and upload, including:\n\n- Website URLs submitted for review\n- Uploaded PDFs, images, and design files\n- Comment pins, comments, and annotations\n- Project names, descriptions, and organizational data\n- Collaboration activity such as mentions, replies, and status changes\n\n## 2.3 Usage data\n\nWe automatically collect certain information when you access our Service, including:\n\n- IP address and approximate geographic location\n- Browser type, version, and language preferences\n- Device type, operating system, and screen resolution\n- Pages visited, features used, and actions taken within the Service\n- Date, time, and duration of your sessions\n- Referring URL and how you arrived at our Service\n\n## 2.4 Cookies and tracking technologies\n\nWe use cookies and similar tracking technologies to operate and improve our Service. These include:\n\n- **Essential cookies:** Required for authentication, session management, and core functionality. These cannot be disabled.\n- **Analytics cookies:** Only on our marketing website, and only if you accept them in the cookie banner. The Kommently app itself uses essential cookies only.\n- **Preference cookies:** Remember your settings and preferences across sessions.\n\nWe do not use third-party advertising cookies or sell data to advertisers. You can manage cookie preferences through your browser settings, though disabling essential cookies may impair Service functionality.\n\n## 2.5 Technical diagnostic data (developer-ready reports)\n\nWhen a reviewer drops a feedback pin on a project, Kommently automatically captures technical environment context (browser version, operating system, screen resolution, viewport, timezone, and recent console errors or failed network requests) to help developers reproduce defects. We never capture form input values, passwords, cookies, or authentication tokens."
+      },
+      {
+        "title": "3. How we use your information",
+        "anchor": "how-we-use",
+        "text": "We use the information we collect for the following purposes:\n\n- **Provide and maintain the Service:** Deliver the core visual comment and collaboration features you expect.\n- **Authenticate and secure accounts:** Verify your identity and protect against unauthorized access.\n- **Enable collaboration:** Facilitate real-time comment, guest review sessions, and team communication.\n- **Send transactional communications:** Notify you of account activity, security alerts, comment updates, and important Service changes.\n- **Improve and develop the Service:** Analyze usage patterns, diagnose technical issues, and develop new features.\n- **Provide customer support:** Respond to your inquiries, troubleshoot issues, and fulfill your requests.\n- **Detect and prevent abuse:** Identify and mitigate fraudulent activity, spam, and violations of our terms.\n- **Comply with legal obligations:** Fulfill our legal and regulatory requirements."
+      },
+      {
+        "title": "4. Information sharing & third-party services",
+        "anchor": "information-sharing",
+        "text": "**We do not sell, rent, or trade your personal information to third parties.** We may share your information only in the following circumstances:\n\n## 4.1 Service providers\n\nWe work with third-party service providers (sub-processors) who help us operate the Service: cloud hosting and infrastructure, email delivery, Cloudflare (used to load the live websites you add for review), Razorpay and PayPal (payment processing — we never see or store your full card details), Crisp (live chat, only when you open a chat), and error monitoring. These providers may only use your data to perform services on our behalf. A current list of sub-processors is available on request at the contact address below.\n\n## 4.2 Third-party integrations\n\nWhen you choose to connect third-party integrations such as Slack, Discord, Microsoft Teams, or Jira, relevant comment and project data will be transmitted to those platforms to enable the integration functionality. These third-party services are governed by their own privacy policies, and we encourage you to review them before connecting.\n\n## 4.3 Guest review links\n\nWhen you create a guest review link, the associated project content becomes accessible to anyone who has the link and, if you set one, its password. You are responsible for managing who you share these links with. Guest reviewers can view the project and its feedback without creating a Kommently account. They cannot add comments through the link.\n\n## 4.4 Legal requirements\n\nWe may disclose your information if required to do so by law or in the good faith belief that such action is necessary to comply with a legal obligation, protect and defend our rights or property, prevent fraud or abuse, protect the personal safety of users or the public, or comply with legal process."
+      },
+      {
+        "title": "5. Data retention",
+        "anchor": "data-retention",
+        "text": "We retain your information for as long as necessary to provide the Service and fulfill the purposes described in this policy:\n\n- **Account data:** Retained while your account is active. When you delete your account, your profile is removed immediately; comments you wrote in other people's projects remain, attributed to \"Deleted user\".\n- **Organization data:** Projects, pins, comments and uploaded files are kept until you delete them. When an organization owner deletes the organization, all of its content and members are permanently deleted after a 7-day grace period.\n- **Activity logs and notifications:** Activity logs are deleted after 12 months and in-app notifications after 6 months.\n- **Invoices:** Kept for as long as tax law requires, even after an organization is deleted.\n- **Backup data:** May persist in encrypted backups for up to 90 days after deletion from the active system."
+      },
+      {
+        "title": "6. Data security",
+        "anchor": "data-security",
+        "text": "We take the security of your data seriously and implement industry-standard measures to protect it, including:\n\n- **Encryption in transit:** All data transmitted between your browser and our servers is encrypted using TLS (Transport Layer Security).\n- **Encrypted backups:** Database and file backups are encrypted (AES-256).\n- **Access controls:** Strict role-based access controls limit who within our organization can access user data.\n- **Password hashing:** Passwords are hashed using industry-standard algorithms and are never stored in plain text.\n- **Regular security reviews:** We conduct periodic security assessments and infrastructure reviews.\n\nWhile we strive to protect your personal information, no method of transmission over the Internet or electronic storage is 100% secure. We cannot guarantee absolute security, but we are committed to promptly addressing any security incidents."
+      },
+      {
+        "title": "7. Your rights",
+        "anchor": "your-rights",
+        "text": "Depending on your location, you may have certain rights regarding your personal data. We are committed to honoring these rights regardless of where you reside.\n\n## 7.1 Rights under GDPR (European Economic Area)\n\nIf you are located in the European Economic Area (EEA), you have the following rights under the General Data Protection Regulation:\n\n- **Right of access:** Request a copy of the personal data we hold about you.\n- **Right to rectification:** Request correction of inaccurate or incomplete personal data.\n- **Right to erasure:** Request deletion of your personal data under certain circumstances.\n- **Right to restriction:** Request that we restrict the processing of your personal data.\n- **Right to data portability:** Receive your personal data in a structured, commonly used, machine-readable format.\n- **Right to object:** Object to the processing of your personal data for certain purposes.\n- **Right to withdraw consent:** Where processing is based on consent, you may withdraw it at any time.\n- **Right to lodge a complaint:** File a complaint with your local supervisory authority.\n\nYou can exercise the rights of access and portability yourself: organization owners and admins can export all of the organization's data from Settings → Data and privacy. Owners can delete the organization there, which also closes their own account. Any other user can delete their own account from their profile. For other requests, contact us.\n\nOur legal bases for processing your data include: performance of our contract with you, our legitimate interests in operating and improving the Service, compliance with legal obligations, and your consent where applicable.\n\n## 7.2 Rights under CCPA (California residents)\n\nIf you are a California resident, the California Consumer Privacy Act provides you with the following rights:\n\n- **Right to know:** Request information about the categories and specific pieces of personal information we have collected about you.\n- **Right to delete:** Request deletion of your personal information, subject to certain exceptions.\n- **Right to opt-out of sale:** We do not sell your personal information. There is no need to opt out.\n- **Right to non-discrimination:** We will not discriminate against you for exercising any of your CCPA rights.\n\n## 7.3 Exercising your rights\n\nTo exercise any of these rights, please contact us at [hello@kommently.app](mailto:hello@kommently.app). We will respond to your request within 30 days. We may need to verify your identity before processing certain requests."
+      },
+      {
+        "title": "8. Children's privacy",
+        "anchor": "childrens-privacy",
+        "text": "Kommently is not directed to individuals under the age of 16. We do not knowingly collect personal information from children under 16. If we become aware that we have inadvertently collected personal data from a child under 16, we will take steps to delete that information as promptly as possible. If you believe that a child under 16 has provided us with personal information, please contact us at [hello@kommently.app](mailto:hello@kommently.app)."
+      },
+      {
+        "title": "9. International data transfers",
+        "anchor": "international-transfers",
+        "text": "Your information may be transferred to and processed in countries other than your country of residence. These countries may have data protection laws that differ from the laws of your jurisdiction. When we transfer your data internationally, we implement appropriate safeguards to ensure your information remains protected in accordance with this Privacy Policy and applicable data protection laws."
+      },
+      {
+        "title": "10. Changes to this Privacy Policy",
+        "anchor": "changes",
+        "text": "We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. When we make material changes, we will notify you by email or by posting a prominent notice on our Service prior to the change becoming effective. The \"Last updated\" date at the top of this policy indicates when it was most recently revised.\n\nYour continued use of the Service after any changes to this Privacy Policy constitutes your acceptance of those changes. We encourage you to review this policy periodically."
+      },
+      {
+        "title": "11. Contact us",
+        "anchor": "contact",
+        "text": "If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:\n\n- **Email:** [hello@kommently.app](mailto:hello@kommently.app)\n- **Website:** [kommently.app](https://kommently.app)\n\nWe aim to respond to all legitimate inquiries within 30 days. If you feel that your concerns have not been adequately addressed, you may have the right to lodge a complaint with your local data protection authority."
+      }
+    ]
+  }
+}

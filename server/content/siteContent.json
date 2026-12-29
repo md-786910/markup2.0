@@ -1,0 +1,3781 @@
+{
+ "ogImage": "/og-image.png",
+ "ogImageAlt": "Kommently: pin comments on live websites, PDFs and images",
+ "sitemap": [
+  {
+   "path": "/",
+   "changefreq": "weekly",
+   "priority": 1
+  },
+  {
+   "path": "/use-cases",
+   "changefreq": "monthly",
+   "priority": 0.8
+  },
+  {
+   "path": "/pricing",
+   "changefreq": "weekly",
+   "priority": 0.9
+  },
+  {
+   "path": "/about",
+   "changefreq": "monthly",
+   "priority": 0.6
+  },
+  {
+   "path": "/support",
+   "changefreq": "monthly",
+   "priority": 0.7
+  },
+  {
+   "path": "/privacy",
+   "changefreq": "yearly",
+   "priority": 0.4
+  },
+  {
+   "path": "/terms",
+   "changefreq": "yearly",
+   "priority": 0.4
+  },
+  {
+   "path": "/cookie-policy",
+   "changefreq": "yearly",
+   "priority": 0.4
+  },
+  {
+   "path": "/website-review",
+   "changefreq": "monthly",
+   "priority": 0.8
+  },
+  {
+   "path": "/document-review",
+   "changefreq": "monthly",
+   "priority": 0.8
+  },
+  {
+   "path": "/approvals",
+   "changefreq": "monthly",
+   "priority": 0.8
+  },
+  {
+   "path": "/integrations",
+   "changefreq": "monthly",
+   "priority": 0.8
+  },
+  {
+   "path": "/teams",
+   "changefreq": "monthly",
+   "priority": 0.8
+  },
+  {
+   "path": "/compare",
+   "changefreq": "monthly",
+   "priority": 0.7
+  },
+  {
+   "path": "/compare/pastel",
+   "changefreq": "monthly",
+   "priority": 0.6
+  },
+  {
+   "path": "/compare/ruttl",
+   "changefreq": "monthly",
+   "priority": 0.6
+  },
+  {
+   "path": "/compare/bugherd",
+   "changefreq": "monthly",
+   "priority": 0.6
+  },
+  {
+   "path": "/compare/marker-io",
+   "changefreq": "monthly",
+   "priority": 0.6
+  },
+  {
+   "path": "/compare/feedbucket",
+   "changefreq": "monthly",
+   "priority": 0.6
+  },
+  {
+   "path": "/compare/webvizio",
+   "changefreq": "monthly",
+   "priority": 0.6
+  },
+  {
+   "path": "/compare/zipboard",
+   "changefreq": "monthly",
+   "priority": 0.6
+  },
+  {
+   "path": "/compare/atarim",
+   "changefreq": "monthly",
+   "priority": 0.6
+  }
+ ],
+ "pages": [
+  {
+   "key": "home",
+   "path": "/",
+   "name": "Home",
+   "group": "Main pages",
+   "seo": {
+    "title": "Kommently | Feedback on Any Website, No Install Needed",
+    "description": "Pin comments on live websites, staging and logged-in pages, PDFs and images. Every comment becomes a task. Free 30-day Pro trial, no card needed.",
+    "summary": "Kommently lets teams and clients pin comments on live websites, PDFs, and images, with a screenshot, page, and device size on every comment, and integrations for Slack, Jira, Discord, and Teams.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "title": "Point at the page. Say what to change.",
+     "lead": "Your team and clients drop numbered pins on live websites and PDFs. Every comment lands on the exact spot, with its own thread and a clear status, so feedback rounds finish faster.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See how it works",
+      "href": "#how"
+     },
+     "note": "30-day Pro trial · No credit card · Nothing to install on your site",
+     "worksWith": "Works with",
+     "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+     },
+     "slackCard": {
+      "title": "#design-reviews",
+      "meta": "Kommently · just now",
+      "pin": "New pin #2",
+      "project": "on example.com redesign",
+      "quote": "“Can the button say what happens next?”",
+      "button": "Open in Kommently"
+     }
+    },
+    "steps": {
+     "visible": true,
+     "eyebrow": "How it works",
+     "title": "From first link to approved in three steps",
+     "lead": "",
+     "items": [
+      {
+       "title": "Add a website or document",
+       "text": "Paste a link to a live site, a staging site or a page behind a login, or upload up to 10 PDFs and images."
+      },
+      {
+       "title": "Click to comment",
+       "text": "Each pin sticks to the element you clicked, with the page, the device size and a screenshot attached."
+      },
+      {
+       "title": "Track it to done",
+       "text": "Assign each pin, set its priority and due date, and move it across the board until it is resolved."
+      }
+     ]
+    },
+    "board": {
+     "visible": true,
+     "pill": "Task board",
+     "title": "Every comment becomes a task",
+     "text": "Pins carry a status, priority, assignee, due date and labels. Move them from Open to In progress, In review and Resolved, and see what is overdue at a glance.",
+     "points": [
+      "Filter by assignee and priority",
+      "Due dates with an overdue count",
+      "Add your own columns"
+     ],
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See live review",
+      "href": "/website-review"
+     },
+     "card": {
+      "icon": "check",
+      "title": "Pin #3 Resolved",
+      "text": "Synced to Slack & Jira automatically"
+     },
+     "image": {
+      "src": "/images/product/app-board.webp",
+      "alt": "The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees"
+     }
+    },
+    "projects": {
+     "visible": true,
+     "pill": "Projects and workspaces",
+     "title": "Every client and project in one place",
+     "text": "Keep each client's websites and documents in their own workspace. Every card shows its review status and how many pins are open or resolved.",
+     "points": [
+      "In review, Changes requested and Approved",
+      "Archive finished work, restore it any time",
+      "Jump anywhere with Ctrl K"
+     ],
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "Explore workspaces",
+      "href": "/teams"
+     },
+     "card": {
+      "icon": "layers",
+      "title": "Furniture",
+      "text": "3 active projects · 18 resolved"
+     },
+     "image": {
+      "src": "/images/product/app-projects.webp",
+      "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
+     }
+    },
+    "features": {
+     "visible": true,
+     "eyebrow": "What you get",
+     "title": "Everything a review round needs",
+     "lead": "",
+     "items": [
+      {
+       "icon": "globe",
+       "title": "Live, staging and logged-in pages",
+       "text": "Review the real site. Nothing to install, no browser extension."
+      },
+      {
+       "icon": "monitor",
+       "title": "Desktop, tablet and mobile",
+       "text": "Pins are kept per screen size, so a mobile bug never hides among desktop notes."
+      },
+      {
+       "icon": "image",
+       "title": "Screenshot and context",
+       "text": "Every pin carries the page, the device size, a screenshot and technical details."
+      },
+      {
+       "icon": "doc",
+       "title": "PDFs and images",
+       "text": "Upload up to 10 files per project and pin comments on any page."
+      },
+      {
+       "icon": "share",
+       "title": "Client review links",
+       "text": "Clients see every pin without an account. Add a password and an expiry date."
+      },
+      {
+       "icon": "chat",
+       "title": "Threads, mentions and files",
+       "text": "Reply on each pin, @mention teammates and attach files."
+      },
+      {
+       "icon": "layers",
+       "title": "Versions and activity",
+       "text": "Save each review round as a version and see who changed what."
+      },
+      {
+       "icon": "calendar",
+       "title": "Feedback deadlines",
+       "text": "Set a date after which new feedback is closed."
+      }
+     ]
+    },
+    "integrations": {
+     "visible": true,
+     "eyebrow": "Integrations",
+     "title": "Send pins where your team already works",
+     "lead": "Choose which events are sent: new pins, comments, resolved or reopened pins. Included from the Starter plan.",
+     "items": [
+      {
+       "name": "Slack",
+       "text": "Post new pins and comments to a channel."
+      },
+      {
+       "name": "Jira",
+       "text": "Create an issue for every new pin."
+      },
+      {
+       "name": "Discord",
+       "text": "Keep a studio or community server in the loop."
+      },
+      {
+       "name": "Microsoft Teams",
+       "text": "Notify a team channel in Teams."
+      }
+     ]
+    },
+    "cta": {
+     "visible": true,
+     "title": "Review your next page with pins",
+     "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "pricing",
+   "path": "/pricing",
+   "name": "Pricing",
+   "group": "Main pages",
+   "seo": {
+    "title": "Kommently Pricing | Visual Feedback Plans for Growing Teams",
+    "description": "Compare Kommently pricing for visual website reviews, guest feedback links, real-time collaboration, integrations, and secure team workflows.",
+    "summary": "Choose the Kommently plan that matches your review volume, collaboration needs, and integration requirements.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "eyebrow": "Pricing",
+     "title": "Simple pricing that grows with your reviews",
+     "lead": "Every new account starts with a 30-day Pro trial. No credit card, no setup fee, cancel any time.",
+     "note": "30-day free trial with all Pro features. No credit card."
+    },
+    "plans": {
+     "badge": "Most popular",
+     "free": {
+      "tagline": "For trying the basics with a small team.",
+      "button": {
+       "label": "Get started free",
+       "href": "{app}/onboarding"
+      }
+     },
+     "starter": {
+      "tagline": "For small teams moving review out of email and screenshots.",
+      "button": {
+       "label": "Start free trial",
+       "href": "{app}/onboarding"
+      }
+     },
+     "pro": {
+      "tagline": "For agencies and product teams reviewing every week.",
+      "button": {
+       "label": "Start free trial",
+       "href": "{app}/onboarding"
+      }
+     },
+     "enterprise": {
+      "tagline": "For organizations that need custom limits, terms, and onboarding.",
+      "button": {
+       "label": "Contact sales",
+       "href": "mailto:hello@kommently.app"
+      }
+     }
+    },
+    "tiers": {
+     "visible": true,
+     "eyebrow": "Compare",
+     "title": "See what changes by tier",
+     "lead": "Every plan reviews websites, PDFs and images. Higher tiers add scale, client links, integrations and history.",
+     "featureColumn": "Feature",
+     "labels": {
+      "review": "Websites, PDFs and images on desktop, tablet and mobile",
+      "projects": "Projects",
+      "workspaces": "Workspaces (one per client)",
+      "members": "Team members",
+      "guests": "Guests",
+      "storage": "Storage",
+      "reviewLinks": "Client review links",
+      "integrations": "Slack, Jira, Discord and Teams",
+      "activityLog": "Activity log",
+      "versionHistory": "Version history"
+     }
+    },
+    "market": {
+     "visible": true,
+     "eyebrow": "How we compare",
+     "title": "Clear pricing, side by side",
+     "lead": "Published prices of popular visual feedback tools, monthly billing.",
+     "labels": {
+      "from": "Paid plans from",
+      "includes": "What that includes",
+      "model": "Pricing model",
+      "free": "Free plan",
+      "trial": "Free trial",
+      "team10": "A team of 10, per month"
+     },
+     "ourModel": "Flat per plan",
+     "tools": [
+      {
+       "name": "MarkUp.io",
+       "href": "https://www.markup.io/pricing",
+       "from": "$79/mo",
+       "includes": "Pro: unlimited users, 50 MarkUps, 1 workspace",
+       "model": "Flat per plan",
+       "free": "No",
+       "trial": "14 days",
+       "team10": "$79"
+      },
+      {
+       "name": "BugHerd",
+       "href": "https://bugherd.com/pricing",
+       "from": "$50/mo",
+       "includes": "Standard: 5 members, unlimited guests",
+       "model": "Flat, by member count",
+       "free": "No",
+       "trial": "Yes",
+       "team10": "$80"
+      },
+      {
+       "name": "Pastel",
+       "href": "https://usepastel.com/plans",
+       "from": "$35/mo",
+       "includes": "Pro: 2 users, 3 canvases",
+       "model": "Flat, plus extra users",
+       "free": "1 user, 1 active canvas",
+       "trial": "14 days, no card",
+       "team10": "$239"
+      },
+      {
+       "name": "ruttl",
+       "href": "https://www.ruttl.com/pricing",
+       "from": "$18/user/mo",
+       "includes": "Pro: unlimited projects",
+       "model": "Per user",
+       "free": "1 project, 10 comments",
+       "trial": "—",
+       "team10": "$180"
+      }
+     ],
+     "sourcesNote": "Prices from each vendor’s pricing page, checked in October 2026:",
+     "note": "A team of 10 is the cheapest published plan that includes 10 members (BugHerd Studio, Pastel Team with 5 extra users, ruttl 10 × Pro). Features and limits differ between tools, so compare the plans that fit how you work. All product names are trademarks of their owners."
+    },
+    "faq": {
+     "title": "Before you choose",
+     "items": [
+      {
+       "question": "Can I try Kommently for free before paying?",
+       "answer": "Yes. Every new account starts with a 30-day free trial with all Pro features, and no credit card is required. We email you before the trial ends so you can choose a plan."
+      },
+      {
+       "question": "Do client reviewers count as members?",
+       "answer": "No. Guests have their own allowance (2 on Free, 10 on Starter, 50 on Pro) and anyone with a review link can view a project without an account."
+      },
+      {
+       "question": "What happens if we outgrow our plan?",
+       "answer": "Upgrade any time from Settings → Billing when you need more projects, guests, or storage. Enterprise covers custom limits, terms, and onboarding."
+      },
+      {
+       "question": "Can we cancel monthly plans?",
+       "answer": "Yes. Cancel any time from Settings → Billing. You keep your plan until the end of the period you already paid for, and you are not charged again."
+      }
+     ],
+     "more": "Anything else?",
+     "moreLink": {
+      "label": "Ask us",
+      "href": "/support"
+     }
+    },
+    "cta": {
+     "visible": true,
+     "title": "Your next review round starts with a link",
+     "text": "Paste a URL, invite your team or client, and resolve every comment where the work lives.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "Contact support",
+      "href": "/support"
+     }
+    }
+   }
+  },
+  {
+   "key": "use-cases",
+   "path": "/use-cases",
+   "name": "Use cases",
+   "group": "Main pages",
+   "seo": {
+    "title": "Use Cases for Agencies and Product Teams | Kommently",
+    "description": "See how agencies, product teams, and web operations teams use Kommently to collect clearer feedback, reduce revision loops, and speed up approval cycles.",
+    "summary": "Use Kommently to keep client feedback, QA notes, and web launch reviews clear across every stakeholder group.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "eyebrow": "Use cases",
+     "title": "Review workflows that feel clear to every stakeholder",
+     "lead": "Kommently helps agencies, product teams, and web operations groups turn scattered visual feedback into accountable review cycles.",
+     "primary": {
+      "label": "Start free",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "View plans",
+      "href": "/pricing"
+     },
+     "imageLabel": "Review health of a campaign launch: homepage QA 12 resolved, client copy pass 4 open, mobile polish ready",
+     "health": {
+      "eyebrow": "Review health",
+      "title": "Campaign launch",
+      "status": "On track",
+      "rows": [
+       {
+        "label": "Homepage QA",
+        "status": "12 resolved",
+        "statusTone": "approved"
+       },
+       {
+        "label": "Client copy pass",
+        "status": "4 open",
+        "statusTone": "changes"
+       },
+       {
+        "label": "Mobile polish",
+        "status": "Ready",
+        "statusTone": "approved"
+       }
+      ]
+     }
+    },
+    "teams": {
+     "visible": true,
+     "eyebrow": "Teams",
+     "title": "Built for the teams that own review quality",
+     "lead": "",
+     "items": [
+      {
+       "icon": "share",
+       "title": "Agencies",
+       "text": "Collect client notes on live work without turning every review into screenshots, email threads, and status calls.",
+       "points": [
+        "A workspace for every client",
+        "Clients view with a link, or comment as guests",
+        "Version snapshots and activity history"
+       ]
+      },
+      {
+       "icon": "monitor",
+       "title": "Product teams",
+       "text": "Keep PMs, designers, engineers, and QA aligned around precise comments, before a release goes sideways.",
+       "points": [
+        "Screenshot and device size on every pin",
+        "Jira issues created from new pins",
+        "Real-time presence and threads"
+       ]
+      },
+      {
+       "icon": "globe",
+       "title": "Web operations",
+       "text": "Review landing pages, PDFs, and campaign assets with clear ownership and no account friction for stakeholders.",
+       "points": [
+        "Paste a URL, no install or snippet",
+        "PDF and image review in the same project",
+        "Slack, Discord, and Teams updates"
+       ]
+      }
+     ]
+    },
+    "access": {
+     "visible": true,
+     "eyebrow": "Access",
+     "title": "One workspace for every approval path",
+     "lead": "Give each client a workspace, and each person exactly the access they need.",
+     "levels": {
+      "title": "Access on each workspace and project",
+      "lead": "Set it once on a workspace and it applies to every project inside.",
+      "rows": [
+       {
+        "title": "Can manage",
+        "text": "Edit projects, share review links, invite people and manage versions."
+       },
+       {
+        "title": "Can comment",
+        "text": "Pin comments, reply, and resolve feedback."
+       },
+       {
+        "title": "Can view",
+        "text": "See the work and every comment, without changing anything."
+       }
+      ]
+     },
+     "roles": {
+      "title": "Roles in your organization",
+      "lead": "Who can run the account, and who joins as a guest.",
+      "rows": [
+       {
+        "title": "Owner and admins",
+        "text": "Manage every workspace, the team, integrations and billing."
+       },
+       {
+        "title": "Members",
+        "text": "Your team. They get access to the workspaces and projects you choose."
+       },
+       {
+        "title": "Guests",
+        "text": "Clients and outside reviewers. They can comment at most. To only look, a review link works with no account."
+       }
+      ]
+     }
+    },
+    "cta": {
+     "visible": true,
+     "title": "Your next review round starts with a link",
+     "text": "Paste a URL, invite your team or client, and resolve every comment where the work lives.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "Compare plans",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "about",
+   "path": "/about",
+   "name": "About",
+   "group": "Main pages",
+   "seo": {
+    "title": "About Kommently | Visual Feedback Without the Chaos",
+    "description": "Why we built Kommently: feedback that stays on the work itself, reviews that need no install, and clear access for your team and clients.",
+    "summary": "Kommently is a visual feedback tool for agencies, product teams and everyone who reviews websites, PDFs and images with their clients.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "eyebrow": "About Kommently",
+     "title": "We make website feedback clear, fast and finished",
+     "lead": "Kommently is a visual feedback tool for agencies, product teams and everyone who reviews websites, PDFs and images with their clients.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "Talk to us",
+      "href": "#talk"
+     },
+     "before": {
+      "subject": "Re: Fwd: website changes (v3 final)",
+      "quote": "“The button near the top looks off on mobile, I think? Also the photo on the other page.”",
+      "questions": [
+       "Which button?",
+       "Which page?"
+      ]
+     },
+     "after": {
+      "url": "example.com/pricing",
+      "button": "Start now",
+      "comment": "Make the button say what happens next",
+      "device": "Mobile 375",
+      "screenshot": "Screenshot",
+      "assigned": "Assigned"
+     }
+    },
+    "story": {
+     "visible": true,
+     "eyebrow": "Why we built it",
+     "title": "Reviews shouldn’t live in screenshots and email threads",
+     "quote": "“By the third round nobody is sure which comment is still open, or which page it was about.”",
+     "paragraphs": [
+      "Anyone who has shipped a website knows the routine: a client sends a screenshot with a red circle, a teammate replies in a chat, someone else forwards an email with “a few small changes”. Every message is reasonable on its own. Together they become a pile that someone has to sort.",
+      "We built Kommently so the feedback stays on the work itself. Open the live site or the PDF, click the spot you mean and write your note. Everyone sees the same thread, with the context attached, and the comment is resolved when the fix is live.",
+      "Everything else follows from that: a workspace for every client, clear access for each person, view-only review links for clients, and the integrations your team already uses."
+     ]
+    },
+    "principles": {
+     "visible": true,
+     "eyebrow": "What we believe",
+     "title": "Four ideas behind every feature",
+     "items": [
+      {
+       "icon": "chat",
+       "title": "Feedback belongs on the work",
+       "text": "A comment means most when it sits on the exact spot it is about, with the page, the device size and a screenshot attached. No more \"the button near the top, on mobile, I think\"."
+      },
+      {
+       "icon": "zap",
+       "title": "Nothing to install",
+       "text": "Paste a link and start. No script on your site and no browser extension. The faster a review starts, the faster it ends."
+      },
+      {
+       "icon": "eye",
+       "title": "Clients always know where things stand",
+       "text": "Share a view-only review link, with an optional password and end date, so clients see every pin and its status without an account. Or invite them with the access level they need."
+      },
+      {
+       "icon": "shield",
+       "title": "Your work stays yours",
+       "text": "Access is explicit: workspaces, levels and password-protected links. You can export everything or delete your organization from settings at any time."
+      }
+     ]
+    },
+    "promises": {
+     "visible": true,
+     "eyebrow": "How we work with you",
+     "title": "Straightforward, from the first click to the invoice",
+     "text": "No sales call to get started and no surprises later.",
+     "items": [
+      {
+       "icon": "check",
+       "title": "Free to start",
+       "text": "A free plan and a 30-day Pro trial, no credit card."
+      },
+      {
+       "icon": "card",
+       "title": "Clear prices",
+       "text": "Prices on the website, monthly, cancel any time."
+      },
+      {
+       "icon": "lock",
+       "title": "No tracking by default",
+       "text": "No tracking cookies unless you allow them."
+      },
+      {
+       "icon": "mail",
+       "title": "Real people",
+       "text": "A person answers support, usually within one business day."
+      }
+     ]
+    },
+    "talk": {
+     "visible": true,
+     "eyebrow": "Talk to us",
+     "title": "Questions, product feedback or a partnership idea?",
+     "text": "We read every message and reply by email.",
+     "emailTitle": "Email us",
+     "email": "hello@kommently.app",
+     "form": {
+      "title": "Contact form",
+      "text": "On the support page",
+      "href": "/support#contact"
+     }
+    },
+    "cta": {
+     "visible": true,
+     "title": "Your next review round starts with a link",
+     "text": "Paste a URL, invite your team or client, and resolve every comment where the work lives.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "Compare plans",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "support",
+   "path": "/support",
+   "name": "Support",
+   "group": "Main pages",
+   "seo": {
+    "title": "Kommently Support Center | Help for Visual Website Reviews",
+    "description": "Find help for guest review links, integrations, project access, billing, and visual feedback workflows in Kommently.",
+    "summary": "Search common workflows, contact support, and get help with the review paths your team uses most.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "eyebrow": "Support",
+     "title": "How can we help?",
+     "lead": "Find a quick answer below, or reach the team. We reply to every message."
+    },
+    "options": {
+     "chat": {
+      "title": "Chat with us",
+      "meta": "Fastest during business hours",
+      "text": "Ask a quick question and get an answer in the chat, or by email if we are away.",
+      "button": "Start a chat"
+     },
+     "email": {
+      "title": "Email",
+      "email": "hello@kommently.app",
+      "text": "Best for billing, security and longer questions with screenshots.",
+      "button": "Write an email"
+     },
+     "form": {
+      "title": "Contact form",
+      "meta": "Reply by email",
+      "text": "Tell us what you were trying to do and we reply by email.",
+      "button": "Open the form"
+     }
+    },
+    "faq": {
+     "visible": true,
+     "eyebrow": "Common questions",
+     "title": "Quick answers",
+     "text": "The questions we hear most, answered in a few lines.",
+     "items": [
+      {
+       "question": "How do I invite a client to review?",
+       "answer": "Open the project and click Share to create a review link. Anyone with it can view the project and its pins without an account; you can add a password and an end date, or turn the link off. To let a client comment, invite them to the project or workspace with Can comment access."
+      },
+      {
+       "question": "How do I control who can see a project?",
+       "answer": "Give each person Can manage, Can comment or Can view on a workspace, and it applies to every project in it. You can change it for a single project from its Members page. Owners and admins see everything, and guests can comment at most."
+      },
+      {
+       "question": "Which files can I review?",
+       "answer": "Live websites (production, staging, or pages behind a login), and up to 10 PDFs or images per document project. Comments work the same way on all of them, on desktop, tablet and mobile sizes."
+      },
+      {
+       "question": "Why doesn’t a website load in Kommently?",
+       "answer": "Some sites use firewall or bot protection that blocks review tools. Kommently shows a message when that happens. You can still collect feedback by uploading screenshots or a PDF of the pages to a document project."
+      },
+      {
+       "question": "How do I connect Slack, Jira, Discord or Teams?",
+       "answer": "Owners and admins can connect them from Integrations in the app, for the whole organization or one project, on the Starter plan and up. Slack, Discord and Teams use a channel webhook; Jira creates an issue for every new pin."
+      },
+      {
+       "question": "How do I change my plan or get an invoice?",
+       "answer": "The organization owner can upgrade, downgrade or cancel in Settings → Billing, and find every invoice in Settings → Invoices. Cancelling keeps your plan until the end of the period you paid for."
+      }
+     ],
+     "stillStuck": {
+      "title": "Still stuck?",
+      "text": "Send us a message"
+     }
+    },
+    "contact": {
+     "eyebrow": "Contact",
+     "title": "Tell us what is blocking your review",
+     "text": "Include the project type, the workflow that is affected, and any links or screenshots your team can safely share.",
+     "points": [
+      {
+       "icon": "clock",
+       "text": "Typical response within one business day"
+      },
+      {
+       "icon": "shield",
+       "text": "Security and billing requests are handled privately"
+      },
+      {
+       "icon": "team",
+       "text": "Enterprise teams can request onboarding help"
+      }
+     ],
+     "email": "hello@kommently.app",
+     "form": {
+      "name": "Name",
+      "email": "Email",
+      "topic": "Topic",
+      "message": "Message",
+      "placeholder": "Share what you were trying to do and what happened.",
+      "button": "Send support request",
+      "sending": "Sending…",
+      "success": "Thanks, your message was sent. We'll reply by email."
+     }
+    }
+   }
+  },
+  {
+   "key": "website-review",
+   "path": "/website-review",
+   "name": "Website review",
+   "group": "Product pages",
+   "seo": {
+    "title": "Website Review Tool: Pin Comments on Live Sites | Kommently",
+    "description": "Pin comments on live websites, staging and logged-in pages. Every comment keeps its spot, device size and a screenshot. Free 30-day Pro trial.",
+    "summary": "Pin comments on live websites, staging and logged-in pages. Every comment keeps its spot, device size and a screenshot. Free 30-day Pro trial.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "eyebrow": "Website review",
+     "title": "Review live websites with pins",
+     "lead": "Click where something should change. The comment lands on that exact element, with the device size, a screenshot and its own thread, so nobody has to describe where.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     },
+     "note": "30-day Pro trial · No credit card · Nothing to install on your site",
+     "image": {
+      "src": "/images/product/acme-desktop.webp",
+      "alt": ""
+     },
+     "imageLabel": "A pin on a client homepage with what it captures: the element, the device, a screenshot and its thread",
+     "callouts": {
+      "element": {
+       "label": "Element",
+       "text": "h1.hero-title"
+      },
+      "device": {
+       "label": "Device",
+       "text": "Desktop · 1440 × 900"
+      },
+      "screenshot": {
+       "label": "Screenshot",
+       "text": "Attached automatically"
+      },
+      "thread": {
+       "label": "Thread",
+       "text": "3 comments · assigned to Dani",
+       "status": "In progress",
+       "priority": "Urgent"
+      }
+     }
+    },
+    "surfaces": {
+     "visible": true,
+     "eyebrow": "Nothing to install",
+     "title": "Review the pages you actually ship",
+     "lead": "No script on your site and no browser extension. Kommently loads the page for you.",
+     "items": [
+      {
+       "icon": "globe",
+       "title": "Production",
+       "url": "example.com",
+       "text": "Review the live site your customers see, exactly as it is today."
+      },
+      {
+       "icon": "layers",
+       "title": "Staging",
+       "url": "staging.example.com",
+       "text": "Catch problems on the staging site before they ship."
+      },
+      {
+       "icon": "lock",
+       "title": "Behind a login",
+       "url": "example.com/account",
+       "text": "Sign in inside the review and keep commenting on account pages."
+      }
+     ]
+    },
+    "devices": {
+     "visible": true,
+     "eyebrow": "Every screen size",
+     "title": "Desktop, tablet and mobile each get their own pins",
+     "lead": "Switch the preview to 1440, 768 or 375 pixels wide. A mobile layout bug never hides among desktop notes.",
+     "imageLabel": "The same client page at desktop, tablet and mobile width with different pins on each",
+     "desktop": {
+      "image": {
+       "src": "/images/product/acme-desktop.webp",
+       "alt": ""
+      },
+      "label": "Desktop · 1440",
+      "pins": "2 pins"
+     },
+     "tablet": {
+      "image": {
+       "src": "/images/product/acme-tablet.webp",
+       "alt": ""
+      },
+      "label": "Tablet · 768",
+      "pins": "2 pins"
+     },
+     "mobile": {
+      "image": {
+       "src": "/images/product/acme-mobile.webp",
+       "alt": ""
+      },
+      "label": "Mobile · 375",
+      "pins": "1 pin"
+     }
+    },
+    "tasks": {
+     "visible": true,
+     "pill": "From comment to fix",
+     "title": "Assign it, prioritize it, ship it",
+     "text": "Every pin is also a task: give it an assignee, a priority, a due date and labels, and follow it across the board until it is resolved.",
+     "points": [
+      "Open, In progress, In review, Resolved",
+      "Overdue pins counted at a glance",
+      "Send new pins to Slack, Jira, Discord or Teams"
+     ],
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "How approvals work",
+      "href": "/approvals"
+     },
+     "card": {
+      "icon": "check",
+      "title": "Pin #2 Moved to Done",
+      "text": "Overdue pins: 0 · Team on track"
+     },
+     "image": {
+      "src": "/images/product/app-board.webp",
+      "alt": "The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees"
+     }
+    },
+    "steps": {
+     "visible": true,
+     "eyebrow": "",
+     "title": "Start a website review",
+     "lead": "",
+     "items": [
+      {
+       "title": "Add the page",
+       "text": "Create a project from the link to the page you want reviewed."
+      },
+      {
+       "title": "Invite reviewers",
+       "text": "Add teammates, or send clients a review link with an optional password."
+      },
+      {
+       "title": "Collect pins",
+       "text": "Reply, assign and resolve, and watch the open count go down."
+      }
+     ]
+    },
+    "cta": {
+     "visible": true,
+     "title": "Try it on your next page",
+     "text": "",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "Review documents too",
+      "href": "/document-review"
+     }
+    }
+   }
+  },
+  {
+   "key": "document-review",
+   "path": "/document-review",
+   "name": "Document review",
+   "group": "Product pages",
+   "seo": {
+    "title": "PDF and Image Review with Pinned Comments | Kommently",
+    "description": "Pin comments on PDFs and images: up to 10 per project, with replies, mentions and review status. Free 30-day Pro trial.",
+    "summary": "Pin comments on PDFs and images: up to 10 per project, with replies, mentions and review status. Free 30-day Pro trial.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "eyebrow": "Document review",
+     "title": "Review PDFs and images the same way",
+     "lead": "Upload up to 10 PDFs or images per project. Brochures, decks and mockups get the same numbered pins, threads, tasks and review status as your websites.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     },
+     "note": "30-day Pro trial · No credit card",
+     "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+     },
+     "filesTitle": "Files in this project",
+     "files": [
+      {
+       "name": "example.com home.jpg",
+       "meta": "Image · 1440 × 1100",
+       "kind": "img",
+       "pins": "4"
+      },
+      {
+       "name": "Lookbook 2026.pdf",
+       "meta": "PDF · 24 pages",
+       "kind": "pdf",
+       "pins": "9"
+      },
+      {
+       "name": "Brand guidelines.pdf",
+       "meta": "PDF · 12 pages",
+       "kind": "pdf",
+       "pins": "3"
+      }
+     ]
+    },
+    "features": {
+     "visible": true,
+     "eyebrow": "",
+     "title": "Pin the line, not the whole file",
+     "lead": "",
+     "items": [
+      {
+       "icon": "doc",
+       "title": "Multi-page PDFs",
+       "text": "Move between pages and files and pin a comment on any of them."
+      },
+      {
+       "icon": "image",
+       "title": "Images and design exports",
+       "text": "Review mockups and exports next to the live site they belong to."
+      },
+      {
+       "icon": "chat",
+       "title": "Same threads and mentions",
+       "text": "Discuss each pin, mention teammates and attach files."
+      },
+      {
+       "icon": "board",
+       "title": "Same task board",
+       "text": "Assign, prioritize and track document feedback like any other task."
+      },
+      {
+       "icon": "okc",
+       "title": "Approve the final version",
+       "text": "Set the project to Approved when the feedback is done."
+      },
+      {
+       "icon": "archive",
+       "title": "Archive when done",
+       "text": "Move finished documents out of the way and restore them any time."
+      }
+     ]
+    },
+    "workflow": {
+     "visible": true,
+     "pill": "One workflow",
+     "title": "Websites and documents in one Projects list",
+     "text": "Both live in the same workspace, with the same statuses, filters and counts.",
+     "points": [
+      "Filter websites and documents",
+      "Open and resolved counts on every card",
+      "A view-only review link for each project"
+     ],
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "Client workspaces",
+      "href": "/teams"
+     },
+     "card": {
+      "icon": "doc",
+      "title": "Lookbook 2026.pdf",
+      "text": "24 pages · 9 pins resolved"
+     },
+     "image": {
+      "src": "/images/product/app-projects.webp",
+      "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
+     }
+    },
+    "cta": {
+     "visible": true,
+     "title": "Send your first document for review",
+     "text": "",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "Review websites too",
+      "href": "/website-review"
+     }
+    }
+   }
+  },
+  {
+   "key": "approvals",
+   "path": "/approvals",
+   "name": "Approvals",
+   "group": "Product pages",
+   "seo": {
+    "title": "Review Status for Every Project | Kommently",
+    "description": "Every project is In review, Changes requested or Approved, on its card and in the Projects panel. Free 30-day Pro trial.",
+    "summary": "Every project is In review, Changes requested or Approved, on its card and in the Projects panel. Free 30-day Pro trial.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "eyebrow": "Approvals",
+     "title": "Know where every project stands",
+     "lead": "Every project has a review status on its card and in the Projects panel, and the activity log shows who moved it and when. No more status meetings.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     },
+     "note": "30-day Pro trial · No credit card",
+     "imageLabel": "A project moving from Changes requested to Approved in its activity log",
+     "project": {
+      "name": "example.com redesign",
+      "workspace": "Furniture",
+      "status": "Approved",
+      "counts": "0 open · 18 resolved",
+      "people": [
+       "AD",
+       "DL",
+       "DR"
+      ]
+     },
+     "activityTitle": "Activity",
+     "activity": [
+      {
+       "initials": "DL",
+       "name": "Dana Lee",
+       "text": "changed status to",
+       "statusTone": "changes",
+       "status": "Changes requested",
+       "time": "Mon 10:12"
+      },
+      {
+       "initials": "DR",
+       "name": "Dani Rojas",
+       "text": "resolved Pin #3, Pin #5 and Pin #8",
+       "statusTone": "none",
+       "status": "",
+       "time": "Tue 16:40"
+      },
+      {
+       "initials": "DL",
+       "name": "Dana Lee",
+       "text": "changed status to",
+       "statusTone": "review",
+       "status": "In review",
+       "time": "Wed 09:05"
+      },
+      {
+       "initials": "AD",
+       "name": "Adelina",
+       "text": "changed status to",
+       "statusTone": "approved",
+       "status": "Approved",
+       "time": "Today 11:30"
+      }
+     ]
+    },
+    "states": {
+     "visible": true,
+     "eyebrow": "Three states",
+     "title": "Every project, sorted by where it stands",
+     "lead": "Open In review, Changes requested or Approved from the Projects panel, with open and resolved counts on every card.",
+     "imageLabel": "Projects grouped into In review, Changes requested and Approved",
+     "columns": [
+      {
+       "label": "In review",
+       "text": "Reviewers are dropping pins and replying.",
+       "cards": [
+        {
+         "name": "example.com redesign",
+         "counts": "12 open · 18 resolved",
+         "percent": "60",
+         "people": [
+          "AD",
+          "DL",
+          "DR"
+         ]
+        },
+        {
+         "name": "Checkout flow",
+         "counts": "8 open · 2 resolved",
+         "percent": "20",
+         "people": [
+          "DR",
+          "PS"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Changes requested",
+       "text": "Pins are open and someone has work to do.",
+       "cards": [
+        {
+         "name": "Spring campaign landing",
+         "counts": "5 open · 9 resolved",
+         "percent": "64",
+         "people": [
+          "DL",
+          "PS"
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Approved",
+       "text": "Signed off. New feedback puts it back in review.",
+       "cards": [
+        {
+         "name": "Brand guidelines.pdf",
+         "counts": "0 open · 14 resolved",
+         "percent": "100",
+         "people": [
+          "AD",
+          "PS"
+         ]
+        },
+        {
+         "name": "Showroom finder",
+         "counts": "0 open · 22 resolved",
+         "percent": "100",
+         "people": [
+          "DR"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "board": {
+     "visible": true,
+     "pill": "Pin by pin",
+     "title": "See every task move to done",
+     "text": "Inside a project, each pin moves from Open to In progress, In review and Resolved, with an assignee, priority and due date.",
+     "points": [
+      "Filter by assignee and priority",
+      "Overdue pins counted at a glance",
+      "Resolve a pin with one click"
+     ],
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See integrations",
+      "href": "/integrations"
+     },
+     "card": {
+      "icon": "check",
+      "title": "All Feedback Handled",
+      "text": "Status moved to Approved"
+     },
+     "image": {
+      "src": "/images/product/app-board.webp",
+      "alt": "The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees"
+     }
+    },
+    "deadlines": {
+     "visible": true,
+     "eyebrow": "Feedback deadlines",
+     "title": "Close a review round on time",
+     "text": "Set a date for the feedback round. Everyone who reviews gets a reminder 24 hours before, and after the deadline new pins and comments are closed, except for the people who manage the project.",
+     "points": [
+      "One deadline per project",
+      "Reminder email to members and guest reviewers",
+      "Managers can still reply after it closes"
+     ],
+     "imageLabel": "A feedback deadline with its reminder and the closed state",
+     "card": {
+      "title": "Feedback closes",
+      "project": "example.com redesign",
+      "date": "Fri, Nov 14 · 18:00",
+      "steps": [
+       {
+        "title": "Reminder sent",
+        "text": "24 hours before, to 6 reviewers"
+       },
+       {
+        "title": "Feedback open",
+        "text": "New pins and comments welcome"
+       },
+       {
+        "title": "Feedback closed",
+        "text": "Only managers can still comment"
+       }
+      ]
+     },
+     "reminder": {
+      "label": "Reminder:",
+      "text": "feedback on example.com redesign closes tomorrow"
+     }
+    },
+    "features": {
+     "visible": true,
+     "eyebrow": "",
+     "title": "Stay on top of it",
+     "lead": "",
+     "items": [
+      {
+       "icon": "bell",
+       "title": "Hear about new feedback",
+       "text": "In-app and email notifications for new pins, replies and mentions."
+      },
+      {
+       "icon": "activity",
+       "title": "Activity log",
+       "text": "See who changed a status, resolved a pin or joined the project."
+      },
+      {
+       "icon": "archive",
+       "title": "Archive and restore",
+       "text": "Tidy finished work away without losing it."
+      }
+     ]
+    },
+    "cta": {
+     "visible": true,
+     "title": "Give every project a clear status",
+     "text": "",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "integrations",
+   "path": "/integrations",
+   "name": "Integrations",
+   "group": "Product pages",
+   "seo": {
+    "title": "Slack, Jira, Discord and Teams Integrations | Kommently",
+    "description": "Send new pins, comments, resolved and reopened pins to Slack, Jira, Discord or Microsoft Teams. Included from the Starter plan.",
+    "summary": "Send new pins, comments, resolved and reopened pins to Slack, Jira, Discord or Microsoft Teams. Included from the Starter plan.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "eyebrow": "Integrations",
+     "title": "Send pins to the tools your team uses",
+     "lead": "Connect Slack, Jira, Discord or Microsoft Teams for the whole workspace or for one project, and choose which events are sent.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     },
+     "note": "Included from the Starter plan, and in the 30-day Pro trial.",
+     "imageLabel": "Kommently sends pins to Slack, Jira, Discord and Microsoft Teams",
+     "events": [
+      "New pin",
+      "New comment",
+      "Pin resolved",
+      "Pin reopened"
+     ]
+    },
+    "providers": {
+     "visible": true,
+     "eyebrow": "",
+     "title": "Four providers",
+     "lead": "",
+     "items": [
+      {
+       "name": "Slack",
+       "text": "Choose a channel and post new pins and comments there."
+      },
+      {
+       "name": "Jira",
+       "text": "Create an issue for every new pin."
+      },
+      {
+       "name": "Discord",
+       "text": "Notify a studio or community server."
+      },
+      {
+       "name": "Microsoft Teams",
+       "text": "Notify a team channel in Teams."
+      }
+     ]
+    },
+    "events": {
+     "visible": true,
+     "eyebrow": "",
+     "title": "You choose what is sent",
+     "lead": "",
+     "items": [
+      {
+       "icon": "plus",
+       "title": "New pin",
+       "text": "When someone adds a comment to the page."
+      },
+      {
+       "icon": "chat",
+       "title": "New comment",
+       "text": "When a discussion moves on a pin."
+      },
+      {
+       "icon": "okc",
+       "title": "Pin resolved",
+       "text": "When feedback is handled."
+      },
+      {
+       "icon": "restore",
+       "title": "Pin reopened",
+       "text": "When a resolved pin needs more work."
+      }
+     ]
+    },
+    "cta": {
+     "visible": true,
+     "title": "Connect your first tool",
+     "text": "",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "teams",
+   "path": "/teams",
+   "name": "Teams and clients",
+   "group": "Product pages",
+   "seo": {
+    "title": "Workspaces for Teams and Clients | Kommently",
+    "description": "One workspace per client, members and guests, clear access levels and view-only review links. Free 30-day Pro trial.",
+    "summary": "One workspace per client, members and guests, clear access levels and view-only review links. Free 30-day Pro trial.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "eyebrow": "Teams and clients",
+     "title": "One workspace for every client",
+     "lead": "Keep each client's websites and documents in their own workspace, invite members and guests, and give everyone exactly the access they need.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     },
+     "note": "30-day Pro trial · No credit card",
+     "workspaces": {
+      "title": "Workspaces",
+      "items": [
+       {
+        "name": "Furniture",
+        "text": "7 projects"
+       },
+       {
+        "name": "Northwind Foods",
+        "text": "3 projects"
+       },
+       {
+        "name": "Helio Labs",
+        "text": "2 projects"
+       }
+      ]
+     },
+     "access": {
+      "title": "Access to Furniture",
+      "items": [
+       {
+        "initials": "DL",
+        "name": "Dana Lee",
+        "level": "Can manage"
+       },
+       {
+        "initials": "DR",
+        "name": "Dani Rojas",
+        "level": "Can comment"
+       },
+       {
+        "initials": "CL",
+        "name": "Client (guest)",
+        "level": "Can view"
+       }
+      ]
+     },
+     "link": {
+      "title": "Client review link",
+      "url": "app.kommently.app/review/…",
+      "password": "Password",
+      "expiry": "Expires Dec 1"
+     },
+     "members": {
+      "title": "Members and guests",
+      "people": [
+       "AD",
+       "DL",
+       "DR",
+       "PS",
+       "MR"
+      ],
+      "more": "+12",
+      "text": "2 pending invites"
+     }
+    },
+    "features": {
+     "visible": true,
+     "eyebrow": "",
+     "title": "Built for agencies and in-house teams",
+     "lead": "",
+     "items": [
+      {
+       "icon": "layers",
+       "title": "Workspaces",
+       "text": "Switch between clients from the top of the Projects panel."
+      },
+      {
+       "icon": "team",
+       "title": "Members and guests",
+       "text": "Invite teammates to work and guests to review."
+      },
+      {
+       "icon": "shield",
+       "title": "Access levels",
+       "text": "Can manage, Can comment or Can view, per workspace or per project."
+      },
+      {
+       "icon": "share",
+       "title": "View-only review links",
+       "text": "Share a project with a link. Add a password and an expiry date."
+      },
+      {
+       "icon": "mail",
+       "title": "Pending invites",
+       "text": "See who has not joined yet without leaving the Team page."
+      },
+      {
+       "icon": "search",
+       "title": "Search everything",
+       "text": "Press Ctrl K to jump to a project, page or workspace."
+      }
+     ]
+    },
+    "clients": {
+     "visible": true,
+     "pill": "Clients",
+     "title": "Clients see every pin with a link, no account needed",
+     "text": "Share a view-only review link and clients follow every pin and its status. When a client should comment too, invite them as a guest and they pin feedback on the page just like your team.",
+     "points": [
+      "Password and expiry on every link",
+      "Invite clients as guests to comment",
+      "Guest feedback arrives in your workspace"
+     ],
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "View team plans",
+      "href": "/pricing"
+     },
+     "card": {
+      "icon": "lock",
+      "title": "Protected Review Link",
+      "text": "Password protected · No login required"
+     },
+     "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+     }
+    },
+    "cta": {
+     "visible": true,
+     "title": "Give each client a home",
+     "text": "",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "compare",
+   "path": "/compare",
+   "name": "Compare overview",
+   "group": "Comparison pages",
+   "seo": {
+    "title": "Compare Kommently with Website Feedback Tools",
+    "description": "Kommently side by side with Pastel, Ruttl, BugHerd, Marker.io, Feedbucket, Webvizio, zipBoard and Atarim: setup, features and published prices.",
+    "summary": "An honest side-by-side with the website feedback tools teams look at most: how reviewers get in, what you can review, and what it costs.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "title": "Kommently compared with other website feedback tools",
+     "lead": "See how Kommently compares on setup, what you can review, developer details and price. Every fact about another tool comes from its own website.",
+     "checks": [
+      "Nothing to install",
+      "Websites, PDFs and images",
+      "Developer details on every plan",
+      "From {price}/mo for up to {members} members"
+     ],
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See the comparison",
+      "href": "#table"
+     },
+     "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+     }
+    },
+    "why": {
+     "visible": true,
+     "label": "Why Kommently",
+     "title": "Four reasons teams pick Kommently",
+     "items": [
+      {
+       "big": "0",
+       "title": "Nothing to install",
+       "text": "Paste a URL and the site opens in Kommently. No script on the site and no browser extension, even for pages behind a login."
+      },
+      {
+       "big": "3",
+       "title": "Websites, PDFs and images",
+       "text": "Review live pages, PDFs and images in the same projects, with the same pins and comment threads."
+      },
+      {
+       "big": "Every plan",
+       "title": "Developer details on every pin",
+       "text": "Page, device, screenshot, console errors and failed requests are saved with each comment."
+      },
+      {
+       "big": "{price}",
+       "title": "For up to {members} members",
+       "text": "One monthly price for the team on {plan}, and a free plan with {freeProjects} projects and {freeMembers} members."
+      }
+     ]
+    },
+    "table": {
+     "visible": true,
+     "label": "At a glance",
+     "title": "Website review tools side by side",
+     "columns": {
+      "tool": "Tool",
+      "noInstall": "Nothing to install",
+      "docs": "PDFs and images",
+      "devInfo": "Developer details",
+      "from": "Paid plans from"
+     },
+     "pricingLink": {
+      "label": "Pricing",
+      "href": "/pricing"
+     },
+     "compareLink": "Compare"
+    },
+    "cards": {
+     "visible": true,
+     "label": "One by one",
+     "title": "Pick a comparison",
+     "linkText": "Read the comparison"
+    },
+    "other": {
+     "visible": true,
+     "label": "Different jobs",
+     "title": "Looking for something else?",
+     "text": "These tools solve a different problem than reviewing websites with your team and clients, so we don’t compare them feature by feature.",
+     "items": [
+      {
+       "title": "Creative proofing and approvals",
+       "text": "Approval workflows for creative files and campaigns, priced for marketing and creative operations teams.",
+       "tools": [
+        "Filestage",
+        "Ziflow",
+        "PageProof",
+        "ReviewStudio",
+        "Frame.io",
+        "Wipster"
+       ]
+      },
+      {
+       "title": "Product feedback and bug capture",
+       "text": "Feedback platforms, widgets and bug-recording extensions that collect feedback and bug reports from the users and testers of a software product.",
+       "tools": [
+        "Usersnap",
+        "Userback",
+        "Jam"
+       ]
+      },
+      {
+       "title": "Surveys and customer experience",
+       "text": "On-site surveys, NPS and sentiment analysis for website visitors and app users.",
+       "tools": [
+        "Mopinion",
+        "Qualaroo"
+       ]
+      }
+     ]
+    },
+    "faq": {
+     "visible": true,
+     "label": "FAQ",
+     "title": "Questions about Kommently",
+     "items": [
+      {
+       "question": "Do I need to install anything to use Kommently?",
+       "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+       "question": "Can I review PDFs and images too?",
+       "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+       "question": "What does Kommently save with each comment?",
+       "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+       "question": "How much does Kommently cost?",
+       "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+       "question": "Which integrations does Kommently have?",
+       "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+       "question": "Where do the facts about other tools come from?",
+       "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+     ]
+    },
+    "cta": {
+     "visible": true,
+     "title": "Review your next page with pins",
+     "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "compare-pastel",
+   "path": "/compare/pastel",
+   "name": "Kommently vs Pastel",
+   "group": "Comparison pages",
+   "seo": {
+    "title": "Kommently vs Pastel: Website Feedback Tool Comparison",
+    "description": "Kommently vs Pastel: setup, PDF and image review, developer details on comments, integrations and published prices.",
+    "summary": "A side-by-side of Kommently and Pastel, checked on Pastel's own website, including where Pastel may suit you better.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "tool": {
+     "name": "Pastel",
+     "summary": "Pastel is a website annotation tool for agencies and marketing teams. It layers comments on live websites through a shared link.",
+     "sources": [
+      "https://usepastel.com/",
+      "https://usepastel.com/plans"
+     ],
+     "values": {
+      "setup": "Share a link; Pastel layers comments on the live site through its proxy",
+      "noInstall": true,
+      "docs": true,
+      "devInfo": null,
+      "board": "Assignees, labels and deadlines",
+      "integrations": "Trello, Asana, Jira, ClickUp, Monday, Zapier (Team plan)",
+      "free": "1 user, 1 canvas",
+      "from": "$35/mo (2 users, 3 canvases); $29/mo billed yearly"
+     }
+    },
+    "hero": {
+     "title": "Kommently vs Pastel",
+     "lead": "Pastel is a website annotation tool for agencies and marketing teams. It layers comments on live websites through a shared link. Choose Kommently if you want developer details on every comment and a lower price for the whole team.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+     },
+     "image": {
+      "src": "/images/product/app-board.webp",
+      "alt": "The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees"
+     }
+    },
+    "why": {
+     "visible": true,
+     "label": "Why Kommently",
+     "title": "Where Kommently stands out against Pastel",
+     "items": [
+      {
+       "big": "{price}",
+       "title": "One price for up to {members} members",
+       "text": "Pastel Pro is $35/mo for 2 users. Its Team plan starts at $119/mo for 5 users, then $24 for each extra user."
+      },
+      {
+       "big": "Every plan",
+       "title": "Developer details on every pin",
+       "text": "Each comment saves the page, device, a screenshot, console errors and failed requests, on every Kommently plan, the free plan included."
+      },
+      {
+       "big": "4",
+       "title": "Chat and issue-tracker integrations",
+       "text": "Slack, Discord and Microsoft Teams notifications and Jira issues on {plan} and up. Pastel lists its project-tool integrations on its Team plan."
+      }
+     ]
+    },
+    "table": {
+     "visible": true,
+     "label": "Feature comparison",
+     "title": "How they compare",
+     "text": "Feature by feature, from Kommently and Pastel’s own websites.",
+     "capabilityColumn": "Capability"
+    },
+    "pricing": {
+     "visible": true,
+     "label": "Pricing",
+     "title": "One price for the whole team",
+     "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+     "teamOf10": {
+      "price": "$239/mo",
+      "how": "Pastel Team: $119/mo for 5 users, plus 5 × $24"
+     },
+     "lines": {
+      "tool": "Pastel:",
+      "toolTeam": "A team of 10 on Pastel:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+     },
+     "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+     }
+    },
+    "faq": {
+     "visible": true,
+     "label": "FAQ",
+     "title": "Questions about Kommently vs Pastel",
+     "items": [
+      {
+       "question": "Do I need to install anything to use Kommently?",
+       "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+       "question": "Can I review PDFs and images too?",
+       "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+       "question": "What does Kommently save with each comment?",
+       "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+       "question": "How much does Kommently cost?",
+       "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+       "question": "Which integrations does Kommently have?",
+       "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+       "question": "Where do the facts about Pastel come from?",
+       "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+     ]
+    },
+    "more": {
+     "visible": true,
+     "eyebrow": "More comparisons",
+     "title": "See how Kommently compares with other tools"
+    },
+    "cta": {
+     "visible": true,
+     "title": "Thinking about Pastel? Try Kommently on your own site",
+     "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "compare-ruttl",
+   "path": "/compare/ruttl",
+   "name": "Kommently vs Ruttl",
+   "group": "Comparison pages",
+   "seo": {
+    "title": "Kommently vs Ruttl: Website Feedback Tool Comparison",
+    "description": "Kommently vs Ruttl: setup, PDF and image review, developer details on comments, integrations and published prices.",
+    "summary": "A side-by-side of Kommently and Ruttl, checked on Ruttl's own website, including where Ruttl may suit you better.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "tool": {
+     "name": "Ruttl",
+     "summary": "Ruttl is a feedback tool for live websites, web apps, mobile apps, images and PDFs.",
+     "sources": [
+      "https://ruttl.com/",
+      "https://ruttl.com/pricing",
+      "https://ruttl.com/features/comment-on-website"
+     ],
+     "values": {
+      "setup": "Paste the URL when creating a project",
+      "noInstall": "For websites; mobile apps need an npm package",
+      "docs": true,
+      "devInfo": null,
+      "board": true,
+      "integrations": "Trello, Slack, Asana, Jira, ClickUp, Zapier",
+      "free": "Up to 5 users, 1 project, 5 pages, 10 comments",
+      "from": "$18 per user/mo"
+     }
+    },
+    "hero": {
+     "title": "Kommently vs Ruttl",
+     "lead": "Ruttl is a feedback tool for live websites, web apps, mobile apps, images and PDFs. Choose Kommently if you want one price for the team and developer details on every comment.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+     },
+     "image": {
+      "src": "/images/product/app-projects.webp",
+      "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
+     }
+    },
+    "why": {
+     "visible": true,
+     "label": "Why Kommently",
+     "title": "Where Kommently stands out against Ruttl",
+     "items": [
+      {
+       "big": "{price}",
+       "title": "For the team, not per person",
+       "text": "Ruttl Pro is $18 per user per month, so the price grows with each person. Kommently {plan} covers up to {members} members."
+      },
+      {
+       "big": "Every plan",
+       "title": "Developer details on every pin",
+       "text": "Each comment saves the page, device, a screenshot, console errors and failed requests, on every Kommently plan, the free plan included."
+      },
+      {
+       "big": "Free",
+       "title": "No page or comment caps on the free plan",
+       "text": "The free plan has {freeProjects} projects and {freeMembers} members, with no limit on pages or comments. Ruttl’s free plan allows 5 pages and 10 comments."
+      }
+     ]
+    },
+    "table": {
+     "visible": true,
+     "label": "Feature comparison",
+     "title": "How they compare",
+     "text": "Feature by feature, from Kommently and Ruttl’s own websites.",
+     "capabilityColumn": "Capability"
+    },
+    "pricing": {
+     "visible": true,
+     "label": "Pricing",
+     "title": "One price for the whole team",
+     "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+     "teamOf10": {
+      "price": "$180/mo",
+      "how": "Ruttl Pro: 10 × $18 per user"
+     },
+     "lines": {
+      "tool": "Ruttl:",
+      "toolTeam": "A team of 10 on Ruttl:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+     },
+     "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+     }
+    },
+    "faq": {
+     "visible": true,
+     "label": "FAQ",
+     "title": "Questions about Kommently vs Ruttl",
+     "items": [
+      {
+       "question": "Do I need to install anything to use Kommently?",
+       "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+       "question": "Can I review PDFs and images too?",
+       "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+       "question": "What does Kommently save with each comment?",
+       "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+       "question": "How much does Kommently cost?",
+       "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+       "question": "Which integrations does Kommently have?",
+       "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+       "question": "Where do the facts about Ruttl come from?",
+       "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+     ]
+    },
+    "more": {
+     "visible": true,
+     "eyebrow": "More comparisons",
+     "title": "See how Kommently compares with other tools"
+    },
+    "cta": {
+     "visible": true,
+     "title": "Thinking about Ruttl? Try Kommently on your own site",
+     "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "compare-bugherd",
+   "path": "/compare/bugherd",
+   "name": "Kommently vs BugHerd",
+   "group": "Comparison pages",
+   "seo": {
+    "title": "Kommently vs BugHerd: Website Feedback Tool Comparison",
+    "description": "Kommently vs BugHerd: setup, PDF and image review, developer details on comments, integrations and published prices.",
+    "summary": "A side-by-side of Kommently and BugHerd, checked on BugHerd's own website, including where BugHerd may suit you better.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "tool": {
+     "name": "BugHerd",
+     "summary": "BugHerd is a website feedback and bug tracker for agencies. It runs from a JavaScript snippet on the site or a browser extension.",
+     "sources": [
+      "https://bugherd.com/",
+      "https://bugherd.com/pricing"
+     ],
+     "values": {
+      "setup": "A JavaScript snippet on the site, or a browser extension",
+      "noInstall": false,
+      "docs": true,
+      "devInfo": "Browser, OS and screen size; console logs and session replay on Premium",
+      "board": true,
+      "integrations": "Slack, Teams, Trello, GitHub and more; Jira, Asana, ClickUp on Premium",
+      "free": "No (7-day trial)",
+      "from": "$50/mo (5 members); $42/mo billed yearly"
+     }
+    },
+    "hero": {
+     "title": "Kommently vs BugHerd",
+     "lead": "BugHerd is a website feedback and bug tracker for agencies. It runs from a JavaScript snippet on the site or a browser extension. Choose Kommently if you can’t or don’t want to install anything on client sites, and want developer details on every plan.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+     },
+     "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+     }
+    },
+    "why": {
+     "visible": true,
+     "label": "Why Kommently",
+     "title": "Where Kommently stands out against BugHerd",
+     "items": [
+      {
+       "big": "0",
+       "title": "Nothing to install",
+       "text": "No snippet on client sites and no browser extension. Paste a URL and review, even pages behind a login."
+      },
+      {
+       "big": "{price}",
+       "title": "Paid plans from {price}/mo",
+       "text": "For up to {members} members, plus a free plan. BugHerd starts at $50/mo for 5 members, with a 7-day trial."
+      },
+      {
+       "big": "Every plan",
+       "title": "Console errors on every plan",
+       "text": "BugHerd includes console logs on its Premium plan. Kommently saves console errors and failed requests with every pin, on every plan."
+      }
+     ]
+    },
+    "table": {
+     "visible": true,
+     "label": "Feature comparison",
+     "title": "How they compare",
+     "text": "Feature by feature, from Kommently and BugHerd’s own websites.",
+     "capabilityColumn": "Capability"
+    },
+    "pricing": {
+     "visible": true,
+     "label": "Pricing",
+     "title": "One price for the whole team",
+     "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+     "teamOf10": {
+      "price": "$80/mo",
+      "how": "BugHerd Studio: $80/mo for 10 members"
+     },
+     "lines": {
+      "tool": "BugHerd:",
+      "toolTeam": "A team of 10 on BugHerd:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+     },
+     "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+     }
+    },
+    "faq": {
+     "visible": true,
+     "label": "FAQ",
+     "title": "Questions about Kommently vs BugHerd",
+     "items": [
+      {
+       "question": "Do I need to install anything to use Kommently?",
+       "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+       "question": "Can I review PDFs and images too?",
+       "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+       "question": "What does Kommently save with each comment?",
+       "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+       "question": "How much does Kommently cost?",
+       "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+       "question": "Which integrations does Kommently have?",
+       "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+       "question": "Where do the facts about BugHerd come from?",
+       "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+     ]
+    },
+    "more": {
+     "visible": true,
+     "eyebrow": "More comparisons",
+     "title": "See how Kommently compares with other tools"
+    },
+    "cta": {
+     "visible": true,
+     "title": "Thinking about BugHerd? Try Kommently on your own site",
+     "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "compare-marker-io",
+   "path": "/compare/marker-io",
+   "name": "Kommently vs Marker.io",
+   "group": "Comparison pages",
+   "seo": {
+    "title": "Kommently vs Marker.io: Website Feedback Tool Comparison",
+    "description": "Kommently vs Marker.io: setup, PDF and image review, developer details on comments, integrations and published prices.",
+    "summary": "A side-by-side of Kommently and Marker.io, checked on Marker.io's own website, including where Marker.io may suit you better.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "tool": {
+     "name": "Marker.io",
+     "summary": "Marker.io is a website feedback and monitoring tool. Clients and QA testers report issues from the live or staging site through an embedded widget or a browser extension.",
+     "sources": [
+      "https://marker.io/",
+      "https://marker.io/pricing"
+     ],
+     "values": {
+      "setup": "A few lines of code on the site, or a browser extension",
+      "noInstall": false,
+      "docs": null,
+      "devInfo": "Browser, OS, screen size; console logs and session replay from Team",
+      "board": "Statuses and assignees",
+      "integrations": "Trello, Asana, ClickUp, GitHub, Linear and more; Jira from Team",
+      "free": "No (15-day trial)",
+      "from": "$59/mo (3 members); $39/mo billed yearly"
+     }
+    },
+    "hero": {
+     "title": "Kommently vs Marker.io",
+     "lead": "Marker.io is a website feedback and monitoring tool. Clients and QA testers report issues from the live or staging site through an embedded widget or a browser extension. Choose Kommently if you review sites and documents with a team, without installing a widget, at a lower price.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+     },
+     "image": {
+      "src": "/images/product/app-board.webp",
+      "alt": "The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees"
+     }
+    },
+    "why": {
+     "visible": true,
+     "label": "Why Kommently",
+     "title": "Where Kommently stands out against Marker.io",
+     "items": [
+      {
+       "big": "0",
+       "title": "Nothing to install",
+       "text": "No snippet on client sites and no browser extension. Paste a URL and review, even pages behind a login."
+      },
+      {
+       "big": "3",
+       "title": "Websites, PDFs and images",
+       "text": "Review PDFs and images in the same projects as websites, with the same pins and comment threads."
+      },
+      {
+       "big": "{price}",
+       "title": "Jira from {price}/mo",
+       "text": "Kommently connects Jira on {plan} and up. On Marker.io the Jira integration is on the Team plan, $199/mo billed monthly."
+      }
+     ]
+    },
+    "table": {
+     "visible": true,
+     "label": "Feature comparison",
+     "title": "How they compare",
+     "text": "Feature by feature, from Kommently and Marker.io’s own websites.",
+     "capabilityColumn": "Capability"
+    },
+    "pricing": {
+     "visible": true,
+     "label": "Pricing",
+     "title": "One price for the whole team",
+     "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+     "teamOf10": {
+      "price": "$101/mo",
+      "how": "Marker.io Starter: $59/mo for 3 members, plus 7 × $6"
+     },
+     "lines": {
+      "tool": "Marker.io:",
+      "toolTeam": "A team of 10 on Marker.io:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+     },
+     "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+     }
+    },
+    "faq": {
+     "visible": true,
+     "label": "FAQ",
+     "title": "Questions about Kommently vs Marker.io",
+     "items": [
+      {
+       "question": "Do I need to install anything to use Kommently?",
+       "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+       "question": "Can I review PDFs and images too?",
+       "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+       "question": "What does Kommently save with each comment?",
+       "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+       "question": "How much does Kommently cost?",
+       "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+       "question": "Which integrations does Kommently have?",
+       "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+       "question": "Where do the facts about Marker.io come from?",
+       "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+     ]
+    },
+    "more": {
+     "visible": true,
+     "eyebrow": "More comparisons",
+     "title": "See how Kommently compares with other tools"
+    },
+    "cta": {
+     "visible": true,
+     "title": "Thinking about Marker.io? Try Kommently on your own site",
+     "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "compare-feedbucket",
+   "path": "/compare/feedbucket",
+   "name": "Kommently vs Feedbucket",
+   "group": "Comparison pages",
+   "seo": {
+    "title": "Kommently vs Feedbucket: Website Feedback Tool Comparison",
+    "description": "Kommently vs Feedbucket: setup, PDF and image review, developer details on comments, integrations and published prices.",
+    "summary": "A side-by-side of Kommently and Feedbucket, checked on Feedbucket's own website, including where Feedbucket may suit you better.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "tool": {
+     "name": "Feedbucket",
+     "summary": "Feedbucket is a website feedback tool for agencies. A script tag or WordPress plugin on the site lets clients leave feedback from their normal browser, synced with your project tool.",
+     "sources": [
+      "https://www.feedbucket.app/",
+      "https://www.feedbucket.app/pricing"
+     ],
+     "values": {
+      "setup": "A script tag in the page head, or the WordPress plugin",
+      "noInstall": false,
+      "docs": "Feedback on images",
+      "devInfo": "Device, browser, viewport; console logs on Business",
+      "board": "Statuses synced with your project tool",
+      "integrations": "Asana, Jira, ClickUp, Trello, Slack, Linear, GitHub and more",
+      "free": "No (14-day trial)",
+      "from": "$49/mo (2 team members)"
+     }
+    },
+    "hero": {
+     "title": "Kommently vs Feedbucket",
+     "lead": "Feedbucket is a website feedback tool for agencies. A script tag or WordPress plugin on the site lets clients leave feedback from their normal browser, synced with your project tool. Choose Kommently if you review sites you can’t change, plus PDFs, at a lower price.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+     },
+     "image": {
+      "src": "/images/product/app-projects.webp",
+      "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
+     }
+    },
+    "why": {
+     "visible": true,
+     "label": "Why Kommently",
+     "title": "Where Kommently stands out against Feedbucket",
+     "items": [
+      {
+       "big": "0",
+       "title": "Nothing to add to the site",
+       "text": "No script tag and no WordPress plugin, so you can review sites you can’t change."
+      },
+      {
+       "big": "{members}",
+       "title": "Members on the first paid plan",
+       "text": "Kommently {plan} is {price}/mo for up to {members} members. Feedbucket Pro is $49/mo for 2 team members."
+      },
+      {
+       "big": "Free",
+       "title": "A free plan, and PDF review",
+       "text": "Start free with {freeProjects} projects, and review PDFs as well as websites and images."
+      }
+     ]
+    },
+    "table": {
+     "visible": true,
+     "label": "Feature comparison",
+     "title": "How they compare",
+     "text": "Feature by feature, from Kommently and Feedbucket’s own websites.",
+     "capabilityColumn": "Capability"
+    },
+    "pricing": {
+     "visible": true,
+     "label": "Pricing",
+     "title": "One price for the whole team",
+     "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+     "teamOf10": {
+      "price": "",
+      "how": ""
+     },
+     "lines": {
+      "tool": "Feedbucket:",
+      "toolTeam": "A team of 10 on Feedbucket:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+     },
+     "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+     }
+    },
+    "faq": {
+     "visible": true,
+     "label": "FAQ",
+     "title": "Questions about Kommently vs Feedbucket",
+     "items": [
+      {
+       "question": "Do I need to install anything to use Kommently?",
+       "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+       "question": "Can I review PDFs and images too?",
+       "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+       "question": "What does Kommently save with each comment?",
+       "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+       "question": "How much does Kommently cost?",
+       "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+       "question": "Which integrations does Kommently have?",
+       "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+       "question": "Where do the facts about Feedbucket come from?",
+       "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+     ]
+    },
+    "more": {
+     "visible": true,
+     "eyebrow": "More comparisons",
+     "title": "See how Kommently compares with other tools"
+    },
+    "cta": {
+     "visible": true,
+     "title": "Thinking about Feedbucket? Try Kommently on your own site",
+     "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "compare-webvizio",
+   "path": "/compare/webvizio",
+   "name": "Kommently vs Webvizio",
+   "group": "Comparison pages",
+   "seo": {
+    "title": "Kommently vs Webvizio: Website Feedback Tool Comparison",
+    "description": "Kommently vs Webvizio: setup, PDF and image review, developer details on comments, integrations and published prices.",
+    "summary": "A side-by-side of Kommently and Webvizio, checked on Webvizio's own website, including where Webvizio may suit you better.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "tool": {
+     "name": "Webvizio",
+     "summary": "Webvizio is a feedback and bug reporting tool for websites. You paste a URL for public sites and use its Chrome extension for pages behind a login and for bug reports with technical data.",
+     "sources": [
+      "https://webvizio.com/",
+      "https://webvizio.com/pricing/"
+     ],
+     "values": {
+      "setup": "Paste the URL; Chrome extension for logged-in pages",
+      "noInstall": "For public pages; the extension for logged-in pages and bug reports",
+      "docs": "PDFs, images and Figma files",
+      "devInfo": "Console and network logs with the extension",
+      "board": true,
+      "integrations": "Trello, Jira, ClickUp, Slack, Zapier, Figma",
+      "free": "No (7-day trial)",
+      "from": "$8/mo (Solo, no guests); $28/mo with guests"
+     }
+    },
+    "hero": {
+     "title": "Kommently vs Webvizio",
+     "lead": "Webvizio is a feedback and bug reporting tool for websites. You paste a URL for public sites and use its Chrome extension for pages behind a login and for bug reports with technical data. Choose Kommently if nobody should install anything, even for logged-in pages.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+     },
+     "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+     }
+    },
+    "why": {
+     "visible": true,
+     "label": "Why Kommently",
+     "title": "Where Kommently stands out against Webvizio",
+     "items": [
+      {
+       "big": "0",
+       "title": "No extension, even behind a login",
+       "text": "Pages behind a login open in Kommently without a browser extension. Webvizio uses its Chrome extension for logged-in pages."
+      },
+      {
+       "big": "Every plan",
+       "title": "Developer details without an extension",
+       "text": "Console errors and failed requests are saved with each pin, with nothing installed in the browser."
+      },
+      {
+       "big": "4",
+       "title": "Slack, Jira, Discord and Teams",
+       "text": "New pins and comments in Slack, Discord or Microsoft Teams, and a Jira issue for each new pin, on {plan} and up."
+      }
+     ]
+    },
+    "table": {
+     "visible": true,
+     "label": "Feature comparison",
+     "title": "How they compare",
+     "text": "Feature by feature, from Kommently and Webvizio’s own websites.",
+     "capabilityColumn": "Capability"
+    },
+    "pricing": {
+     "visible": true,
+     "label": "Pricing",
+     "title": "One price for the whole team",
+     "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+     "teamOf10": {
+      "price": "",
+      "how": ""
+     },
+     "lines": {
+      "tool": "Webvizio:",
+      "toolTeam": "A team of 10 on Webvizio:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+     },
+     "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+     }
+    },
+    "faq": {
+     "visible": true,
+     "label": "FAQ",
+     "title": "Questions about Kommently vs Webvizio",
+     "items": [
+      {
+       "question": "Do I need to install anything to use Kommently?",
+       "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+       "question": "Can I review PDFs and images too?",
+       "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+       "question": "What does Kommently save with each comment?",
+       "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+       "question": "How much does Kommently cost?",
+       "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+       "question": "Which integrations does Kommently have?",
+       "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+       "question": "Where do the facts about Webvizio come from?",
+       "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+     ]
+    },
+    "more": {
+     "visible": true,
+     "eyebrow": "More comparisons",
+     "title": "See how Kommently compares with other tools"
+    },
+    "cta": {
+     "visible": true,
+     "title": "Thinking about Webvizio? Try Kommently on your own site",
+     "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "compare-zipboard",
+   "path": "/compare/zipboard",
+   "name": "Kommently vs zipBoard",
+   "group": "Comparison pages",
+   "seo": {
+    "title": "Kommently vs zipBoard: Website Feedback Tool Comparison",
+    "description": "Kommently vs zipBoard: setup, PDF and image review, developer details on comments, integrations and published prices.",
+    "summary": "A side-by-side of Kommently and zipBoard, checked on zipBoard's own website, including where zipBoard may suit you better.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "tool": {
+     "name": "zipBoard",
+     "summary": "zipBoard is a review and approval tool for documents, drawings, eLearning courses and websites.",
+     "sources": [
+      "https://zipboard.co/",
+      "https://zipboard.co/pricing/"
+     ],
+     "values": {
+      "setup": "One shared link, in the browser",
+      "noInstall": true,
+      "docs": "PDFs, drawings, images, eLearning courses",
+      "devInfo": "Browser, OS and screen size",
+      "board": true,
+      "integrations": "Jira, Slack, Microsoft Teams, Wrike, Procore, Zapier (Agency plan)",
+      "free": "No (14-day trial)",
+      "from": "$99/mo (20 content pieces)"
+     }
+    },
+    "hero": {
+     "title": "Kommently vs zipBoard",
+     "lead": "zipBoard is a review and approval tool for documents, drawings, eLearning courses and websites. Choose Kommently if you mostly review websites and want a lower price.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+     },
+     "image": {
+      "src": "/images/product/app-projects.webp",
+      "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
+     }
+    },
+    "why": {
+     "visible": true,
+     "label": "Why Kommently",
+     "title": "Where Kommently stands out against zipBoard",
+     "items": [
+      {
+       "big": "{price}",
+       "title": "Priced per team, not per content piece",
+       "text": "Kommently {plan} is {price}/mo for up to {members} members. zipBoard starts at $99/mo for up to 20 content pieces."
+      },
+      {
+       "big": "Every pin",
+       "title": "Console errors and failed requests",
+       "text": "Website pins save console errors and failed requests as well as the page, device and a screenshot."
+      },
+      {
+       "big": "3",
+       "title": "Desktop, tablet and mobile views",
+       "text": "Switch a live site between desktop, tablet and mobile widths, and review pages behind a login."
+      }
+     ]
+    },
+    "table": {
+     "visible": true,
+     "label": "Feature comparison",
+     "title": "How they compare",
+     "text": "Feature by feature, from Kommently and zipBoard’s own websites.",
+     "capabilityColumn": "Capability"
+    },
+    "pricing": {
+     "visible": true,
+     "label": "Pricing",
+     "title": "One price for the whole team",
+     "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+     "teamOf10": {
+      "price": "",
+      "how": ""
+     },
+     "lines": {
+      "tool": "zipBoard:",
+      "toolTeam": "A team of 10 on zipBoard:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+     },
+     "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+     }
+    },
+    "faq": {
+     "visible": true,
+     "label": "FAQ",
+     "title": "Questions about Kommently vs zipBoard",
+     "items": [
+      {
+       "question": "Do I need to install anything to use Kommently?",
+       "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+       "question": "Can I review PDFs and images too?",
+       "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+       "question": "What does Kommently save with each comment?",
+       "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+       "question": "How much does Kommently cost?",
+       "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+       "question": "Which integrations does Kommently have?",
+       "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+       "question": "Where do the facts about zipBoard come from?",
+       "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+     ]
+    },
+    "more": {
+     "visible": true,
+     "eyebrow": "More comparisons",
+     "title": "See how Kommently compares with other tools"
+    },
+    "cta": {
+     "visible": true,
+     "title": "Thinking about zipBoard? Try Kommently on your own site",
+     "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "compare-atarim",
+   "path": "/compare/atarim",
+   "name": "Kommently vs Atarim",
+   "group": "Comparison pages",
+   "seo": {
+    "title": "Kommently vs Atarim: Website Feedback Tool Comparison",
+    "description": "Kommently vs Atarim: setup, PDF and image review, developer details on comments, integrations and published prices.",
+    "summary": "A side-by-side of Kommently and Atarim, checked on Atarim's own website, including where Atarim may suit you better.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "tool": {
+     "name": "Atarim",
+     "summary": "Atarim describes itself as an AI agency that does client work for agencies, with a feedback toolbar on live client sites, approvals and rollback.",
+     "sources": [
+      "https://atarim.io/",
+      "https://atarim.io/pricing/"
+     ],
+     "values": {
+      "setup": "A toolbar on the live site",
+      "noInstall": "Toolbar; works with WordPress",
+      "docs": null,
+      "devInfo": "Console log on escalations",
+      "board": true,
+      "integrations": "WordPress, an MCP bridge to other tools",
+      "free": "200 credits once, 1 site",
+      "from": "$67/mo (credits-based)"
+     }
+    },
+    "hero": {
+     "title": "Kommently vs Atarim",
+     "lead": "Atarim describes itself as an AI agency that does client work for agencies, with a feedback toolbar on live client sites, approvals and rollback. Choose Kommently if you want a straightforward review tool your team controls, at a predictable price.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+     },
+     "image": {
+      "src": "/images/product/app-board.webp",
+      "alt": "The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees"
+     }
+    },
+    "why": {
+     "visible": true,
+     "label": "Why Kommently",
+     "title": "Where Kommently stands out against Atarim",
+     "items": [
+      {
+       "big": "{price}",
+       "title": "Simple monthly plans, no credits",
+       "text": "Kommently is {price}/mo for up to {members} members. Atarim Pro is $67/mo with a monthly credit allowance."
+      },
+      {
+       "big": "3",
+       "title": "Websites, PDFs and images",
+       "text": "Review PDFs and images in the same projects as websites, with the same pins and comment threads."
+      },
+      {
+       "big": "4",
+       "title": "Slack, Jira, Discord and Teams",
+       "text": "New pins and comments in Slack, Discord or Microsoft Teams, and a Jira issue for each new pin, on {plan} and up."
+      }
+     ]
+    },
+    "table": {
+     "visible": true,
+     "label": "Feature comparison",
+     "title": "How they compare",
+     "text": "Feature by feature, from Kommently and Atarim’s own websites.",
+     "capabilityColumn": "Capability"
+    },
+    "pricing": {
+     "visible": true,
+     "label": "Pricing",
+     "title": "One price for the whole team",
+     "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+     "teamOf10": {
+      "price": "",
+      "how": ""
+     },
+     "lines": {
+      "tool": "Atarim:",
+      "toolTeam": "A team of 10 on Atarim:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+     },
+     "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+     }
+    },
+    "faq": {
+     "visible": true,
+     "label": "FAQ",
+     "title": "Questions about Kommently vs Atarim",
+     "items": [
+      {
+       "question": "Do I need to install anything to use Kommently?",
+       "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+       "question": "Can I review PDFs and images too?",
+       "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+       "question": "What does Kommently save with each comment?",
+       "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+       "question": "How much does Kommently cost?",
+       "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+       "question": "Which integrations does Kommently have?",
+       "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+       "question": "Where do the facts about Atarim come from?",
+       "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+     ]
+    },
+    "more": {
+     "visible": true,
+     "eyebrow": "More comparisons",
+     "title": "See how Kommently compares with other tools"
+    },
+    "cta": {
+     "visible": true,
+     "title": "Thinking about Atarim? Try Kommently on your own site",
+     "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     },
+     "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+     }
+    }
+   }
+  },
+  {
+   "key": "privacy",
+   "path": "/privacy",
+   "name": "Privacy policy",
+   "group": "Legal pages",
+   "seo": {
+    "title": "Privacy Policy | Kommently",
+    "description": "Read the Kommently Privacy Policy to understand how personal information, project data, cookies, and service providers are handled.",
+    "summary": "Kommently's privacy policy explains how account, project, usage, and cookie data are collected and protected.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "title": "Privacy policy",
+     "updated": "Last updated: December 29, 2026"
+    },
+    "contents": {
+     "visible": true,
+     "title": "Table of contents"
+    },
+    "sections": {
+     "items": [
+      {
+       "title": "1. Introduction",
+       "anchor": "introduction",
+       "text": "Welcome to Kommently. Kommently (\"we,\" \"us,\" or \"our\") operates the website [kommently.app](https://kommently.app) and the application platform at [app.kommently.app](https://app.kommently.app) (collectively, the \"Service\").\n\nThis Privacy Policy describes how we collect, use, disclose, and protect your personal information when you access or use our Service. By using Kommently, you agree to the collection and use of information in accordance with this policy. If you do not agree with any part of this policy, please do not use our Service."
+      },
+      {
+       "title": "2. Information we collect",
+       "anchor": "information-we-collect",
+       "text": "## 2.1 Account information\n\nWhen you create an account, we collect information that you provide directly, including:\n\n- Full name and display name\n- Email address\n- Password (stored in hashed form only)\n- Profile photo (optional)\n- Organization or company name (optional)\n\n## 2.2 Project and comment data\n\nWhen you use our Service, we store the content you create and upload, including:\n\n- Website URLs submitted for review\n- Uploaded PDFs, images, and design files\n- Comment pins, comments, and annotations\n- Project names, descriptions, and organizational data\n- Collaboration activity such as mentions, replies, and status changes\n\n## 2.3 Usage data\n\nWe automatically collect certain information when you access our Service, including:\n\n- IP address and approximate geographic location\n- Browser type, version, and language preferences\n- Device type, operating system, and screen resolution\n- Pages visited, features used, and actions taken within the Service\n- Date, time, and duration of your sessions\n- Referring URL and how you arrived at our Service\n\n## 2.4 Cookies and tracking technologies\n\nWe use cookies and similar tracking technologies to operate and improve our Service. These include:\n\n- **Essential cookies:** Required for authentication, session management, and core functionality. These cannot be disabled.\n- **Analytics cookies:** Only on our marketing website, and only if you accept them in the cookie banner. The Kommently app itself uses essential cookies only.\n- **Preference cookies:** Remember your settings and preferences across sessions.\n\nWe do not use third-party advertising cookies or sell data to advertisers. You can manage cookie preferences through your browser settings, though disabling essential cookies may impair Service functionality.\n\n## 2.5 Technical diagnostic data (developer-ready reports)\n\nWhen a reviewer drops a feedback pin on a project, Kommently automatically captures technical environment context (browser version, operating system, screen resolution, viewport, timezone, and recent console errors or failed network requests) to help developers reproduce defects. We never capture form input values, passwords, cookies, or authentication tokens."
+      },
+      {
+       "title": "3. How we use your information",
+       "anchor": "how-we-use",
+       "text": "We use the information we collect for the following purposes:\n\n- **Provide and maintain the Service:** Deliver the core visual comment and collaboration features you expect.\n- **Authenticate and secure accounts:** Verify your identity and protect against unauthorized access.\n- **Enable collaboration:** Facilitate real-time comment, guest review sessions, and team communication.\n- **Send transactional communications:** Notify you of account activity, security alerts, comment updates, and important Service changes.\n- **Improve and develop the Service:** Analyze usage patterns, diagnose technical issues, and develop new features.\n- **Provide customer support:** Respond to your inquiries, troubleshoot issues, and fulfill your requests.\n- **Detect and prevent abuse:** Identify and mitigate fraudulent activity, spam, and violations of our terms.\n- **Comply with legal obligations:** Fulfill our legal and regulatory requirements."
+      },
+      {
+       "title": "4. Information sharing & third-party services",
+       "anchor": "information-sharing",
+       "text": "**We do not sell, rent, or trade your personal information to third parties.** We may share your information only in the following circumstances:\n\n## 4.1 Service providers\n\nWe work with third-party service providers (sub-processors) who help us operate the Service: cloud hosting and infrastructure, email delivery, Cloudflare (used to load the live websites you add for review), Razorpay and PayPal (payment processing — we never see or store your full card details), Crisp (live chat, only when you open a chat), and error monitoring. These providers may only use your data to perform services on our behalf. A current list of sub-processors is available on request at the contact address below.\n\n## 4.2 Third-party integrations\n\nWhen you choose to connect third-party integrations such as Slack, Discord, Microsoft Teams, or Jira, relevant comment and project data will be transmitted to those platforms to enable the integration functionality. These third-party services are governed by their own privacy policies, and we encourage you to review them before connecting.\n\n## 4.3 Guest review links\n\nWhen you create a guest review link, the associated project content becomes accessible to anyone who has the link and, if you set one, its password. You are responsible for managing who you share these links with. Guest reviewers can view the project and its feedback without creating a Kommently account. They cannot add comments through the link.\n\n## 4.4 Legal requirements\n\nWe may disclose your information if required to do so by law or in the good faith belief that such action is necessary to comply with a legal obligation, protect and defend our rights or property, prevent fraud or abuse, protect the personal safety of users or the public, or comply with legal process."
+      },
+      {
+       "title": "5. Data retention",
+       "anchor": "data-retention",
+       "text": "We retain your information for as long as necessary to provide the Service and fulfill the purposes described in this policy:\n\n- **Account data:** Retained while your account is active. When you delete your account, your profile is removed immediately; comments you wrote in other people's projects remain, attributed to \"Deleted user\".\n- **Organization data:** Projects, pins, comments and uploaded files are kept until you delete them. When an organization owner deletes the organization, all of its content and members are permanently deleted after a 7-day grace period.\n- **Activity logs and notifications:** Activity logs are deleted after 12 months and in-app notifications after 6 months.\n- **Invoices:** Kept for as long as tax law requires, even after an organization is deleted.\n- **Backup data:** May persist in encrypted backups for up to 90 days after deletion from the active system."
+      },
+      {
+       "title": "6. Data security",
+       "anchor": "data-security",
+       "text": "We take the security of your data seriously and implement industry-standard measures to protect it, including:\n\n- **Encryption in transit:** All data transmitted between your browser and our servers is encrypted using TLS (Transport Layer Security).\n- **Encrypted backups:** Database and file backups are encrypted (AES-256).\n- **Access controls:** Strict role-based access controls limit who within our organization can access user data.\n- **Password hashing:** Passwords are hashed using industry-standard algorithms and are never stored in plain text.\n- **Regular security reviews:** We conduct periodic security assessments and infrastructure reviews.\n\nWhile we strive to protect your personal information, no method of transmission over the Internet or electronic storage is 100% secure. We cannot guarantee absolute security, but we are committed to promptly addressing any security incidents."
+      },
+      {
+       "title": "7. Your rights",
+       "anchor": "your-rights",
+       "text": "Depending on your location, you may have certain rights regarding your personal data. We are committed to honoring these rights regardless of where you reside.\n\n## 7.1 Rights under GDPR (European Economic Area)\n\nIf you are located in the European Economic Area (EEA), you have the following rights under the General Data Protection Regulation:\n\n- **Right of access:** Request a copy of the personal data we hold about you.\n- **Right to rectification:** Request correction of inaccurate or incomplete personal data.\n- **Right to erasure:** Request deletion of your personal data under certain circumstances.\n- **Right to restriction:** Request that we restrict the processing of your personal data.\n- **Right to data portability:** Receive your personal data in a structured, commonly used, machine-readable format.\n- **Right to object:** Object to the processing of your personal data for certain purposes.\n- **Right to withdraw consent:** Where processing is based on consent, you may withdraw it at any time.\n- **Right to lodge a complaint:** File a complaint with your local supervisory authority.\n\nYou can exercise the rights of access and portability yourself: organization owners and admins can export all of the organization's data from Settings → Data and privacy. Owners can delete the organization there, which also closes their own account. Any other user can delete their own account from their profile. For other requests, contact us.\n\nOur legal bases for processing your data include: performance of our contract with you, our legitimate interests in operating and improving the Service, compliance with legal obligations, and your consent where applicable.\n\n## 7.2 Rights under CCPA (California residents)\n\nIf you are a California resident, the California Consumer Privacy Act provides you with the following rights:\n\n- **Right to know:** Request information about the categories and specific pieces of personal information we have collected about you.\n- **Right to delete:** Request deletion of your personal information, subject to certain exceptions.\n- **Right to opt-out of sale:** We do not sell your personal information. There is no need to opt out.\n- **Right to non-discrimination:** We will not discriminate against you for exercising any of your CCPA rights.\n\n## 7.3 Exercising your rights\n\nTo exercise any of these rights, please contact us at [hello@kommently.app](mailto:hello@kommently.app). We will respond to your request within 30 days. We may need to verify your identity before processing certain requests."
+      },
+      {
+       "title": "8. Children's privacy",
+       "anchor": "childrens-privacy",
+       "text": "Kommently is not directed to individuals under the age of 16. We do not knowingly collect personal information from children under 16. If we become aware that we have inadvertently collected personal data from a child under 16, we will take steps to delete that information as promptly as possible. If you believe that a child under 16 has provided us with personal information, please contact us at [hello@kommently.app](mailto:hello@kommently.app)."
+      },
+      {
+       "title": "9. International data transfers",
+       "anchor": "international-transfers",
+       "text": "Your information may be transferred to and processed in countries other than your country of residence. These countries may have data protection laws that differ from the laws of your jurisdiction. When we transfer your data internationally, we implement appropriate safeguards to ensure your information remains protected in accordance with this Privacy Policy and applicable data protection laws."
+      },
+      {
+       "title": "10. Changes to this Privacy Policy",
+       "anchor": "changes",
+       "text": "We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. When we make material changes, we will notify you by email or by posting a prominent notice on our Service prior to the change becoming effective. The \"Last updated\" date at the top of this policy indicates when it was most recently revised.\n\nYour continued use of the Service after any changes to this Privacy Policy constitutes your acceptance of those changes. We encourage you to review this policy periodically."
+      },
+      {
+       "title": "11. Contact us",
+       "anchor": "contact",
+       "text": "If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:\n\n- **Email:** [hello@kommently.app](mailto:hello@kommently.app)\n- **Website:** [kommently.app](https://kommently.app)\n\nWe aim to respond to all legitimate inquiries within 30 days. If you feel that your concerns have not been adequately addressed, you may have the right to lodge a complaint with your local data protection authority."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "terms",
+   "path": "/terms",
+   "name": "Terms of service",
+   "group": "Legal pages",
+   "seo": {
+    "title": "Terms of Service | Kommently",
+    "description": "Read the Kommently Terms of Service for account rules, acceptable use, guest review links, billing, cancellation, and service terms.",
+    "summary": "Kommently's terms define the rules for using visual comments, guest review links, billing, and account access.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "title": "Terms of service",
+     "updated": "Last updated: December 29, 2026"
+    },
+    "contents": {
+     "visible": true,
+     "title": "Table of contents"
+    },
+    "sections": {
+     "items": [
+      {
+       "title": "1. Acceptance of Terms",
+       "anchor": "acceptance",
+       "text": "By accessing or using Kommently (\"the Service\"), operated by Kommently (\"we,\" \"us,\" or \"our\") at [kommently.app](https://kommently.app) and [app.kommently.app](https://app.kommently.app), you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, you may not access or use the Service.\n\n\"You\" refers to the individual or entity accessing the Service. If you are using the Service on behalf of an organization, you represent and warrant that you have the authority to bind that organization to these Terms."
+      },
+      {
+       "title": "2. Description of Service",
+       "anchor": "description",
+       "text": "Kommently is a visual comment and collaboration platform that enables teams to streamline their design review and approval process. The Service provides the following core capabilities:\n\n- Pin-based visual comment on live websites, PDFs, and design files\n- Real-time collaboration with team members and stakeholders\n- Password-protected guest review links for external reviewers\n- Device mode preview across desktop, tablet, and mobile viewports\n- Integrations with third-party services including Slack, Discord, Microsoft Teams, and Jira\n- Activity logging, version history, and project management tools\n\nWe reserve the right to modify, suspend, or discontinue any part of the Service at any time, with or without notice. We will make reasonable efforts to notify users of significant changes."
+      },
+      {
+       "title": "3. User accounts",
+       "anchor": "user-accounts",
+       "text": "To access certain features of the Service, you must create an account. When creating and maintaining your account, you agree to the following:\n\n- You must be at least 16 years of age to use the Service.\n- You must provide accurate, current, and complete registration information.\n- You are responsible for maintaining the confidentiality of your account credentials.\n- You are responsible for all activities that occur under your account.\n- You must notify us immediately at [hello@kommently.app](mailto:hello@kommently.app) if you suspect unauthorized access to your account.\n- You may not create multiple accounts for the purpose of circumventing plan limitations.\n\nWe reserve the right to suspend or terminate accounts that violate these Terms or that have been inactive for an extended period, with prior notice where practicable."
+      },
+      {
+       "title": "4. Acceptable use policy",
+       "anchor": "acceptable-use",
+       "text": "You agree to use the Service only for lawful purposes and in accordance with these Terms. You may not:\n\n- Violate any applicable local, state, national, or international law or regulation.\n- Infringe upon the intellectual property rights, privacy rights, or other rights of third parties.\n- Upload, transmit, or distribute any malicious code, viruses, or harmful software.\n- Attempt to gain unauthorized access to any part of the Service, other accounts, or connected systems.\n- Use the Service to send unsolicited communications, spam, or promotional materials.\n- Interfere with or disrupt the integrity or performance of the Service or its infrastructure.\n- Use automated tools, bots, or scripts to access the Service in a manner that exceeds reasonable usage or places undue burden on our systems.\n- Harass, abuse, threaten, or intimidate other users of the Service.\n- Impersonate any person or entity, or falsely represent your affiliation with any person or entity.\n- Use the Service to develop a competing product or service.\n\nWe reserve the right to investigate and take appropriate action against any violations, including suspending or terminating your access to the Service without prior notice."
+      },
+      {
+       "title": "5. Intellectual property",
+       "anchor": "intellectual-property",
+       "text": "## 5.1 Our intellectual property\n\nThe Service, including its original content, features, functionality, user interface, design, logos, and documentation, is and shall remain the exclusive property of Kommently and its licensors. The Service is protected by copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, sell, or lease any part of our Service without our explicit written permission.\n\n## 5.2 Your Content\n\nYou retain full ownership of all content you upload, create, or share through the Service, including comments, annotations, uploaded files, and project data (\"Your Content\"). By using the Service, you grant us a limited, non-exclusive, worldwide, royalty-free license to host, store, display, reproduce, and process Your Content solely for the purpose of providing and improving the Service. This license terminates when you delete Your Content or your account.\n\n## 5.3 Comments about the Service\n\nIf you provide us with suggestions, ideas, or comment about the Service (\"Service Comments\"), you acknowledge that we may use such Service Comments without any obligation to compensate you. Service Comments is distinct from Your Content and is not subject to the content ownership provisions above."
+      },
+      {
+       "title": "6. Guest review links",
+       "anchor": "guest-review-links",
+       "text": "The Service allows you to create guest review links, with an optional password, that enable external collaborators to view project content and its feedback without creating a Kommently account. Guest review links are view-only. By using this feature, you acknowledge and agree that:\n\n- You are solely responsible for determining who receives access to your guest review links and passwords.\n- Project content shared through guest review links may be viewed by anyone with the link and, if you set one, the password.\n- You may revoke access to guest review links at any time through your project settings.\n- Kommently is not responsible for any unauthorized sharing of guest review links or passwords by recipients.\n- Guest reviewers are subject to our Acceptable Use Policy while using the Service."
+      },
+      {
+       "title": "7. Payment terms",
+       "anchor": "payment-terms",
+       "text": "## 7.1 Plans and pricing\n\nKommently offers the following subscription plans:\n\n- **Free:** $0, where offered — Includes a limited number of projects, team members and guests, and the core pin and comment tools.\n- **Starter:** {starterPrice}/month — Includes expanded project, member and guest limits, guest review links, integrations (Slack, Jira, Discord, Microsoft Teams), activity log, and email support.\n- **Pro:** {proPrice}/month — Includes unlimited projects and members, higher guest limits, all integrations, version history, and priority support.\n- **Enterprise:** Custom pricing — Includes everything in Pro plus dedicated support and onboarding, on terms agreed with us in writing.\n\n## 7.2 Billing\n\nPaid plans are billed monthly in advance. Your first payment is made at checkout. Before each following monthly period we issue an invoice, which is payable within 10 days through our third-party payment processors (Razorpay or PayPal). We do not store your card details, and we do not charge you without your action. Applicable taxes are shown on your invoice.\n\n## 7.3 Price changes\n\nWe reserve the right to modify our pricing at any time. We will provide at least 30 days' advance notice of any price increases. Price changes will take effect at the beginning of your next billing cycle following the notice period.\n\n## 7.4 Refunds\n\nSubscription fees are non-refundable except where required by applicable law. No refunds or credits will be issued for partial months of service. If you believe you have been charged in error, please contact us at [hello@kommently.app](mailto:hello@kommently.app) within 14 days of the charge.\n\n## 7.5 Failure to pay\n\nIf an invoice is not paid within 10 days, we send reminders during that period and then place your organization in read-only mode: your team can still sign in and view projects, but cannot add new feedback or make changes. Your data is preserved, and full access is restored as soon as the invoice is paid. You may also move to the Free plan, where offered, instead of paying."
+      },
+      {
+       "title": "8. Free trial & cancellation",
+       "anchor": "free-trial",
+       "text": "New organizations start with a {trialDays}-day free trial that includes all Pro plan features. No payment method is required to start a trial, and you will not be charged automatically when it ends. We email the organization owner before the trial ends. If you have not chosen a paid plan by then, the organization is placed in read-only mode until you do; your data is preserved.\n\nYou may cancel your paid subscription at any time through your account settings. Upon cancellation:\n\n- You will retain access to paid features until the end of your current billing period.\n- After the billing period ends, your account will be downgraded to the Free plan.\n- Your data will be preserved, but features beyond the Free plan's limitations will no longer be accessible.\n- You may upgrade again at any time to restore access to paid features."
+      },
+      {
+       "title": "9. Termination",
+       "anchor": "termination",
+       "text": "We may suspend or terminate your access to the Service, without prior notice or liability, for any reason, including but not limited to:\n\n- Violation of these Terms or any applicable laws.\n- Engaging in conduct that is harmful to other users, the Service, or third parties.\n- Non-payment of fees owed under a paid plan.\n- Upon your request to delete your account.\n\nYou may delete your account at any time through your account settings or by contacting us at [hello@kommently.app](mailto:hello@kommently.app). Upon termination, your data will be deleted within 30 days, except where retention is required by law or for legitimate business purposes.\n\nThe following provisions survive termination: Intellectual Property, Disclaimers, Limitation of Liability, Indemnification, and Governing Law."
+      },
+      {
+       "title": "10. Disclaimers",
+       "anchor": "disclaimers",
+       "text": "THE SERVICE IS PROVIDED ON AN \"AS IS\" AND \"AS AVAILABLE\" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, KOMMENTLY DISCLAIMS ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO:\n\n- IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.\n- WARRANTIES THAT THE SERVICE WILL BE UNINTERRUPTED, TIMELY, SECURE, OR ERROR-FREE.\n- WARRANTIES REGARDING THE ACCURACY OR RELIABILITY OF ANY INFORMATION OBTAINED THROUGH THE SERVICE.\n- WARRANTIES THAT DEFECTS IN THE SERVICE WILL BE CORRECTED.\n\nYou acknowledge that you use the Service at your own risk and discretion. No advice or information, whether oral or written, obtained from Kommently or through the Service shall create any warranty not expressly stated herein."
+      },
+      {
+       "title": "11. Limitation of liability",
+       "anchor": "limitation-of-liability",
+       "text": "TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL KOMMENTLY, ITS DIRECTORS, EMPLOYEES, PARTNERS, AGENTS, SUPPLIERS, OR AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO:\n\n- Loss of profits, revenue, data, or business opportunities.\n- Cost of procurement of substitute services.\n- Damages arising from unauthorized access to or alteration of your data.\n- Any other intangible losses arising from your use of or inability to use the Service.\n\nIN NO EVENT SHALL OUR TOTAL AGGREGATE LIABILITY TO YOU FOR ALL CLAIMS ARISING FROM OR RELATED TO THE SERVICE EXCEED THE GREATER OF (A) THE AMOUNT YOU PAID TO KOMMENTLY DURING THE TWELVE (12) MONTHS PRECEDING THE CLAIM, OR (B) ONE HUNDRED DOLLARS ($100 USD).\n\nThese limitations apply regardless of the theory of liability, whether based on warranty, contract, statute, tort (including negligence), or otherwise, and even if Kommently has been advised of the possibility of such damages."
+      },
+      {
+       "title": "12. Indemnification",
+       "anchor": "indemnification",
+       "text": "You agree to defend, indemnify, and hold harmless Kommently and its officers, directors, employees, agents, licensors, and service providers from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising out of or relating to:\n\n- Your violation of these Terms.\n- Your use of the Service, including any data or content you submit, post, or transmit through the Service.\n- Your violation of any third-party rights, including intellectual property, privacy, or publicity rights.\n- Any claim that Your Content caused damage to a third party."
+      },
+      {
+       "title": "13. Governing law & dispute resolution",
+       "anchor": "governing-law",
+       "text": "These Terms shall be governed by and construed in accordance with applicable law, without regard to conflict of law principles. Any disputes arising from or relating to these Terms or the Service shall be resolved as follows:\n\n- **Informal resolution:** The parties shall first attempt to resolve any dispute through good-faith negotiation. You agree to contact us at [hello@kommently.app](mailto:hello@kommently.app) before initiating any formal proceedings.\n- **Formal resolution:** If the dispute cannot be resolved informally within 30 days, either party may pursue resolution through binding arbitration or the courts of competent jurisdiction.\n- **Class action waiver:** You agree that any dispute resolution proceedings will be conducted on an individual basis and not in a class, consolidated, or representative action."
+      },
+      {
+       "title": "14. Changes to these Terms",
+       "anchor": "changes",
+       "text": "We reserve the right to modify or replace these Terms at any time at our sole discretion. When we make material changes, we will provide notice by email to the address associated with your account or by posting a prominent notice within the Service at least 30 days before the changes take effect.\n\nYour continued use of the Service after the revised Terms take effect constitutes your acceptance of those changes. If you do not agree to the new Terms, you must stop using the Service and may delete your account."
+      },
+      {
+       "title": "15. Severability",
+       "anchor": "severability",
+       "text": "If any provision of these Terms is found to be unenforceable or invalid by a court of competent jurisdiction, that provision shall be limited or eliminated to the minimum extent necessary so that the remaining provisions of these Terms shall continue in full force and effect."
+      },
+      {
+       "title": "16. Contact us",
+       "anchor": "contact",
+       "text": "If you have any questions or concerns about these Terms of Service, please contact us:\n\n- **Email:** [hello@kommently.app](mailto:hello@kommently.app)\n- **Website:** [kommently.app](https://kommently.app)\n\nWe are committed to resolving any disputes or concerns promptly and fairly."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "cookie-policy",
+   "path": "/cookie-policy",
+   "name": "Cookie policy",
+   "group": "Legal pages",
+   "seo": {
+    "title": "Cookie Policy | Kommently",
+    "description": "Learn how Kommently uses essential, analytics, preference, and marketing cookies and how visitors can manage cookie consent.",
+    "summary": "Kommently's cookie policy explains cookie types, consent controls, retention, and preference management.",
+    "ogImage": "",
+    "ogImageAlt": ""
+   },
+   "content": {
+    "hero": {
+     "title": "Cookie policy",
+     "updated": "Last updated: December 29, 2026"
+    },
+    "contents": {
+     "visible": true,
+     "title": "Table of contents"
+    },
+    "sections": {
+     "items": [
+      {
+       "title": "1. Overview",
+       "anchor": "overview",
+       "text": "This Cookie Policy explains how Kommently uses cookies and similar technologies on our landing pages and product surfaces. Cookies help us keep the site secure, remember your consent settings, improve usability, and understand how visitors interact with the experience.\n\nEssential cookies are required for the website to function. Optional cookies are only used where you have given permission through our cookie banner or preferences panel."
+      },
+      {
+       "title": "2. Types of cookies we use",
+       "anchor": "types",
+       "text": "## 2.1 Essential cookies\n\nThese cookies support core functions such as page navigation, security protections, and remembering your cookie consent choice. They cannot be turned off in our system because the site depends on them to operate correctly.\n\n## 2.2 Analytics cookies\n\nAnalytics cookies help us understand page traffic, content engagement, conversion behavior, and performance bottlenecks. We use this information to improve the landing experience and prioritize product communication more effectively.\n\n## 2.3 Preference cookies\n\nPreference cookies remember optional settings such as UI choices or non-essential interface behavior that makes the site easier to use across sessions.\n\n## 2.4 Marketing cookies\n\nMarketing cookies are used only where permitted to understand campaign effectiveness, attribution, and related landing-page performance. They are optional and can be rejected without affecting core website functionality.\n\n## 2.5 Live chat cookies\n\nOur live chat is provided by Crisp. It loads only when you choose to open a chat, and then sets cookies that keep your conversation available across pages and visits. If you never open the chat, no chat cookies are set."
+      },
+      {
+       "title": "3. Consent and lawful basis",
+       "anchor": "lawful-basis",
+       "text": "For visitors in jurisdictions that require consent, including under GDPR-style rules, we request permission before enabling any non-essential cookies. Your preferences are stored locally in your browser so we can remember your selection.\n\nEssential cookies are processed on the basis of legitimate operation and security of the service. Optional cookies are processed only after consent."
+      },
+      {
+       "title": "4. How to manage preferences",
+       "anchor": "manage",
+       "text": "You can accept all optional cookies, reject optional cookies, or customize your settings through the cookie banner and preferences modal on the site.\n\n- Use the cookie banner on first visit to make an initial choice.\n- Change your choice at any time with the \"Cookie settings\" link at the bottom of every page.\n- Clear browser storage if you want to remove saved local consent data manually."
+      },
+      {
+       "title": "5. Retention and storage",
+       "anchor": "retention",
+       "text": "Consent preferences are stored locally in your browser using localStorage so the site can remember your cookie settings between visits. This stored consent record includes your selected preferences, a status value, and the time the decision was saved."
+      },
+      {
+       "title": "6. Updates to this policy",
+       "anchor": "updates",
+       "text": "We may update this Cookie Policy to reflect legal, product, or operational changes. When we make significant changes, we will update the revision date and may refresh the consent request where required."
+      },
+      {
+       "title": "7. Contact us",
+       "anchor": "contact",
+       "text": "If you have questions about this Cookie Policy or how consent is handled, contact us at [hello@kommently.app](mailto:hello@kommently.app)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "site",
+   "path": null,
+   "name": "Header and footer",
+   "group": "Shared by several pages",
+   "seo": null,
+   "content": {
+    "nav": {
+     "productLabel": "Product",
+     "products": [
+      {
+       "label": "Website review",
+       "href": "/website-review",
+       "icon": "globe",
+       "menuTone": "blue",
+       "text": "Pin comments on live websites, staging, and web apps."
+      },
+      {
+       "label": "Document review",
+       "href": "/document-review",
+       "icon": "doc",
+       "menuTone": "indigo",
+       "text": "Review PDFs, images, and mockups with numbered pins."
+      },
+      {
+       "label": "Approvals & status",
+       "href": "/approvals",
+       "icon": "okc",
+       "menuTone": "green",
+       "text": "Track projects across In review, Changes, and Approved."
+      },
+      {
+       "label": "Integrations",
+       "href": "/integrations",
+       "icon": "link",
+       "menuTone": "amber",
+       "text": "Sync pins and comments to Slack, Jira, Discord, and Teams."
+      },
+      {
+       "label": "Teams and clients",
+       "href": "/teams",
+       "icon": "team",
+       "menuTone": "rose",
+       "text": "Client workspaces with password-protected guest links."
+      },
+      {
+       "label": "Workflows & use cases",
+       "href": "/use-cases",
+       "icon": "layers",
+       "menuTone": "purple",
+       "text": "Tailored review cycles for agencies, designers, and devs."
+      }
+     ],
+     "links": [
+      {
+       "label": "Pricing",
+       "href": "/pricing"
+      },
+      {
+       "label": "Compare",
+       "href": "/compare"
+      },
+      {
+       "label": "Blog",
+       "href": "/blog"
+      },
+      {
+       "label": "About",
+       "href": "/about"
+      },
+      {
+       "label": "Support",
+       "href": "/support"
+      }
+     ],
+     "login": {
+      "label": "Log in",
+      "href": "{app}/login"
+     },
+     "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+     }
+    },
+    "footer": {
+     "tagline": "Point at the page. Say what to change.",
+     "social": {
+      "linkedin": "https://www.linkedin.com/",
+      "x": "https://x.com/",
+      "facebook": "https://www.facebook.com/"
+     },
+     "email": "hello@kommently.app",
+     "columns": [
+      {
+       "title": "Product",
+       "links": [
+        {
+         "label": "Website review",
+         "href": "/website-review"
+        },
+        {
+         "label": "Document review",
+         "href": "/document-review"
+        },
+        {
+         "label": "Approvals & status",
+         "href": "/approvals"
+        },
+        {
+         "label": "Integrations",
+         "href": "/integrations"
+        },
+        {
+         "label": "Teams and clients",
+         "href": "/teams"
+        },
+        {
+         "label": "Workflows & use cases",
+         "href": "/use-cases"
+        },
+        {
+         "label": "Pricing",
+         "href": "/pricing"
+        }
+       ]
+      },
+      {
+       "title": "Company",
+       "links": [
+        {
+         "label": "Use cases",
+         "href": "/use-cases"
+        },
+        {
+         "label": "About",
+         "href": "/about"
+        },
+        {
+         "label": "Blog",
+         "href": "/blog"
+        },
+        {
+         "label": "Compare",
+         "href": "/compare"
+        },
+        {
+         "label": "Support",
+         "href": "/support"
+        },
+        {
+         "label": "Contact",
+         "href": "mailto:hello@kommently.app"
+        }
+       ]
+      },
+      {
+       "title": "Account",
+       "links": [
+        {
+         "label": "Log in",
+         "href": "{app}/login"
+        },
+        {
+         "label": "Start free trial",
+         "href": "{app}/onboarding"
+        }
+       ]
+      }
+     ],
+     "copyright": "Kommently",
+     "legal": [
+      {
+       "label": "Privacy policy",
+       "href": "/privacy"
+      },
+      {
+       "label": "Cookie policy",
+       "href": "/cookie-policy"
+      },
+      {
+       "label": "Terms of service",
+       "href": "/terms"
+      }
+     ],
+     "cookieSettings": "Cookie settings"
+    }
+   }
+  },
+  {
+   "key": "compare-facts",
+   "path": null,
+   "name": "Comparison facts",
+   "group": "Shared by several pages",
+   "seo": null,
+   "content": {
+    "table": {
+     "labels": {
+      "setup": "How reviewers open the site",
+      "noInstall": "Nothing to install on the site or in the browser",
+      "docs": "PDFs and images in the same tool",
+      "devInfo": "Developer details on comments (console errors, browser)",
+      "board": "Task board with assignees",
+      "integrations": "Integrations",
+      "free": "Free plan",
+      "from": "Paid plans from"
+     },
+     "kommently": {
+      "setup": "Paste the URL; the site loads in Kommently",
+      "noInstall": true,
+      "docs": true,
+      "devInfo": "Yes, on every plan: page, device, screenshot, console errors, failed requests",
+      "board": "Kanban board, assignees and priorities ({plan} and up)",
+      "integrations": "Slack, Jira, Discord, Microsoft Teams ({plan} and up)",
+      "free": "{freeProjects} projects, {freeMembers} members",
+      "from": "{price}/mo for up to {members} members"
+     },
+     "yes": "Yes",
+     "no": "No",
+     "unknown": "Not stated on their site"
+    },
+    "sources": {
+     "checkedOn": "9 December 2026",
+     "before": "Checked on {checkedOn} on each vendor’s own website",
+     "after": "Prices are published list prices in USD. Products change, so check their site before you decide. Product names are trademarks of their owners; Kommently is not affiliated with them."
+    }
+   }
+  },
+  {
+   "key": "app-login",
+   "app": true,
+   "path": null,
+   "appPath": "/login",
+   "previewPath": "/login",
+   "name": "Log in",
+   "group": "Log in and sign up",
+   "seo": null,
+   "content": {
+    "login": {
+     "title": "Welcome back",
+     "lead": "Log in to your account to continue.",
+     "email": {
+      "field": "Email",
+      "example": "you@example.com"
+     },
+     "password": {
+      "field": "Password",
+      "example": "Enter your password"
+     },
+     "forgot": "Forgot password?",
+     "back": "Back",
+     "submit": "Log in",
+     "busy": "Logging in…"
+    },
+    "signup": {
+     "text": "Don't have an account?",
+     "linkLabel": "Start free trial"
+    }
+   }
+  },
+  {
+   "key": "app-signup",
+   "app": true,
+   "path": null,
+   "appPath": "/onboarding",
+   "previewPath": "/onboarding",
+   "name": "Sign up",
+   "group": "Log in and sign up",
+   "seo": null,
+   "content": {
+    "organization": {
+     "step": "Organization",
+     "title": "Set up your workspace",
+     "lead": "This is your team's shared space for all projects.",
+     "banner": "Includes a {trial} with full Pro features. No credit card required.",
+     "name": {
+      "field": "Workspace name",
+      "example": "Acme Inc."
+     },
+     "logo": {
+      "field": "Workspace logo",
+      "upload": "Click to upload",
+      "hint": "PNG, JPG or GIF, max 5MB"
+     },
+     "back": "Back",
+     "submit": "Continue",
+     "login": {
+      "text": "Already have an account?",
+      "linkLabel": "Sign in"
+     }
+    },
+    "account": {
+     "step": "Account",
+     "title": "Create your account",
+     "lead": "Set up your account for {organization}",
+     "banner": "Your workspace starts with a {trial}. No card needed to begin.",
+     "name": {
+      "field": "Full name",
+      "example": "John Doe"
+     },
+     "email": {
+      "field": "Work email",
+      "example": "you@company.com"
+     },
+     "password": {
+      "field": "Password",
+      "example": "Min 8 characters",
+      "hint": "At least 8 characters."
+     },
+     "confirm": {
+      "field": "Confirm password",
+      "example": "Re-enter password"
+     },
+     "photo": {
+      "field": "Profile photo",
+      "upload": "Upload photo"
+     },
+     "back": "Back",
+     "submit": "Continue"
+    },
+    "plan": {
+     "step": "Plan",
+     "title": "Choose your plan",
+     "lead": "Start free without a card, or subscribe now.",
+     "trial": {
+      "title": "Free trial",
+      "points": [
+       "All Pro features",
+       "No credit card required",
+       "Choose a plan any time before the trial ends"
+      ]
+     },
+     "popular": "Most popular",
+     "back": "Back",
+     "trialButton": "Start {trialDays}-day free trial",
+     "freeButton": "Start with Free",
+     "paidButton": "Continue to payment",
+     "trialNote": "No credit card required. We'll email you before your {trialDays}-day trial ends so you can pick a plan in Settings → Billing.",
+     "freeNote": "No credit card required. You can upgrade any time from Settings → Billing.",
+     "paidNote": "You'll be redirected to a secure payment gateway after we set up your workspace."
+    }
+   }
+  },
+  {
+   "key": "app-invite",
+   "app": true,
+   "path": null,
+   "previewPath": "/signup",
+   "name": "Sign up with an invitation",
+   "group": "Log in and sign up",
+   "seo": null,
+   "content": {
+    "invite": {
+     "title": "Create your account",
+     "banner": {
+      "title": "{inviter} invited you to {project}",
+      "text": "Create your account to get started."
+     },
+     "name": {
+      "field": "Name",
+      "example": "Your name"
+     },
+     "email": {
+      "field": "Email",
+      "example": "you@example.com"
+     },
+     "password": {
+      "field": "Password",
+      "example": "Min 8 characters",
+      "hint": "At least 8 characters."
+     },
+     "submit": "Join project",
+     "busy": "Creating account…"
+    },
+    "under": {
+     "text": "Already have an account?",
+     "linkLabel": "Log in"
+    }
+   }
+  },
+  {
+   "key": "app-forgot",
+   "app": true,
+   "path": null,
+   "appPath": "/forgot-password",
+   "previewPath": "/forgot-password",
+   "name": "Forgot password",
+   "group": "Log in and sign up",
+   "seo": null,
+   "content": {
+    "form": {
+     "title": "Forgot password?",
+     "lead": "Enter your email and we'll send you a reset link.",
+     "email": {
+      "field": "Email",
+      "example": "you@example.com"
+     },
+     "back": "Back",
+     "submit": "Send reset link",
+     "busy": "Sending…"
+    },
+    "under": {
+     "text": "Remember your password?",
+     "linkLabel": "Log in"
+    },
+    "sent": {
+     "title": "Check your email",
+     "text": "If an account with that email exists, we've sent a password reset link. The link expires in 1 hour.",
+     "linkLabel": "Back to log in"
+    }
+   }
+  },
+  {
+   "key": "app-reset",
+   "app": true,
+   "path": null,
+   "previewPath": "/reset-password/preview",
+   "name": "Reset password",
+   "group": "Log in and sign up",
+   "seo": null,
+   "content": {
+    "form": {
+     "title": "Reset password",
+     "lead": "Enter your new password below.",
+     "password": {
+      "field": "New password",
+      "example": "Min 8 characters",
+      "hint": "At least 8 characters."
+     },
+     "confirm": {
+      "field": "Confirm password",
+      "example": "Re-enter password"
+     },
+     "submit": "Reset password",
+     "busy": "Resetting…",
+     "linkLabel": "Back to log in"
+    },
+    "done": {
+     "title": "Password reset",
+     "text": "Your password has been reset. You can now log in with your new password.",
+     "linkLabel": "Go to log in"
+    }
+   }
+  },
+  {
+   "key": "app-panel",
+   "app": true,
+   "path": null,
+   "previewPath": "/login",
+   "name": "Left side of these screens",
+   "group": "Log in and sign up",
+   "seo": null,
+   "content": {
+    "panel": {
+     "image": {
+      "src": "/images/product/app-sign-in.svg"
+     },
+     "title": "Point at the page. Say what to change.",
+     "text": "Pins on live websites and PDFs, a thread on each one, and a clear status for every project.",
+     "copyright": "Kommently"
+    }
+   }
+  }
+ ]
+}

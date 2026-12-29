@@ -211,6 +211,9 @@ export default function DocumentViewer({
         )}
 
         <button
+          type="button"
+          aria-label="Previous page"
+          title="Previous page"
           onClick={() => onPageChange(Math.max(1, currentPage - 1))}
           disabled={currentPage <= 1}
           className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
@@ -225,6 +228,9 @@ export default function DocumentViewer({
         </span>
 
         <button
+          type="button"
+          aria-label={isPdf ? 'Next page' : 'Next file'}
+          title={isPdf ? 'Next page' : 'Next file'}
           onClick={() => {
             if (isPdf) {
               onPageChange(Math.min(totalPages, currentPage + 1));

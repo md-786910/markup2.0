@@ -5,7 +5,7 @@ import DataTable from '../components/common/DataTable';
 import Pagination from '../components/common/Pagination';
 import SearchInput from '../components/common/SearchInput';
 import FilterDropdown from '../components/common/FilterDropdown';
-import { Avatar, Button, PageHeader } from '../components/common/ui';
+import { Avatar, Button, FilterBar, PageHeader } from '../components/common/ui';
 import { PlanBadge, StatusBadge, STATUS_OPTIONS, HealthBadge, HEALTH_OPTIONS } from '../components/common/StatusBadge';
 import { formatDate, formatUsd, timeAgo } from '../utils/formatters';
 import useAuth from '../hooks/useAuth';
@@ -98,7 +98,7 @@ export default function OrganizationsPage() {
       key: 'name',
       label: 'Organization',
       render: (row) => (
-        <div className="flex min-w-[200px] items-center gap-3">
+        <div className="flex min-w-[180px] items-center gap-3">
           <Avatar name={row.name} square />
           <div className="min-w-0">
             <p className="truncate font-medium text-gray-900">{row.name}</p>
@@ -112,7 +112,7 @@ export default function OrganizationsPage() {
       key: 'status',
       label: 'Status',
       render: (row) => (
-        <div className="flex flex-col items-start gap-1">
+        <div className="flex flex-col items-end gap-1 sm:items-start">
           <StatusBadge status={row.status} trialEndsAt={row.trialEndsAt} />
           {row.hasUnpaidInvoice && <span className="text-caption font-medium text-red-600">Unpaid invoice</span>}
         </div>
@@ -128,7 +128,7 @@ export default function OrganizationsPage() {
       label: 'Members',
       align: 'right',
       render: (row) => (
-        <span title={`${row.activeMembers7d} active in the last 7 days`}>
+        <span className="whitespace-nowrap" title={`${row.activeMembers7d} active in the last 7 days`}>
           {row.memberCount}
           <span className="text-gray-400"> · {row.activeMembers7d} active</span>
         </span>
@@ -137,7 +137,7 @@ export default function OrganizationsPage() {
     { key: 'projects', label: 'Projects', align: 'right', render: (row) => row.projectCount },
     showBilling && { key: 'mrr', label: 'MRR', align: 'right', render: (row) => (row.mrr ? formatUsd(row.mrr) : <span className="text-gray-400">—</span>) },
     { key: 'lastActive', label: 'Last active', render: (row) => <span className="whitespace-nowrap">{timeAgo(row.lastActiveAt)}</span> },
-    { key: 'createdAt', label: 'Created', render: (row) => <span className="whitespace-nowrap text-gray-500">{formatDate(row.createdAt)}</span> },
+    { key: 'createdAt', label: 'Created', render: (row) => <span className="text-gray-500 2xl:whitespace-nowrap">{formatDate(row.createdAt)}</span> },
   ].filter(Boolean);
 
   return (
@@ -155,9 +155,9 @@ export default function OrganizationsPage() {
         }
       />
 
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-        <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 p-4">
-          <div className="min-w-[220px] flex-1">
+      <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
+        <FilterBar>
+          <div className="w-full sm:mr-auto sm:w-80">
             <SearchInput value={search} onChange={(v) => setParam('search', v)} placeholder="Search by name, owner or email" />
           </div>
           <FilterDropdown
@@ -182,7 +182,7 @@ export default function OrganizationsPage() {
           {hasFilters && (
             <Button variant="ghost" onClick={() => setParams({})}>Clear</Button>
           )}
-        </div>
+        </FilterBar>
 
         <DataTable
           columns={columns}

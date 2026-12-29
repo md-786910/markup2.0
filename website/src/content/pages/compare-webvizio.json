@@ -1,0 +1,138 @@
+{
+  "tool": {
+    "name": "Webvizio",
+    "summary": "Webvizio is a feedback and bug reporting tool for websites. You paste a URL for public sites and use its Chrome extension for pages behind a login and for bug reports with technical data.",
+    "sources": [
+      "https://webvizio.com/",
+      "https://webvizio.com/pricing/"
+    ],
+    "values": {
+      "setup": "Paste the URL; Chrome extension for logged-in pages",
+      "noInstall": "For public pages; the extension for logged-in pages and bug reports",
+      "docs": "PDFs, images and Figma files",
+      "devInfo": "Console and network logs with the extension",
+      "board": true,
+      "integrations": "Trello, Jira, ClickUp, Slack, Zapier, Figma",
+      "free": "No (7-day trial)",
+      "from": "$8/mo (Solo, no guests); $28/mo with guests"
+    }
+  },
+  "hero": {
+    "title": "Kommently vs Webvizio",
+    "lead": "Webvizio is a feedback and bug reporting tool for websites. You paste a URL for public sites and use its Chrome extension for pages behind a login and for bug reports with technical data. Choose Kommently if nobody should install anything, even for logged-in pages.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+    },
+    "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+    }
+  },
+  "why": {
+    "visible": true,
+    "label": "Why Kommently",
+    "title": "Where Kommently stands out against Webvizio",
+    "items": [
+      {
+        "big": "0",
+        "title": "No extension, even behind a login",
+        "text": "Pages behind a login open in Kommently without a browser extension. Webvizio uses its Chrome extension for logged-in pages."
+      },
+      {
+        "big": "Every plan",
+        "title": "Developer details without an extension",
+        "text": "Console errors and failed requests are saved with each pin, with nothing installed in the browser."
+      },
+      {
+        "big": "4",
+        "title": "Slack, Jira, Discord and Teams",
+        "text": "New pins and comments in Slack, Discord or Microsoft Teams, and a Jira issue for each new pin, on {plan} and up."
+      }
+    ]
+  },
+  "table": {
+    "visible": true,
+    "label": "Feature comparison",
+    "title": "How they compare",
+    "text": "Feature by feature, from Kommently and Webvizio’s own websites.",
+    "capabilityColumn": "Capability"
+  },
+  "pricing": {
+    "visible": true,
+    "label": "Pricing",
+    "title": "One price for the whole team",
+    "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+    "teamOf10": {
+      "price": "",
+      "how": ""
+    },
+    "lines": {
+      "tool": "Webvizio:",
+      "toolTeam": "A team of 10 on Webvizio:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+    },
+    "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+    }
+  },
+  "faq": {
+    "visible": true,
+    "label": "FAQ",
+    "title": "Questions about Kommently vs Webvizio",
+    "items": [
+      {
+        "question": "Do I need to install anything to use Kommently?",
+        "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+        "question": "Can I review PDFs and images too?",
+        "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+        "question": "What does Kommently save with each comment?",
+        "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+        "question": "How much does Kommently cost?",
+        "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+        "question": "Which integrations does Kommently have?",
+        "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+        "question": "Where do the facts about Webvizio come from?",
+        "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+    ]
+  },
+  "more": {
+    "visible": true,
+    "eyebrow": "More comparisons",
+    "title": "See how Kommently compares with other tools"
+  },
+  "cta": {
+    "visible": true,
+    "title": "Thinking about Webvizio? Try Kommently on your own site",
+    "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    }
+  }
+}

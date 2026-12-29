@@ -3,16 +3,18 @@ import { Link, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { updateOrganizationApi, uploadAvatarApi, validateEmailApi, sendOtpApi, verifyOtpApi } from '../services/authService';
 import { getPublicPlansApi, createCheckoutSessionApi, verifyPaymentApi, upgradePlanApi, getBillingConfigApi } from '../services/billingService';
-import { CoverArt, AuthHeading } from '../components/layout/AuthLayout';
+import AuthLayout, { AuthHeading } from '../components/layout/AuthLayout';
 import PasswordInput from '../components/common/PasswordInput';
-import { Badge, Banner, Button, Field, Icon, Input, Logo, Progress, cx } from '../components/kc';
+import { Badge, Banner, Button, Field, Icon, Input, Progress, cx } from '../components/kc';
 import { track } from '../monitoring/analytics';
 import { SITE_URL } from '../config/site';
+import { fill, useAuthContent, usePreviewFocus } from '../content/authContent';
+import { IS_PREVIEW } from '../content/preview';
 
 const STEPS = [
-  { id: 'organization', label: 'Organization' },
-  { id: 'account', label: 'Account' },
-  { id: 'payment', label: 'Plan' },
+  { id: 'organization', content: 'organization' },
+  { id: 'account', content: 'account' },
+  { id: 'payment', content: 'plan' },
 ];
 
 // New workspaces start on a no-card free trial by default. Paying up front is
@@ -45,6 +47,7 @@ function loadScript(src, id) {
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default function OnboardingPage() {
+  const c = useAuthContent('app-signup');
   const { user, signup, updateUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -55,7 +58,13 @@ export default function OnboardingPage() {
   const signedUpRef = useRef(false);
 
   const [step, setStep] = useState(0);
-  useEffect(() => { track('onboarding_step', { step: STEPS[step]?.id }); }, [step]);
+  useEffect(() => { if (!IS_PREVIEW) track('onboarding_step', { step: STEPS[step]?.id }); }, [step]);
+  // Admin preview: show the step whose texts are being edited
+  const previewFocus = usePreviewFocus();
+  useEffect(() => {
+    const i = STEPS.findIndex((s) => previewFocus.startsWith(`app-signup.${s.content}`));
+    if (i >= 0) setStep(i);
+  }, [previewFocus]);
 
   // Org fields
   const [orgName, setOrgName] = useState('');
@@ -142,7 +151,7 @@ export default function OnboardingPage() {
             price: 0,
             priceLabel: `${days} ${days === 1 ? 'day' : 'days'} free`,
             period: '',
-            features: ['All Pro features', 'No credit card required', 'Choose a plan any time before the trial ends'],
+            features: [], // the page's own texts (content.plan.trial)
             popular: false,
           });
         }
@@ -161,7 +170,7 @@ export default function OnboardingPage() {
   // During the setup/checkout/retry phases the user becomes authenticated by
   // signup() inside runSetup(); we must NOT redirect or the payment gateway
   // would open on top of the dashboard.
-  if (user && phase === 'idle') {
+  if (user && phase === 'idle' && !IS_PREVIEW) {
     return <Navigate to="/dashboard" replace />;
   }
 
@@ -441,7 +450,7 @@ export default function OnboardingPage() {
     const selectedPlanObj = (livePlans || []).find((p) => p.id === selectedPlan);
     const isFreePlan = selectedPlanObj && (selectedPlanObj.price === 0 || selectedPlanObj.price == null);
     return (
-      <OnboardingLayout>
+      <AuthLayout>
         {phase === 'setting-up' && (
           <SettingUpView stages={stages} planName={selectedPlanObj?.name} priceLabel={selectedPlanObj?.priceLabel} period={selectedPlanObj?.period} avatarPlanned={!!avatarFile} paidPlan={!isFreePlan} />
         )}
@@ -476,14 +485,14 @@ export default function OnboardingPage() {
         {phase === 'retry' && (
           <RetryView reason={retryReason} planName={selectedPlanObj?.name} onRetry={handleRetryCheckout} onSkip={handleSkipToDashboard} />
         )}
-      </OnboardingLayout>
+      </AuthLayout>
     );
   }
 
-  const trialLabel = `${trialDays} ${trialDays === 1 ? 'day' : 'days'} free trial`;
+  const trialLabel = <strong>{trialDays}-day free trial</strong>;
 
   return (
-    <OnboardingLayout wide={currentStep === 'payment'}>
+    <AuthLayout wide={currentStep === 'payment'}>
       {/* Step indicator */}
       <div className="kc-onb-steps">
         <div className="kc-onb-steps-row">
@@ -491,7 +500,7 @@ export default function OnboardingPage() {
           <ol aria-label="Sign-up steps">
             {STEPS.map((s, i) => (
               <li key={s.id} className={cx(i < step && 'done', i === step && 'on')} aria-current={i === step ? 'step' : undefined}>
-                {s.label}
+                {c[s.content].step}
               </li>
             ))}
           </ol>
@@ -502,21 +511,21 @@ export default function OnboardingPage() {
       {/* ===== STEP 1: ORGANIZATION ===== */}
       {currentStep === 'organization' && (
         <>
-          <AuthHeading title="Set up your workspace">This is your team&apos;s shared space for all projects.</AuthHeading>
+          <AuthHeading title={c.organization.title}>{c.organization.lead}</AuthHeading>
 
           <div className="kc-auth-stack">
-            {signupMode === TRIAL_PLAN_ID && (
+            {signupMode === TRIAL_PLAN_ID && c.organization.banner && (
               <Banner tone="info" icon="okc">
-                Includes a <strong>{trialLabel}</strong> with full Pro features. No credit card required.
+                {fill(c.organization.banner, { trial: trialLabel })}
               </Banner>
             )}
 
-            <Field id="onb-org-name" label="Workspace name">
+            <Field id="onb-org-name" label={c.organization.name.field}>
               <Input id="onb-org-name" value={orgName} onChange={(e) => setOrgName(e.target.value)}
-                placeholder="Acme Inc." autoFocus required />
+                placeholder={c.organization.name.example} autoFocus required />
             </Field>
 
-            <Field id="onb-org-logo" label={<>Workspace logo <span className="kc-onb-opt">(optional)</span></>}>
+            <Field id="onb-org-logo" label={<>{c.organization.logo.field} <span className="kc-onb-opt">(optional)</span></>}>
               <button type="button" id="onb-org-logo" onClick={() => logoRef.current?.click()} className="kc-onb-upload">
                 {logoPreview ? (
                   <img src={logoPreview} alt="" className="kc-onb-upload-thumb" />
@@ -524,8 +533,8 @@ export default function OnboardingPage() {
                   <span className="kc-onb-upload-thumb"><Icon name="upload" size={20} /></span>
                 )}
                 <span className="kc-onb-upload-text">
-                  <b>{logoFile ? logoFile.name : 'Click to upload'}</b>
-                  <small>PNG, JPG or GIF, max 5MB</small>
+                  <b>{logoFile ? logoFile.name : c.organization.logo.upload}</b>
+                  <small>{c.organization.logo.hint}</small>
                 </span>
               </button>
               <input ref={logoRef} type="file" accept="image/jpeg,image/png,image/gif,image/webp"
@@ -534,14 +543,14 @@ export default function OnboardingPage() {
             </Field>
 
             <div className="kc-onb-actions">
-              <Button variant="secondary" size="lg" onClick={handleBack}>Back</Button>
-              <Button variant="primary" size="lg" className="grow" onClick={handleOrgNext} disabled={!orgName.trim()}>
-                Continue
+              <Button variant="secondary" size="lg" onClick={handleBack}>{c.organization.back}</Button>
+              <Button variant="primary" size="lg" className="grow" onClick={handleOrgNext} disabled={!orgName.trim() && !IS_PREVIEW}>
+                {c.organization.submit}
               </Button>
             </div>
           </div>
           <p className="kc-auth-alt">
-            Already have an account? <Link to="/login" className="kc-link">Sign in</Link>
+            {c.organization.login.text} <Link to="/login" className="kc-link">{c.organization.login.linkLabel}</Link>
           </p>
         </>
       )}
@@ -549,35 +558,35 @@ export default function OnboardingPage() {
       {/* ===== STEP 2: ACCOUNT ===== */}
       {currentStep === 'account' && (
         <>
-          <AuthHeading title="Create your account">Set up your account for {orgName}</AuthHeading>
+          <AuthHeading title={c.account.title}>{fill(c.account.lead, { organization: orgName || 'Acme Inc.' })}</AuthHeading>
 
           <div className="kc-auth-stack">
-            {signupMode === TRIAL_PLAN_ID && (
+            {signupMode === TRIAL_PLAN_ID && c.account.banner && (
               <Banner tone="info" icon="okc">
-                Your workspace starts with a <strong>{trialLabel}</strong>. No card needed to begin.
+                {fill(c.account.banner, { trial: trialLabel })}
               </Banner>
             )}
 
             {emailError && <Banner tone="danger">{emailError}</Banner>}
 
             <form onSubmit={handleAccountNext} className="kc-auth-stack">
-              <Field id="onb-name" label="Full name">
+              <Field id="onb-name" label={c.account.name.field}>
                 <Input id="onb-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required autoFocus
-                  placeholder="John Doe" />
+                  placeholder={c.account.name.example} />
               </Field>
 
-              <Field id="onb-email" label="Work email" error={emailError && !emailVerified ? emailError : undefined}>
+              <Field id="onb-email" label={c.account.email.field} error={emailError && !emailVerified ? emailError : undefined}>
                 <div className="kc-onb-inline">
                   <Input id="onb-email" type="email" autoComplete="email" value={email} onChange={(e) => handleEmailChange(e.target.value)} required
                     disabled={emailVerified}
                     aria-invalid={emailError && !emailVerified ? 'true' : undefined}
                     className={emailVerified ? 'kc-onb-locked' : undefined}
-                    placeholder="you@company.com" />
+                    placeholder={c.account.email.example} />
                   {emailVerified ? (
                     <span className="kc-onb-verified"><Icon name="check" size={14} stroke={2.2} />Verified</span>
                   ) : (
                     <Button variant="secondary" size="lg" onClick={handleSendOtp}
-                      disabled={!email.trim() || emailValidating || otpSending || resendCooldown > 0}>
+                      disabled={(!email.trim() && !IS_PREVIEW) || emailValidating || otpSending || resendCooldown > 0}>
                       {otpSending || emailValidating
                         ? 'Sending…'
                         : resendCooldown > 0
@@ -611,34 +620,34 @@ export default function OnboardingPage() {
                 )}
               </Field>
 
-              {emailVerified && (
+              {(emailVerified || IS_PREVIEW) && (
                 <>
-                  <Field id="onb-password" label="Password" hint="At least 8 characters.">
+                  <Field id="onb-password" label={c.account.password.field} hint={c.account.password.hint}>
                     <PasswordInput id="onb-password" wrapperClassName="kc-pass" className="kc-input" autoComplete="new-password"
                       value={password}
                       onChange={(e) => { setPassword(e.target.value); setPasswordError(''); }}
                       required minLength={8}
-                      placeholder="Min 8 characters" />
+                      placeholder={c.account.password.example} />
                   </Field>
-                  <Field id="onb-password-confirm" label="Confirm password" error={passwordError || undefined}>
+                  <Field id="onb-password-confirm" label={c.account.confirm.field} error={passwordError || undefined}>
                     <PasswordInput id="onb-password-confirm" wrapperClassName="kc-pass" className="kc-input" autoComplete="new-password"
                       value={confirmPassword}
                       onChange={(e) => { setConfirmPassword(e.target.value); setPasswordError(''); }}
                       required minLength={8}
                       aria-invalid={passwordError ? 'true' : undefined}
-                      placeholder="Re-enter password" />
+                      placeholder={c.account.confirm.example} />
                   </Field>
                 </>
               )}
 
               {/* Avatar upload */}
-              <Field id="onb-avatar" label={<>Profile photo <span className="kc-onb-opt">(optional)</span></>}>
+              <Field id="onb-avatar" label={<>{c.account.photo.field} <span className="kc-onb-opt">(optional)</span></>}>
                 <div className="kc-onb-avatar-row">
                   <button type="button" id="onb-avatar" onClick={() => avatarRef.current?.click()} className="kc-onb-avatar" aria-label={avatarPreview ? 'Change photo' : 'Upload photo'}>
                     {avatarPreview ? <img src={avatarPreview} alt="" /> : <Icon name="user" size={20} />}
                   </button>
                   <button type="button" onClick={() => avatarRef.current?.click()} className="kc-link">
-                    {avatarPreview ? 'Change photo' : 'Upload photo'}
+                    {avatarPreview ? 'Change photo' : c.account.photo.upload}
                   </button>
                   <input ref={avatarRef} type="file" accept="image/jpeg,image/png,image/gif,image/webp"
                     onChange={(e) => { const f = e.target.files?.[0]; if (f) { setAvatarFile(f); setAvatarPreview(URL.createObjectURL(f)); } }}
@@ -647,11 +656,11 @@ export default function OnboardingPage() {
               </Field>
 
               <div className="kc-onb-actions">
-                <Button variant="secondary" size="lg" onClick={handleBack}>Back</Button>
+                <Button variant="secondary" size="lg" onClick={handleBack}>{c.account.back}</Button>
                 <Button type="submit" variant="primary" size="lg" className="grow"
-                  disabled={!emailVerified || !name.trim() || password.length < 8 || password !== confirmPassword}
+                  disabled={!IS_PREVIEW && (!emailVerified || !name.trim() || password.length < 8 || password !== confirmPassword)}
                   title={!emailVerified ? 'Verify your email to continue' : undefined}>
-                  Continue
+                  {c.account.submit}
                 </Button>
               </div>
             </form>
@@ -662,7 +671,7 @@ export default function OnboardingPage() {
       {/* ===== STEP 3: PLAN ===== */}
       {currentStep === 'payment' && (
         <>
-          <AuthHeading title="Choose your plan">Start free without a card, or subscribe now.</AuthHeading>
+          <AuthHeading title={c.plan.title}>{c.plan.lead}</AuthHeading>
 
           <div className="kc-auth-stack">
             <div className="kc-onb-plans" role="radiogroup" aria-label="Plans">
@@ -679,6 +688,8 @@ export default function OnboardingPage() {
               ) : (
                 livePlans.map((plan) => {
                   const isSelected = selectedPlan === plan.id;
+                  const isTrial = plan.id === TRIAL_PLAN_ID;
+                  const features = isTrial ? c.plan.trial.points : plan.features;
                   return (
                     <button
                       type="button"
@@ -690,16 +701,16 @@ export default function OnboardingPage() {
                     >
                       <div className="kc-onb-plan-top">
                         <span className="kc-onb-radio" aria-hidden="true" />
-                        <b>{plan.name}</b>
-                        {plan.popular && <Badge tone="review">Most popular</Badge>}
+                        <b>{isTrial ? c.plan.trial.title : plan.name}</b>
+                        {plan.popular && c.plan.popular && <Badge tone="review">{c.plan.popular}</Badge>}
                         <span className="kc-onb-price">
                           {plan.priceLabel}
                           {plan.period && <small>{plan.period}</small>}
                         </span>
                       </div>
-                      {plan.features.length > 0 && (
+                      {features.length > 0 && (
                         <ul className="kc-onb-feats">
-                          {plan.features.map((f, i) => (
+                          {features.map((f, i) => (
                             <li key={i}><Icon name="check" size={13} stroke={2} />{f}</li>
                           ))}
                         </ul>
@@ -713,15 +724,15 @@ export default function OnboardingPage() {
             {error && <Banner tone="danger">{error}</Banner>}
 
             <div className="kc-onb-actions">
-              <Button variant="secondary" size="lg" onClick={handleBack}>Back</Button>
+              <Button variant="secondary" size="lg" onClick={handleBack}>{c.plan.back}</Button>
               <Button variant="primary" size="lg" className="grow" onClick={handleFinish} disabled={loading || livePlans === null || !selectedPlan}>
                 {loading
                   ? 'Setting up your workspace...'
                   : (() => {
-                      if (selectedPlan === TRIAL_PLAN_ID) return `Start ${trialDays}-day free trial`;
+                      if (selectedPlan === TRIAL_PLAN_ID) return fill(c.plan.trialButton, { trialDays });
                       const p = (livePlans || []).find((x) => x.id === selectedPlan);
                       const isFree = p && (p.price === 0 || p.price == null);
-                      return isFree ? 'Start with Free' : 'Continue to payment';
+                      return isFree ? c.plan.freeButton : c.plan.paidButton;
                     })()}
               </Button>
             </div>
@@ -729,46 +740,19 @@ export default function OnboardingPage() {
             <p className="kc-onb-note">
               {(() => {
                 if (selectedPlan === TRIAL_PLAN_ID) {
-                  return `No credit card required. We'll email you before your ${trialDays}-day trial ends so you can pick a plan in Settings → Billing.`;
+                  return fill(c.plan.trialNote, { trialDays });
                 }
                 const p = (livePlans || []).find((x) => x.id === selectedPlan);
                 const isFree = p && (p.price === 0 || p.price == null);
                 return isFree
-                  ? 'No credit card required. You can upgrade any time from Settings → Billing.'
-                  : "You'll be redirected to a secure payment gateway after we set up your workspace.";
+                  ? c.plan.freeNote
+                  : c.plan.paidNote;
               })()}
             </p>
           </div>
         </>
       )}
-    </OnboardingLayout>
-  );
-}
-
-// ──────────────────────────────────────────────────────────────────
-// Layout: the sign-in screens' structure (components/layout/AuthLayout),
-// with an optional wider form column for the plan step.
-// ──────────────────────────────────────────────────────────────────
-
-function OnboardingLayout({ wide = false, children }) {
-  const year = new Date().getFullYear();
-  return (
-    <div className="kc kc-auth">
-      <aside className="kc-auth-art">
-        <a href={SITE_URL} className="kc-auth-logo" aria-label="Kommently home"><Logo size={28} wordmark onDark /></a>
-        <div className="kc-auth-art-in" aria-hidden="true">
-          <CoverArt className="kc-auth-cover" />
-          <p className="kc-auth-promise">Point at the page. Say what to change.</p>
-          <p className="kc-auth-sub">Pins on live websites and PDFs, a thread on each one, and a clear status for every project.</p>
-        </div>
-        <p className="kc-auth-foot">&copy; {year} Kommently</p>
-      </aside>
-      <main className="kc-auth-form">
-        <a href={SITE_URL} className="kc-auth-logo kc-auth-logo-sm" aria-label="Kommently home"><Logo size={28} wordmark /></a>
-        <div className={cx('kc-auth-body', wide && 'kc-onb-wide')}>{children}</div>
-        <p className="kc-auth-foot kc-auth-foot-sm">&copy; {year} Kommently</p>
-      </main>
-    </div>
+    </AuthLayout>
   );
 }
 

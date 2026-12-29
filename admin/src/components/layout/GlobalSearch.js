@@ -56,7 +56,7 @@ export default function GlobalSearch() {
   const empty = results && !results.orgs.length && !results.users.length;
 
   return (
-    <div ref={boxRef} className="relative w-full max-w-md">
+    <div ref={boxRef} className="relative w-full lg:ml-auto lg:max-w-sm">
       <svg className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
       </svg>
@@ -72,7 +72,7 @@ export default function GlobalSearch() {
         }}
         placeholder="Search organizations and people"
         aria-label="Search organizations and people"
-        className="h-9 w-full rounded-lg border border-gray-200 bg-gray-50 pl-9 pr-10 text-body placeholder:text-gray-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+        className="h-9 w-full rounded-lg border border-gray-200 bg-gray-50 pl-9 pr-10 text-body transition-colors hover:border-gray-300 sm:text-body-sm placeholder:text-gray-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/15"
       />
       <kbd className={`pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 ${query ? 'hidden' : 'hidden sm:block'} rounded border border-gray-200 bg-white px-1.5 text-caption text-gray-400`}>/</kbd>
 
@@ -84,7 +84,7 @@ export default function GlobalSearch() {
             <>
               {results.orgs.length > 0 && (
                 <div className="py-1.5">
-                  <p className="px-4 py-1 text-caption font-medium text-gray-400">Organizations</p>
+                  <p className="px-4 py-1 text-caption font-medium text-gray-500">Organizations</p>
                   {results.orgs.map((o) => (
                     <button key={o._id} type="button" onClick={() => go(`/organizations/${o._id}`)} className="flex w-full items-center gap-3 px-4 py-2 text-left hover:bg-gray-50">
                       <Avatar name={o.name} size="sm" square />
@@ -99,7 +99,7 @@ export default function GlobalSearch() {
               )}
               {results.users.length > 0 && (
                 <div className="border-t border-gray-100 py-1.5">
-                  <p className="px-4 py-1 text-caption font-medium text-gray-400">People</p>
+                  <p className="px-4 py-1 text-caption font-medium text-gray-500">People</p>
                   {results.users.map((u) => (
                     <button key={u._id} type="button" onClick={() => go(`/users/${u._id}`)} className="flex w-full items-center gap-3 px-4 py-2 text-left hover:bg-gray-50">
                       <Avatar name={u.name} size="sm" />

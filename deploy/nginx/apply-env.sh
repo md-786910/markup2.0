@@ -1,7 +1,7 @@
 #!/bin/sh
 # Writes the values nginx needs from the repo's .env into
 # /etc/nginx/conf.d/kommently-env.conf and reloads nginx. Run after changing
-# API_PORT, API_URL or POSTHOG_HOST, after moving the repo, and after copying a
+# API_PORT, API_URL, APP_URL, SITE_URL, ADMIN_URL or POSTHOG_HOST, after moving the repo, and after copying a
 # new kommently.conf:  sudo sh deploy/nginx/apply-env.sh
 set -e
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
@@ -31,6 +31,9 @@ case "$API_ORIGIN" in
   https://*) API_WS="wss://${API_ORIGIN#https://}" ;;
   *)         API_WS="ws://${API_ORIGIN#http://}" ;;
 esac
+SITE_ORIGIN=$(origin_or "$(env_value SITE_URL)" "https://kommently.info")
+APP_ORIGIN=$(origin_or "$(env_value APP_URL)" "https://app.kommently.info")
+ADMIN_ORIGIN=$(origin_or "$(env_value ADMIN_URL)" "https://admin.kommently.info")
 POSTHOG_ORIGIN=$(origin_or "$(env_value POSTHOG_HOST)" "https://eu.i.posthog.com")
 
 cat > /etc/nginx/conf.d/kommently-env.conf <<CONF
@@ -39,6 +42,9 @@ upstream kommently_api { server 127.0.0.1:$API_PORT; keepalive 16; }
 map "" \$kommently_repo { default $REPO; }
 map "" \$kommently_api_origin { default "$API_ORIGIN"; }
 map "" \$kommently_api_ws { default "$API_WS"; }
+map "" \$kommently_site_origin { default "$SITE_ORIGIN"; }
+map "" \$kommently_app_origin { default "$APP_ORIGIN"; }
+map "" \$kommently_admin_origin { default "$ADMIN_ORIGIN"; }
 map "" \$kommently_posthog_origin { default "$POSTHOG_ORIGIN"; }
 CONF
 nginx -t && systemctl reload nginx

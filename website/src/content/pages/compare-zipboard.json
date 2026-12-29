@@ -1,0 +1,138 @@
+{
+  "tool": {
+    "name": "zipBoard",
+    "summary": "zipBoard is a review and approval tool for documents, drawings, eLearning courses and websites.",
+    "sources": [
+      "https://zipboard.co/",
+      "https://zipboard.co/pricing/"
+    ],
+    "values": {
+      "setup": "One shared link, in the browser",
+      "noInstall": true,
+      "docs": "PDFs, drawings, images, eLearning courses",
+      "devInfo": "Browser, OS and screen size",
+      "board": true,
+      "integrations": "Jira, Slack, Microsoft Teams, Wrike, Procore, Zapier (Agency plan)",
+      "free": "No (14-day trial)",
+      "from": "$99/mo (20 content pieces)"
+    }
+  },
+  "hero": {
+    "title": "Kommently vs zipBoard",
+    "lead": "zipBoard is a review and approval tool for documents, drawings, eLearning courses and websites. Choose Kommently if you mostly review websites and want a lower price.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+    },
+    "image": {
+      "src": "/images/product/app-projects.webp",
+      "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
+    }
+  },
+  "why": {
+    "visible": true,
+    "label": "Why Kommently",
+    "title": "Where Kommently stands out against zipBoard",
+    "items": [
+      {
+        "big": "{price}",
+        "title": "Priced per team, not per content piece",
+        "text": "Kommently {plan} is {price}/mo for up to {members} members. zipBoard starts at $99/mo for up to 20 content pieces."
+      },
+      {
+        "big": "Every pin",
+        "title": "Console errors and failed requests",
+        "text": "Website pins save console errors and failed requests as well as the page, device and a screenshot."
+      },
+      {
+        "big": "3",
+        "title": "Desktop, tablet and mobile views",
+        "text": "Switch a live site between desktop, tablet and mobile widths, and review pages behind a login."
+      }
+    ]
+  },
+  "table": {
+    "visible": true,
+    "label": "Feature comparison",
+    "title": "How they compare",
+    "text": "Feature by feature, from Kommently and zipBoard’s own websites.",
+    "capabilityColumn": "Capability"
+  },
+  "pricing": {
+    "visible": true,
+    "label": "Pricing",
+    "title": "One price for the whole team",
+    "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+    "teamOf10": {
+      "price": "",
+      "how": ""
+    },
+    "lines": {
+      "tool": "zipBoard:",
+      "toolTeam": "A team of 10 on zipBoard:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+    },
+    "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+    }
+  },
+  "faq": {
+    "visible": true,
+    "label": "FAQ",
+    "title": "Questions about Kommently vs zipBoard",
+    "items": [
+      {
+        "question": "Do I need to install anything to use Kommently?",
+        "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+        "question": "Can I review PDFs and images too?",
+        "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+        "question": "What does Kommently save with each comment?",
+        "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+        "question": "How much does Kommently cost?",
+        "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+        "question": "Which integrations does Kommently have?",
+        "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+        "question": "Where do the facts about zipBoard come from?",
+        "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+    ]
+  },
+  "more": {
+    "visible": true,
+    "eyebrow": "More comparisons",
+    "title": "See how Kommently compares with other tools"
+  },
+  "cta": {
+    "visible": true,
+    "title": "Thinking about zipBoard? Try Kommently on your own site",
+    "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    }
+  }
+}

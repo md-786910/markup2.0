@@ -1,6 +1,6 @@
 import React from 'react';
 import { TrialText } from '../../utils/livePlans';
-import { CTA, Container, Icon, Shot, SmartLink, TRIAL } from './index';
+import { ArrowLink, CTA, Container, CtaLink, Icon, Shot, TRIAL } from './index';
 import { ProviderLogo } from './providerLogos';
 
 // The home hero, built for selling: the outcome, the value, trust facts,
@@ -22,10 +22,10 @@ function Trust({ center }) {
   );
 }
 
-function WorksWith({ center }) {
+function WorksWith({ center, label = 'Works with' }) {
   return (
     <div className={`km-hx-works${center ? ' center' : ''}`}>
-      <span>Works with</span>
+      <span>{label}</span>
       {PROVIDERS.map((p) => <ProviderLogo key={p} name={p} size={32} />)}
     </div>
   );
@@ -91,58 +91,46 @@ export const SHOTS = {
 };
 
 // The Slack message that floats on the hero screenshot
-export function SlackCard() {
+export function SlackCard({ card }) {
   return (
     <div className="km-hx-card km-hb-float" aria-hidden="true">
       <div className="km-hb-float-h">
         <ProviderLogo name="Slack" size={30} />
-        <div><b>#design-reviews</b><small>Kommently · just now</small></div>
+        <div><b>{card.title}</b><small>{card.meta}</small></div>
       </div>
-      <p><b>New pin #2</b> on example.com redesign</p>
-      <p className="q">&ldquo;Can the button say what happens next?&rdquo;</p>
-      <span className="km-hb-float-btn">Open in Kommently</span>
+      <p><b>{card.pin}</b> {card.project}</p>
+      <p className="q">{card.quote}</p>
+      <span className="km-hb-float-btn">{card.button}</span>
     </div>
   );
 }
 
 // Editorial layout: a very large left-aligned headline, the lead and actions
 // below it on the left, the product screenshot on the right bleeding off the
-// edge of the screen with an optional floating card on its left edge, a soft
-// brand wash behind the top right, and optionally the "Works with" logos.
-// Defaults are the home page; product pages pass their own copy and screen.
-export function HeroEditorial({
-  eyebrow,
-  title = TITLE,
-  lead = LEAD,
-  secondary = { label: 'See how it works', href: '#how' },
-  note = '30-day Pro trial · No credit card · Nothing to install on your site',
-  shot = SHOTS.review,
-  float = <SlackCard />,
-  worksWith = true,
-  compact = false,
-  bg,
-}) {
+// edge of the screen with the Slack message on its left edge, a soft brand
+// wash behind the top right, and the "Works with" logos.
+// Content: `hero` in content/pages/home.json.
+export function HeroEditorial({ title, lead, primary, secondary, note, image, slackCard, worksWith, bg }) {
   return (
-    <section className={`km-hb${compact ? ' compact' : ''}${bg ? ` bg-${bg}` : ''}`}>
+    <section className={`km-hb${bg ? ` bg-${bg}` : ''}`}>
       <div className="km-hb-wash" aria-hidden="true" />
       <Container className="km-hb-in">
-        {eyebrow ? <div className="km-hx-pill"><span className="km-hx-dot" />{eyebrow}</div> : null}
         <h1 className="km-hb-h1">{title}</h1>
         <div className="km-hb-body">
           <div className="km-hb-copy">
             <p className="km-hb-lead">{lead}</p>
             <div className="km-hb-actions">
-              <CTA href={TRIAL.href} icon="arrow">{TRIAL.label}</CTA>
-              {secondary ? <SmartLink className="km-hb-link" href={secondary.href}>{secondary.label} <Icon name="arrow" size={16} stroke={2} /></SmartLink> : null}
+              <CtaLink link={primary} icon="arrow" />
+              <ArrowLink link={secondary} />
             </div>
             {note ? <p className="km-hb-note"><TrialText text={note} /></p> : null}
-            {worksWith ? <WorksWith /> : null}
+            {worksWith ? <WorksWith label={worksWith} /> : null}
           </div>
           <div className="km-hb-visual">
             <div className="km-hb-shot">
-              <Shot src={shot.src} alt={shot.alt} url={shot.url} eager />
+              <Shot src={image.src} alt={image.alt} eager />
             </div>
-            {float}
+            {slackCard.title ? <SlackCard card={slackCard} /> : null}
           </div>
         </div>
       </Container>

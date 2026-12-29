@@ -11,69 +11,21 @@ import { openCookieSettings } from '../CookieConsentManager';
 import { ICON_PATHS } from './iconPaths';
 import { PROVIDER_LOGOS, ProviderLogo } from './providerLogos';
 import { BrandIcon } from './brandIcons';
+import { usePageContent } from '../../content/siteContent';
+import siteDefaults from '../../content/pages/site.json';
 
 export const APP_URL = process.env.REACT_APP_APP_URL || 'http://localhost:3000';
 export const TRIAL = { label: 'Start free trial', href: `${APP_URL}/onboarding` };
-export const LOGIN_HREF = `${APP_URL}/login`;
-
-export const PRODUCT_LINKS = [
-  {
-    label: 'Website review',
-    href: '/website-review',
-    icon: 'globe',
-    tone: 'blue',
-    desc: 'Pin comments on live websites, staging, and web apps.',
-  },
-  {
-    label: 'Document review',
-    href: '/document-review',
-    icon: 'doc',
-    tone: 'indigo',
-    desc: 'Review PDFs, images, and mockups with numbered pins.',
-  },
-  {
-    label: 'Approvals & status',
-    href: '/approvals',
-    icon: 'okc',
-    tone: 'green',
-    desc: 'Track projects across In review, Changes, and Approved.',
-  },
-  {
-    label: 'Integrations',
-    href: '/integrations',
-    icon: 'link',
-    tone: 'amber',
-    desc: 'Sync pins and comments to Slack, Jira, Discord, and Teams.',
-  },
-  {
-    label: 'Teams and clients',
-    href: '/teams',
-    icon: 'team',
-    tone: 'rose',
-    desc: 'Client workspaces with password-protected guest links.',
-  },
-  {
-    label: 'Workflows & use cases',
-    href: '/use-cases',
-    icon: 'layers',
-    tone: 'purple',
-    desc: 'Tailored review cycles for agencies, designers, and devs.',
-  },
-];
-// The site's own pages, after the Product menu
-export const NAV_LINKS = [
-  { label: 'Pricing', href: '/pricing' },
-  { label: 'Compare', href: '/compare' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'About', href: '/about' },
-  { label: 'Support', href: '/support' },
-];
 
 const cx = (...a) => a.filter(Boolean).join(' ');
 const isInternal = (href) => typeof href === 'string' && href.startsWith('/') && !href.startsWith('//');
 
+// "{app}" at the start of a link in the page content is the app's address
+const resolveHref = (href) => (typeof href === 'string' ? href.replace(/^\{app\}/, APP_URL) : href);
+
 // A link that uses the router for site pages and a plain <a> otherwise
-export function SmartLink({ href, children, ...rest }) {
+export function SmartLink({ href: to, children, ...rest }) {
+  const href = resolveHref(to);
   if (isInternal(href) && !href.includes('#')) return <Link to={href} {...rest}>{children}</Link>;
   return <a href={href} {...rest}>{children}</a>;
 }
@@ -151,6 +103,16 @@ export function CTA({ href = '#', variant = 'primary', size = 'lg', icon, childr
   );
 }
 
+// Buttons from the page content, { label, href }: an empty label hides the button
+export function CtaLink({ link, ...rest }) {
+  return link?.label ? <CTA href={link.href} {...rest}>{link.label}</CTA> : null;
+}
+export function ArrowLink({ link }) {
+  return link?.label ? (
+    <SmartLink className="km-hb-link" href={link.href}>{link.label} <Icon name="arrow" size={16} stroke={2} /></SmartLink>
+  ) : null;
+}
+
 export function PinNumber({ n, resolved, size = 28 }) {
   return (
     <span className={cx('km-pinnum', resolved && 'ok')} style={{ width: size, height: size }}>
@@ -182,8 +144,8 @@ export function Hero({ eyebrow, title, lead, primary, secondary, note, visual })
           <h1 className="km-h1">{title}</h1>
           <p className="km-lead">{lead}</p>
           <div className="km-actions">
-            {primary ? <CTA href={primary.href} icon={primary.icon}>{primary.label}</CTA> : null}
-            {secondary ? <CTA href={secondary.href} variant="secondary">{secondary.label}</CTA> : null}
+            <CtaLink link={primary} icon={primary?.icon} />
+            <CtaLink link={secondary} variant="secondary" />
           </div>
           {note ? <p className="km-note"><TrialText text={note} /></p> : null}
         </div>
@@ -193,15 +155,16 @@ export function Hero({ eyebrow, title, lead, primary, secondary, note, visual })
   );
 }
 
-export function CTABand({ title, text, primary = TRIAL, secondary }) {
+export function CTABand({ visible = true, title, text, primary = TRIAL, secondary }) {
+  if (!visible) return null;
   return (
     <section className="km-sec dark km-cta">
       <Container narrow>
         <h2 className="km-h2">{title}</h2>
         {text ? <p className="km-lead"><TrialText text={text} /></p> : null}
         <div className="km-actions center">
-          {primary ? <CTA href={primary.href}>{primary.label}</CTA> : null}
-          {secondary ? <SmartLink className="kc-btn lg km-on-dark" href={secondary.href}>{secondary.label}</SmartLink> : null}
+          <CtaLink link={primary} />
+          {secondary?.label ? <SmartLink className="kc-btn lg km-on-dark" href={secondary.href}>{secondary.label}</SmartLink> : null}
         </div>
       </Container>
     </section>
@@ -209,13 +172,14 @@ export function CTABand({ title, text, primary = TRIAL, secondary }) {
 }
 
 // items: { icon, title, text }
-export function FeatureGrid({ id, eyebrow, title, lead, items, cols = 3, tone = 'light', children }) {
+export function FeatureGrid({ id, visible = true, eyebrow, title, lead, items, cols = 3, tone = 'light', children }) {
+  if (!visible) return null;
   return (
     <Section id={id} tone={tone}>
       {title ? <SectionHeader eyebrow={eyebrow} title={title} lead={lead} /> : null}
       <div className={`km-grid c${cols}`}>
-        {items.map((f) => (
-          <article key={f.title} className="km-feat">
+        {items.map((f, i) => (
+          <article key={i} className="km-feat">
             <span className="km-ico"><Icon name={f.icon} size={20} /></span>
             <h3 className="km-h3">{f.title}</h3>
             <p>{f.text}</p>
@@ -255,8 +219,8 @@ export function FeatureSplit({
           <p className="km-lead">{text}</p>
           {points.length ? (
             <ul className="km-points modern">
-              {points.map((p) => (
-                <li key={p}>
+              {points.map((p, i) => (
+                <li key={i}>
                   <span className="km-pt-box">
                     <Icon name="check" size={14} stroke={2.8} />
                   </span>
@@ -279,18 +243,54 @@ export function FeatureSplit({
   );
 }
 
+// A FeatureSplit from the page content: text, buttons, screenshot and the small
+// card on it (green for a check mark, brand blue for any other icon)
+export function ContentSplit({ c, ...rest }) {
+  if (!c.visible) return null;
+  const done = c.card.icon === 'check';
+  return (
+    <FeatureSplit
+      {...rest}
+      pill={c.pill}
+      glow
+      title={c.title}
+      text={c.text}
+      points={c.points}
+      actions={
+        <>
+          <CtaLink link={c.primary} icon="arrow" />
+          <ArrowLink link={c.secondary} />
+        </>
+      }
+      float={c.card.title ? (
+        <>
+          <span className="km-split-widget-badge" style={done ? undefined : { background: 'var(--brand-600)', boxShadow: '0 2px 8px rgba(0,61,255,0.3)' }}>
+            <Icon name={c.card.icon} size={16} stroke={done ? 3 : 2.4} />
+          </span>
+          <div className="km-split-widget-text">
+            <b>{c.card.title}</b>
+            <small>{c.card.text}</small>
+          </div>
+        </>
+      ) : null}
+      visual={<Shot {...c.image} />}
+    />
+  );
+}
+
 export function ModernSplitBanner(props) {
   return <FeatureSplit pill glow {...props} />;
 }
 
 // Numbers are comment pins, the product's own motif
-export function StepList({ id, eyebrow, title, lead, steps, tone = 'muted', center = true }) {
+export function StepList({ id, visible = true, eyebrow, title, lead, items: steps, tone = 'muted', center = true }) {
+  if (!visible) return null;
   return (
     <Section id={id} tone={tone}>
       <SectionHeader eyebrow={eyebrow} title={title} lead={lead} />
       <ol className={`km-steps c${steps.length}${center ? ' center' : ''}`}>
         {steps.map((s, i) => (
-          <li key={s.title}>
+          <li key={i}>
             <PinNumber n={i + 1} size={36} />
             <h3 className="km-h3">{s.title}</h3>
             <p>{s.text}</p>
@@ -321,13 +321,14 @@ export function StatusFlow({ eyebrow, title, lead, states, tone = 'light' }) {
 }
 
 // Providers with their real marks (providerLogos.js); a Tile initial for any other name
-export function IntegrationGrid({ id, eyebrow, title, lead, items, tone = 'muted' }) {
+export function IntegrationGrid({ id, visible = true, eyebrow, title, lead, items, tone = 'muted' }) {
+  if (!visible) return null;
   return (
     <Section id={id} tone={tone}>
       <SectionHeader eyebrow={eyebrow} title={title} lead={lead} />
       <div className="km-grid c4">
-        {items.map((p) => (
-          <article key={p.name} className="km-feat km-prov">
+        {items.map((p, i) => (
+          <article key={i} className="km-feat km-prov">
             {PROVIDER_LOGOS[p.name] ? <ProviderLogo name={p.name} size={40} /> : <Tile name={p.name} tone={p.tone} size={40} />}
             <h3 className="km-h3">{p.name}</h3>
             <p>{p.text}</p>
@@ -354,9 +355,9 @@ export function PricingCards({ plans }) {
           ) : null}
           <p className="km-plan-tag">{p.tagline}</p>
           <ul className="km-points">
-            {p.features.map((f) => <li key={f}><Icon name="check" size={16} stroke={2.4} />{f}</li>)}
+            {p.features.map((f, i) => <li key={i}><Icon name="check" size={16} stroke={2.4} />{f}</li>)}
           </ul>
-          <CTA href={p.cta.href} variant={p.featured ? 'primary' : 'secondary'}>{p.cta.label}</CTA>
+          <CtaLink link={p.cta} variant={p.featured ? 'primary' : 'secondary'} />
         </article>
       ))}
     </div>
@@ -372,7 +373,7 @@ export function FAQ({ id, title = 'Questions', lead, items, tone = 'muted', chil
       <SectionHeader title={title} lead={lead} />
       <div className="km-faq">
         {items.map((q, i) => (
-          <div key={q.q} className={cx('km-q', open === i && 'on')}>
+          <div key={i} className={cx('km-q', open === i && 'on')}>
             <h3>
               <button type="button" aria-expanded={open === i} aria-controls={`${base}-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>
                 {q.q}
@@ -405,6 +406,7 @@ function useCloseOn(ref, open, close) {
 
 // Sticky 64px header: logo, Product menu, the site's pages, Log in, Start free trial
 export function SiteNav() {
+  const { nav } = usePageContent('site', siteDefaults);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [menu, setMenu] = useState(false);
@@ -435,7 +437,7 @@ export function SiteNav() {
     return () => document.removeEventListener('keydown', onKey);
   }, [mobile]);
 
-  const productCurrent = PRODUCT_LINKS.find((l) => pathname === l.href);
+  const productCurrent = nav.products.find((l) => pathname === l.href);
   const isOn = (href) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
@@ -458,25 +460,29 @@ export function SiteNav() {
                 aria-expanded={menu}
                 onClick={() => setMenu(!menu)}
               >
-                Product <Icon name="down" size={14} />
+                {nav.productLabel} <Icon name="down" size={14} />
               </button>
               {menu ? (
                 <div className="km-dd">
-                  <div className="km-mega-menu" role="menu" aria-label="Product">
-                    {PRODUCT_LINKS.map((l) => (
+                  <div className="km-mega-menu" role="menu" aria-label={nav.productLabel}>
+                    {nav.products.map((l, i) => (
                       <button
-                        key={l.href}
+                        key={i}
                         type="button"
                         role="menuitem"
                         className={cx('km-mega-item', productCurrent?.href === l.href && 'on')}
-                        onClick={() => { setMenu(false); navigate(l.href); }}
+                        onClick={() => {
+                          setMenu(false);
+                          if (isInternal(l.href)) navigate(l.href);
+                          else window.location.assign(resolveHref(l.href));
+                        }}
                       >
-                        <span className={`km-mega-ico ${l.tone || 'blue'}`}>
+                        <span className={`km-mega-ico ${l.menuTone || 'blue'}`}>
                           <Icon name={l.icon} size={20} stroke={2} />
                         </span>
                         <div className="km-mega-content">
                           <span className="km-mega-title">{l.label}</span>
-                          <span className="km-mega-desc">{l.desc}</span>
+                          <span className="km-mega-desc">{l.text}</span>
                         </div>
                       </button>
                     ))}
@@ -484,23 +490,22 @@ export function SiteNav() {
                 </div>
               ) : null}
             </span>
-            {NAV_LINKS.map((l) => (
-              <Link key={l.href} to={l.href} className={cx('km-link', isOn(l.href) && 'on')} aria-current={isOn(l.href) ? 'page' : undefined}>{l.label}</Link>
+            {nav.links.map((l, i) => (
+              <SmartLink key={i} href={l.href} className={cx('km-link', isOn(l.href) && 'on')} aria-current={isOn(l.href) ? 'page' : undefined}>{l.label}</SmartLink>
             ))}
           </nav>
           <span className="sp" />
-          <a className="km-link km-hide-sm" href={LOGIN_HREF}>Log in</a>
-          <span className="km-hide-sm"><CTA href={TRIAL.href} size="">{TRIAL.label}</CTA></span>
+          {nav.login.label ? <SmartLink className="km-link km-hide-sm" href={nav.login.href}>{nav.login.label}</SmartLink> : null}
+          <span className="km-hide-sm"><CtaLink link={nav.primary} size="" /></span>
           <button type="button" className="kc-icb km-show-sm" aria-label={mobile ? 'Close menu' : 'Open menu'} aria-expanded={mobile} onClick={() => setMobile(!mobile)}>
             <Icon name={mobile ? 'x' : 'menu'} />
           </button>
         </Container>
         {mobile ? (
           <div className="km-mobile">
-            {PRODUCT_LINKS.map((l) => <Link key={l.href} to={l.href} className={cx('km-link', isOn(l.href) && 'on')}>{l.label}</Link>)}
-            {NAV_LINKS.map((l) => <Link key={l.href} to={l.href} className={cx('km-link', isOn(l.href) && 'on')}>{l.label}</Link>)}
-            <a href={LOGIN_HREF} className="km-link">Log in</a>
-            <CTA href={TRIAL.href}>{TRIAL.label}</CTA>
+            {[...nav.products, ...nav.links].map((l, i) => <SmartLink key={i} href={l.href} className={cx('km-link', isOn(l.href) && 'on')}>{l.label}</SmartLink>)}
+            {nav.login.label ? <SmartLink href={nav.login.href} className="km-link">{nav.login.label}</SmartLink> : null}
+            <CtaLink link={nav.primary} />
           </div>
         ) : null}
       </header>
@@ -508,33 +513,31 @@ export function SiteNav() {
   );
 }
 
-// Kommently's social profiles, shown as icons in the footer (an empty href
-// hides that icon; Email is always shown).
-// TODO: placeholders: replace each href with Kommently's own profile URL.
-export const SOCIAL_LINKS = [
-  { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-  { key: 'x', label: 'X', href: 'https://x.com/' },
-  { key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/' },
-];
-const CONTACT_EMAIL = 'hello@kommently.app';
+// Social profiles as icons (an empty link hides its icon) and the contact email.
+// The defaults in content/pages/site.json are placeholders: set the real
+// profile links in the admin panel (Landing pages → Header and footer).
+const SOCIAL = [['linkedin', 'LinkedIn'], ['x', 'X'], ['facebook', 'Facebook']];
 
-function SocialLinks() {
+function SocialLinks({ social, email }) {
   return (
     <div className="km-foot-social" aria-label="Kommently elsewhere">
-      {SOCIAL_LINKS.filter((s) => s.href).map((s) => (
-        <a key={s.key} href={s.href} className={`km-social-${s.key}`} target="_blank" rel="noopener noreferrer" aria-label={`Kommently on ${s.label}`} title={s.label}>
-          <BrandIcon name={s.key} />
+      {SOCIAL.filter(([key]) => social[key]).map(([key, label]) => (
+        <a key={key} href={social[key]} className={`km-social-${key}`} target="_blank" rel="noopener noreferrer" aria-label={`Kommently on ${label}`} title={label}>
+          <BrandIcon name={key} />
         </a>
       ))}
-      <a href={`mailto:${CONTACT_EMAIL}`} className="km-social-email" aria-label={`Email ${CONTACT_EMAIL}`} title="Email">
-        <Icon name="mail" size={16} stroke={1.8} />
-      </a>
+      {email ? (
+        <a href={`mailto:${email}`} className="km-social-email" aria-label={`Email ${email}`} title="Email">
+          <Icon name="mail" size={16} stroke={1.8} />
+        </a>
+      ) : null}
     </div>
   );
 }
 
-// Logo, promise and social links, Product, Company and Account columns; legal links in the bottom row
+// Logo, promise and social links, three link columns; legal links in the bottom row
 export function SiteFooter() {
+  const { footer } = usePageContent('site', siteDefaults);
   const year = new Date().getFullYear();
   return (
     <footer className="km-foot">
@@ -542,36 +545,21 @@ export function SiteFooter() {
         <div className="km-foot-g c4">
           <div>
             <Logo size={28} wordmark />
-            <p>Point at the page. Say what to change.</p>
-            <SocialLinks />
+            <p>{footer.tagline}</p>
+            <SocialLinks social={footer.social} email={footer.email} />
           </div>
-          <nav aria-label="Product">
-            <h4>Product</h4>
-            {PRODUCT_LINKS.map((l) => <Link key={l.href} to={l.href}>{l.label}</Link>)}
-            <Link to="/pricing">Pricing</Link>
-          </nav>
-          <nav aria-label="Company">
-            <h4>Company</h4>
-            <Link to="/use-cases">Use cases</Link>
-            <Link to="/about">About</Link>
-            <Link to="/blog">Blog</Link>
-            <Link to="/compare">Compare</Link>
-            <Link to="/support">Support</Link>
-            <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>
-          </nav>
-          <nav aria-label="Account">
-            <h4>Account</h4>
-            <a href={LOGIN_HREF}>Log in</a>
-            <a href={TRIAL.href}>{TRIAL.label}</a>
-          </nav>
+          {footer.columns.map((column, i) => (
+            <nav key={i} aria-label={column.title}>
+              <h4>{column.title}</h4>
+              {column.links.map((l, j) => <SmartLink key={j} href={l.href}>{l.label}</SmartLink>)}
+            </nav>
+          ))}
         </div>
         <div className="km-foot-b">
-          <span>&copy; {year} Kommently</span>
+          <span>&copy; {year} {footer.copyright}</span>
           <nav className="km-foot-legal" aria-label="Legal">
-            <Link to="/privacy">Privacy policy</Link>
-            <Link to="/cookie-policy">Cookie policy</Link>
-            <Link to="/terms">Terms of service</Link>
-            <button type="button" onClick={openCookieSettings}>Cookie settings</button>
+            {footer.legal.map((l, i) => <SmartLink key={i} href={l.href}>{l.label}</SmartLink>)}
+            <button type="button" onClick={openCookieSettings}>{footer.cookieSettings}</button>
           </nav>
         </div>
       </Container>

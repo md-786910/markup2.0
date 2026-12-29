@@ -1,0 +1,156 @@
+{
+  "hero": {
+    "eyebrow": "Pricing",
+    "title": "Simple pricing that grows with your reviews",
+    "lead": "Every new account starts with a 30-day Pro trial. No credit card, no setup fee, cancel any time.",
+    "note": "30-day free trial with all Pro features. No credit card."
+  },
+  "plans": {
+    "badge": "Most popular",
+    "free": {
+      "tagline": "For trying the basics with a small team.",
+      "button": {
+        "label": "Get started free",
+        "href": "{app}/onboarding"
+      }
+    },
+    "starter": {
+      "tagline": "For small teams moving review out of email and screenshots.",
+      "button": {
+        "label": "Start free trial",
+        "href": "{app}/onboarding"
+      }
+    },
+    "pro": {
+      "tagline": "For agencies and product teams reviewing every week.",
+      "button": {
+        "label": "Start free trial",
+        "href": "{app}/onboarding"
+      }
+    },
+    "enterprise": {
+      "tagline": "For organizations that need custom limits, terms, and onboarding.",
+      "button": {
+        "label": "Contact sales",
+        "href": "mailto:hello@kommently.app"
+      }
+    }
+  },
+  "tiers": {
+    "visible": true,
+    "eyebrow": "Compare",
+    "title": "See what changes by tier",
+    "lead": "Every plan reviews websites, PDFs and images. Higher tiers add scale, client links, integrations and history.",
+    "featureColumn": "Feature",
+    "labels": {
+      "review": "Websites, PDFs and images on desktop, tablet and mobile",
+      "projects": "Projects",
+      "workspaces": "Workspaces (one per client)",
+      "members": "Team members",
+      "guests": "Guests",
+      "storage": "Storage",
+      "reviewLinks": "Client review links",
+      "integrations": "Slack, Jira, Discord and Teams",
+      "activityLog": "Activity log",
+      "versionHistory": "Version history"
+    }
+  },
+  "market": {
+    "visible": true,
+    "eyebrow": "How we compare",
+    "title": "Clear pricing, side by side",
+    "lead": "Published prices of popular visual feedback tools, monthly billing.",
+    "labels": {
+      "from": "Paid plans from",
+      "includes": "What that includes",
+      "model": "Pricing model",
+      "free": "Free plan",
+      "trial": "Free trial",
+      "team10": "A team of 10, per month"
+    },
+    "ourModel": "Flat per plan",
+    "tools": [
+      {
+        "name": "MarkUp.io",
+        "href": "https://www.markup.io/pricing",
+        "from": "$79/mo",
+        "includes": "Pro: unlimited users, 50 MarkUps, 1 workspace",
+        "model": "Flat per plan",
+        "free": "No",
+        "trial": "14 days",
+        "team10": "$79"
+      },
+      {
+        "name": "BugHerd",
+        "href": "https://bugherd.com/pricing",
+        "from": "$50/mo",
+        "includes": "Standard: 5 members, unlimited guests",
+        "model": "Flat, by member count",
+        "free": "No",
+        "trial": "Yes",
+        "team10": "$80"
+      },
+      {
+        "name": "Pastel",
+        "href": "https://usepastel.com/plans",
+        "from": "$35/mo",
+        "includes": "Pro: 2 users, 3 canvases",
+        "model": "Flat, plus extra users",
+        "free": "1 user, 1 active canvas",
+        "trial": "14 days, no card",
+        "team10": "$239"
+      },
+      {
+        "name": "ruttl",
+        "href": "https://www.ruttl.com/pricing",
+        "from": "$18/user/mo",
+        "includes": "Pro: unlimited projects",
+        "model": "Per user",
+        "free": "1 project, 10 comments",
+        "trial": "—",
+        "team10": "$180"
+      }
+    ],
+    "sourcesNote": "Prices from each vendor’s pricing page, checked in October 2026:",
+    "note": "A team of 10 is the cheapest published plan that includes 10 members (BugHerd Studio, Pastel Team with 5 extra users, ruttl 10 × Pro). Features and limits differ between tools, so compare the plans that fit how you work. All product names are trademarks of their owners."
+  },
+  "faq": {
+    "title": "Before you choose",
+    "items": [
+      {
+        "question": "Can I try Kommently for free before paying?",
+        "answer": "Yes. Every new account starts with a 30-day free trial with all Pro features, and no credit card is required. We email you before the trial ends so you can choose a plan."
+      },
+      {
+        "question": "Do client reviewers count as members?",
+        "answer": "No. Guests have their own allowance (2 on Free, 10 on Starter, 50 on Pro) and anyone with a review link can view a project without an account."
+      },
+      {
+        "question": "What happens if we outgrow our plan?",
+        "answer": "Upgrade any time from Settings → Billing when you need more projects, guests, or storage. Enterprise covers custom limits, terms, and onboarding."
+      },
+      {
+        "question": "Can we cancel monthly plans?",
+        "answer": "Yes. Cancel any time from Settings → Billing. You keep your plan until the end of the period you already paid for, and you are not charged again."
+      }
+    ],
+    "more": "Anything else?",
+    "moreLink": {
+      "label": "Ask us",
+      "href": "/support"
+    }
+  },
+  "cta": {
+    "visible": true,
+    "title": "Your next review round starts with a link",
+    "text": "Paste a URL, invite your team or client, and resolve every comment where the work lives.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "Contact support",
+      "href": "/support"
+    }
+  }
+}

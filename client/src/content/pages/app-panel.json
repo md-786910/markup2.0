@@ -1,0 +1,10 @@
+{
+  "panel": {
+    "image": {
+      "src": "/images/product/app-sign-in.svg"
+    },
+    "title": "Point at the page. Say what to change.",
+    "text": "Pins on live websites and PDFs, a thread on each one, and a clear status for every project.",
+    "copyright": "Kommently"
+  }
+}

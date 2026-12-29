@@ -17,7 +17,7 @@ import DataTable from '../components/common/DataTable';
 import Modal from '../components/common/Modal';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import StatCard from '../components/common/StatCard';
-import { Avatar, Button, Card, DefinitionList, Field, Tabs, UsageBar, inputClass } from '../components/common/ui';
+import { Avatar, BackLink, Button, Card, DefinitionList, EmptyState, Field, Notice, StatGroup, Tabs, UsageBar, inputClass } from '../components/common/ui';
 import { InvoiceStatusBadge, PlanBadge, Pill, RoleBadge, StatusBadge, HealthBadge } from '../components/common/StatusBadge';
 import { formatDate, formatDateTime, formatLocation, formatMoney, formatUsd, relativeDays, timeAgo } from '../utils/formatters';
 import { PLAN_LABELS } from '../config/plans';
@@ -134,7 +134,7 @@ function ExtendTrialDialog({ org, isAgent, onClose, onDone }) {
   return (
     <Modal isOpen onClose={onClose} title={title} maxWidth="max-w-md">
       <div className="space-y-4">
-        <div className="rounded-xl border border-gray-200 bg-gray-50 p-3.5 text-body-sm text-gray-700">
+        <div className="rounded-lg bg-gray-50 p-3.5 text-body-sm text-gray-700">
           <div className="flex items-center justify-between gap-3">
             <span className="text-gray-500">Organization</span>
             <span className="truncate font-medium text-gray-900">{org.name}</span>
@@ -162,16 +162,16 @@ function ExtendTrialDialog({ org, isAgent, onClose, onDone }) {
         {maxDays > 0 && (
         <div>
           <span className="mb-2 block text-label text-gray-700">Add days</span>
-          <div className="grid grid-cols-6 gap-1.5">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
             {presets.map((p) => (
               <button
                 key={p}
                 type="button"
                 onClick={() => setSelectedPreset(p)}
-                className={`py-2 px-1 text-center text-caption font-semibold rounded-lg border transition-all ${
+                className={`rounded-lg border px-1 py-2.5 text-center text-label transition-colors ${
                   selectedPreset === p
-                    ? 'bg-blue-50 border-blue-600 text-blue-700 shadow-sm'
-                    : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                    ? 'border-blue-600 bg-blue-50 text-blue-700'
+                    : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
                 }`}
               >
                 +{p}d
@@ -180,10 +180,10 @@ function ExtendTrialDialog({ org, isAgent, onClose, onDone }) {
             <button
               type="button"
               onClick={() => setSelectedPreset('custom')}
-              className={`py-2 px-1 text-center text-caption font-semibold rounded-lg border transition-all ${
+              className={`rounded-lg border px-1 py-2.5 text-center text-label transition-colors ${
                 selectedPreset === 'custom'
-                  ? 'bg-blue-50 border-blue-600 text-blue-700 shadow-sm'
-                  : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                  ? 'border-blue-600 bg-blue-50 text-blue-700'
+                  : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
               }`}
             >
               Custom
@@ -209,7 +209,7 @@ function ExtendTrialDialog({ org, isAgent, onClose, onDone }) {
 
         {/* Calculation Result */}
         {isValidDays ? (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-body-sm text-emerald-900">
+          <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3.5 text-body-sm text-emerald-900">
             <div className="flex items-center justify-between gap-3">
               <span>Days added</span>
               <span className="font-medium">+{effectiveDays} {effectiveDays === 1 ? 'day' : 'days'}</span>
@@ -221,7 +221,7 @@ function ExtendTrialDialog({ org, isAgent, onClose, onDone }) {
             <p className="mt-1.5 text-caption text-emerald-700">Trial reminder emails restart for the new date, and a trial lock is lifted.</p>
           </div>
         ) : maxDays > 0 ? (
-          <p className="rounded-xl border border-gray-200 bg-gray-50 p-3 text-center text-caption text-gray-500">
+          <p className="rounded-lg bg-gray-50 p-3 text-center text-body-sm text-gray-500">
             Pick how many days to add.
           </p>
         ) : null}
@@ -471,10 +471,10 @@ function OverviewTab({ data, onOpenNotes }) {
   const pinned = notes.filter((n) => n.pinned);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
-      <div className="space-y-6 lg:col-span-2">
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
+      <div className="min-w-0 space-y-6">
         <Card title="Usage" description={`Against the ${PLAN_LABELS[org.plan]} plan${Object.keys(overrides).length ? ' with custom limits' : ''}`}>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
             <UsageBar label="Projects" used={usage.projects} limit={limits.maxProjects} />
             <UsageBar label="Workspaces" used={usage.workspaces} limit={limits.maxWorkspaces} />
             <UsageBar label="Members" used={usage.members} limit={limits.maxMembers} />
@@ -491,7 +491,7 @@ function OverviewTab({ data, onOpenNotes }) {
         </Card>
 
         <Card title="Health and engagement" description="Health score from 7 signals, and how the team uses the app">
-          <div className="mb-4 rounded-lg border border-gray-100 bg-gray-50 p-4">
+          <div className="mb-5 rounded-lg bg-gray-50 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="text-caption text-gray-500">Health score</span>
@@ -501,13 +501,13 @@ function OverviewTab({ data, onOpenNotes }) {
                 </div>
               </div>
               {data.health?.computedAt && (
-                <span className="text-caption text-gray-400">Calculated {timeAgo(data.health.computedAt)}</span>
+                <span className="text-caption text-gray-500">Calculated {timeAgo(data.health.computedAt)}</span>
               )}
             </div>
             {data.health?.reasons?.length > 0 && (
-              <div className="mt-3 border-t border-gray-200 pt-2">
+              <div className="mt-3 border-t border-gray-200 pt-3">
                 <span className="text-caption font-medium text-gray-500">What lowers the score</span>
-                <ul className="mt-1 list-disc pl-5 text-caption text-red-600 space-y-0.5">
+                <ul className="mt-1.5 list-disc space-y-1 pl-5 text-body-sm text-gray-700 marker:text-red-500">
                   {data.health.reasons.map((r, i) => (
                     <li key={i}>{r}</li>
                   ))}
@@ -542,15 +542,15 @@ function OverviewTab({ data, onOpenNotes }) {
             {data.posthog.available ? (
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                  <div className="rounded-lg border border-gray-100 bg-gray-50 p-3">
+                  <div className="rounded-lg bg-gray-50 p-3.5">
                     <p className="text-caption text-gray-500">Active users (30d)</p>
                     <p className="mt-1 text-h4 font-semibold text-gray-900">{data.posthog.activeUsers30d || 0}</p>
                   </div>
-                  <div className="rounded-lg border border-gray-100 bg-gray-50 p-3">
+                  <div className="rounded-lg bg-gray-50 p-3.5">
                     <p className="text-caption text-gray-500">Total sessions (30d)</p>
                     <p className="mt-1 text-h4 font-semibold text-gray-900">{data.posthog.sessions || 0}</p>
                   </div>
-                  <div className="rounded-lg border border-gray-100 bg-gray-50 p-3">
+                  <div className="rounded-lg bg-gray-50 p-3.5">
                     <p className="text-caption text-gray-500">Time in app (30d)</p>
                     <p className="mt-1 text-h4 font-semibold text-gray-900">
                       {data.posthog.timeInAppMinutes30d == null
@@ -563,7 +563,7 @@ function OverviewTab({ data, onOpenNotes }) {
                 {data.posthog.topEvents?.length > 0 && (
                   <div>
                     <p className="text-caption font-medium text-gray-500">Most used actions</p>
-                    <div className="mt-2 divide-y divide-gray-100 rounded-lg border border-gray-100">
+                    <div className="mt-2 divide-y divide-gray-100 rounded-lg border border-gray-200">
                       {data.posthog.topEvents.map((evt, idx) => (
                         <div key={idx} className="flex items-center justify-between px-3 py-2 text-caption">
                           <span className="font-medium text-gray-700">{evt.event}</span>
@@ -575,14 +575,14 @@ function OverviewTab({ data, onOpenNotes }) {
                 )}
               </div>
             ) : (
-              <div className="rounded-lg border border-gray-100 bg-gray-50 p-4 text-center">
-                <p className="text-caption text-gray-500">
+              <div className="rounded-lg bg-gray-50 p-5 text-center">
+                <p className="text-body-sm font-medium text-gray-700">
                   {data.posthog.reason === 'unconfigured'
                     ? 'PostHog is not connected.'
                     : 'PostHog did not answer. Try again in a few minutes.'}
                 </p>
                 {data.posthog.reason === 'unconfigured' && (
-                  <p className="mt-1 text-caption text-gray-400">Set POSTHOG_PERSONAL_API_KEY and POSTHOG_PROJECT_ID on the server to see sessions, time in the app and the most used actions.</p>
+                  <p className="mx-auto mt-1 text-caption text-gray-500">Set POSTHOG_PERSONAL_API_KEY and POSTHOG_PROJECT_ID on the server to see sessions, time in the app and the most used actions.</p>
                 )}
               </div>
             )}
@@ -590,7 +590,7 @@ function OverviewTab({ data, onOpenNotes }) {
         )}
       </div>
 
-      <div className="space-y-6">
+      <div className="min-w-0 space-y-6">
         <Card title="Account">
           <DefinitionList
             items={[
@@ -617,7 +617,7 @@ function OverviewTab({ data, onOpenNotes }) {
           ) : (
             <ul className="space-y-3">
               {pinned.map((n) => (
-                <li key={n._id} className="whitespace-pre-wrap rounded-lg bg-amber-50/60 px-3 py-2 text-body-sm text-gray-800">{n.body}</li>
+                <li key={n._id} className="whitespace-pre-wrap rounded-lg bg-amber-50 px-3 py-2.5 text-body-sm text-gray-800">{n.body}</li>
               ))}
             </ul>
           )}
@@ -754,7 +754,7 @@ function BillingTab({ data, onRefund, onOpenDeal, busy }) {
   ];
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
+      <StatGroup className="sm:grid-cols-3">
         <StatCard label="Subscription" value={sub.status && sub.status !== 'none' ? sub.status[0].toUpperCase() + sub.status.slice(1) : 'None'} hint={sub.cancelAtPeriodEnd ? 'Cancels at the end of the period' : sub.currentPeriodEnd ? `Renews ${formatDate(sub.currentPeriodEnd)}` : undefined} tone={sub.cancelAtPeriodEnd ? 'warn' : 'default'} />
         <StatCard label="Monthly revenue" value={data.mrr ? formatUsd(data.mrr) : '—'} hint={org.deal?.price != null ? 'Custom deal active' : "At the plan's list price"} />
         <StatCard
@@ -763,7 +763,7 @@ function BillingTab({ data, onRefund, onOpenDeal, busy }) {
             .map(([cur, amt]) => formatMoney(amt, cur)).join(' + ') || '—'}
           hint={`${data.invoices.filter((i) => i.status === 'paid').length} paid invoices`}
         />
-      </div>
+      </StatGroup>
 
       <Card
         title="Custom deal"
@@ -782,13 +782,13 @@ function BillingTab({ data, onRefund, onOpenDeal, busy }) {
               </span>
               <span className="text-gray-500">/ month</span>
               {org.deal.until && (
-                <span className="ml-2 rounded-full bg-blue-50 px-2.5 py-0.5 text-caption font-medium text-blue-700">
+                <span className="ml-1"><Pill tone="blue">
                   Valid until {formatDate(org.deal.until)} ({relativeDays(org.deal.until)})
-                </span>
+                </Pill></span>
               )}
             </div>
             {org.deal.note && (
-              <p className="text-caption text-gray-600 bg-gray-50 p-2.5 rounded-lg border border-gray-100">
+              <p className="rounded-lg bg-gray-50 px-3 py-2.5 text-body-sm text-gray-600">
                 {org.deal.note}
               </p>
             )}
@@ -816,15 +816,15 @@ function SupportTab({ orgId }) {
       .catch(() => setTickets([]));
   }, [orgId]);
   if (!tickets) return <Card><p className="py-6 text-center text-body-sm text-gray-400">Loading…</p></Card>;
-  if (!tickets.length) return <Card><p className="py-6 text-center text-body-sm text-gray-500">No support requests from this organization.</p></Card>;
+  if (!tickets.length) return <Card padded={false}><EmptyState title="No support requests from this organization." /></Card>;
   return (
     <Card padded={false}>
       <ul className="divide-y divide-gray-100">
         {tickets.map((t) => (
           <li key={t._id}>
-            <Link to={`/support/${t._id}`} className="flex items-center gap-3 px-5 py-3 hover:bg-gray-50">
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-body-sm font-medium text-gray-900">{t.subject}</span>
+            <Link to={`/support/${t._id}`} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-5 py-3.5 transition-colors hover:bg-gray-50">
+              <span className="w-full min-w-0 sm:w-auto sm:flex-1">
+                <span className="block text-body-sm font-medium text-gray-900 sm:truncate">{t.subject}</span>
                 <span className="block text-caption text-gray-500">#{t.number} · {t.requester?.name || '—'} · {timeAgo(t.createdAt)}</span>
               </span>
               <PriorityPill priority={t.priority} />
@@ -838,7 +838,7 @@ function SupportTab({ orgId }) {
 }
 
 function ActivityTab({ data }) {
-  if (!data.activity.length) return <Card><p className="py-6 text-center text-body-sm text-gray-500">No activity yet.</p></Card>;
+  if (!data.activity.length) return <Card padded={false}><EmptyState title="No activity yet." /></Card>;
   return (
     <Card padded={false}>
       <ol className="divide-y divide-gray-100">
@@ -855,7 +855,7 @@ function ActivityTab({ data }) {
                   {describeAction(a)}
                   {a.project?.name && <span className="text-gray-500"> in {a.project.name}</span>}
                 </p>
-                <p className="mt-0.5 text-caption text-gray-400" title={formatDateTime(a.createdAt)}>{timeAgo(a.createdAt)}</p>
+                <p className="mt-0.5 text-caption text-gray-500" title={formatDateTime(a.createdAt)}>{timeAgo(a.createdAt)}</p>
               </div>
             </li>
           );
@@ -932,8 +932,8 @@ function NotesTab({ data, onChange }) {
                     <Button size="sm" variant="ghost" onClick={() => remove(n)}>Delete</Button>
                   </div>
                 </div>
-                <p className="mt-1.5 text-caption text-gray-400">
-                  {n.pinned && <span className="mr-1.5 font-medium text-amber-600">Pinned ·</span>}
+                <p className="mt-2 text-caption text-gray-500">
+                  {n.pinned && <span className="mr-1.5 font-medium text-amber-700">Pinned ·</span>}
                   {n.author?.name || 'Admin'} · <span title={formatDateTime(n.createdAt)}>{timeAgo(n.createdAt)}</span>
                 </p>
               </li>
@@ -1045,18 +1045,13 @@ export default function OrganizationDetailPage() {
   return (
     <div className="animate-fade-in">
       <div className="mb-6">
-        <Link to="/organizations" className="mb-3 inline-flex items-center gap-1 text-body-sm text-gray-500 hover:text-gray-800">
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-          </svg>
-          Organizations
-        </Link>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex items-start gap-3.5 min-w-0">
+        <BackLink to="/organizations">Organizations</BackLink>
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+          <div className="flex min-w-0 items-start gap-4">
             <Avatar name={org.name} size="lg" square />
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-h3 font-semibold text-gray-900">{org.name}</h1>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="mr-1 break-words text-h3 font-semibold text-gray-900">{org.name}</h1>
                 <PlanBadge plan={org.plan} />
                 <StatusBadge status={data.status} trialEndsAt={org.trialEndsAt} />
                 <HealthBadge health={data.health} />
@@ -1087,12 +1082,12 @@ export default function OrganizationDetailPage() {
       </div>
 
       {org.isLocked && (
-        <div className="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-body-sm text-red-800">
+        <Notice tone="red">
           <span className="font-medium">Locked.</span> {org.lockedReason || 'No reason given.'}
-        </div>
+        </Notice>
       )}
 
-      <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <StatGroup className="mb-6 grid-cols-2 lg:grid-cols-4">
         {isAgent ? (
           <StatCard label="Plan" value={PLAN_LABELS[org.plan] || org.plan} hint={org.plan === 'trial' ? `Trial ends ${relativeDays(org.trialEndsAt)}` : undefined} tone={data.status === 'trial_ending' ? 'warn' : 'default'} />
         ) : (
@@ -1101,7 +1096,7 @@ export default function OrganizationDetailPage() {
         <StatCard label="Last active" value={timeAgo(engagement.lastActiveAt)} hint={`${engagement.activeMembers7d} of ${data.members.length} members active this week`} />
         <StatCard label="Pins, last 30 days" value={engagement.pins30d} hint={`${engagement.comments30d} comments`} />
         <StatCard label="Projects" value={data.usage.projects} hint={`${data.usage.workspaces} ${data.usage.workspaces === 1 ? 'workspace' : 'workspaces'}`} />
-      </div>
+      </StatGroup>
 
       <Tabs tabs={tabs} active={tab} onChange={setTab} />
 

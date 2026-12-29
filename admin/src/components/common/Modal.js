@@ -21,7 +21,7 @@ export default function Modal({ isOpen, onClose, title, children, size = 'sm', c
       if (e.key === 'Escape' && !e.defaultPrevented) onClose?.();
     };
     document.addEventListener('keydown', onKey);
-    if (!panelRef.current?.contains(document.activeElement)) panelRef.current?.focus();
+    if (!panelRef.current?.contains(document.activeElement)) panelRef.current?.focus({ preventScroll: true });
     return () => {
       document.removeEventListener('keydown', onKey);
       if (previous && typeof previous.focus === 'function') previous.focus();
@@ -31,8 +31,9 @@ export default function Modal({ isOpen, onClose, title, children, size = 'sm', c
   if (!isOpen) return null;
 
   return (
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/50 animate-fade-in">
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-fade-in"
+      className="flex min-h-full items-center justify-center px-4 py-6"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose?.(); }}
     >
       <div
@@ -41,27 +42,28 @@ export default function Modal({ isOpen, onClose, title, children, size = 'sm', c
         aria-modal="true"
         aria-labelledby={title ? titleId : labelledBy}
         tabIndex={-1}
-        className={`bg-white rounded-2xl shadow-xl w-full ${className || maxWidth || SIZE_CLASSES[size] || SIZE_CLASSES['2xl']} mx-4 outline-none animate-scale-in`}
+        className={`bg-white rounded-2xl shadow-xl w-full ${className || maxWidth || SIZE_CLASSES[size] || SIZE_CLASSES['2xl']} outline-none focus-visible:outline-none animate-scale-in`}
       >
         {title ? (
           <>
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+            <div className="flex items-center justify-between px-6 pb-3 pt-5">
               <h3 id={titleId} className="text-body-lg font-semibold text-gray-900">{title}</h3>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="p-1 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                className="-mr-1.5 p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
-            <div className="p-6">{children}</div>
+            <div className="px-6 pb-6">{children}</div>
           </>
         ) : children}
       </div>
+    </div>
     </div>
   );
 }

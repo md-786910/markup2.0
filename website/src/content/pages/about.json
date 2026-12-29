@@ -1,0 +1,123 @@
+{
+  "hero": {
+    "eyebrow": "About Kommently",
+    "title": "We make website feedback clear, fast and finished",
+    "lead": "Kommently is a visual feedback tool for agencies, product teams and everyone who reviews websites, PDFs and images with their clients.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "Talk to us",
+      "href": "#talk"
+    },
+    "before": {
+      "subject": "Re: Fwd: website changes (v3 final)",
+      "quote": "“The button near the top looks off on mobile, I think? Also the photo on the other page.”",
+      "questions": [
+        "Which button?",
+        "Which page?"
+      ]
+    },
+    "after": {
+      "url": "example.com/pricing",
+      "button": "Start now",
+      "comment": "Make the button say what happens next",
+      "device": "Mobile 375",
+      "screenshot": "Screenshot",
+      "assigned": "Assigned"
+    }
+  },
+  "story": {
+    "visible": true,
+    "eyebrow": "Why we built it",
+    "title": "Reviews shouldn’t live in screenshots and email threads",
+    "quote": "“By the third round nobody is sure which comment is still open, or which page it was about.”",
+    "paragraphs": [
+      "Anyone who has shipped a website knows the routine: a client sends a screenshot with a red circle, a teammate replies in a chat, someone else forwards an email with “a few small changes”. Every message is reasonable on its own. Together they become a pile that someone has to sort.",
+      "We built Kommently so the feedback stays on the work itself. Open the live site or the PDF, click the spot you mean and write your note. Everyone sees the same thread, with the context attached, and the comment is resolved when the fix is live.",
+      "Everything else follows from that: a workspace for every client, clear access for each person, view-only review links for clients, and the integrations your team already uses."
+    ]
+  },
+  "principles": {
+    "visible": true,
+    "eyebrow": "What we believe",
+    "title": "Four ideas behind every feature",
+    "items": [
+      {
+        "icon": "chat",
+        "title": "Feedback belongs on the work",
+        "text": "A comment means most when it sits on the exact spot it is about, with the page, the device size and a screenshot attached. No more \"the button near the top, on mobile, I think\"."
+      },
+      {
+        "icon": "zap",
+        "title": "Nothing to install",
+        "text": "Paste a link and start. No script on your site and no browser extension. The faster a review starts, the faster it ends."
+      },
+      {
+        "icon": "eye",
+        "title": "Clients always know where things stand",
+        "text": "Share a view-only review link, with an optional password and end date, so clients see every pin and its status without an account. Or invite them with the access level they need."
+      },
+      {
+        "icon": "shield",
+        "title": "Your work stays yours",
+        "text": "Access is explicit: workspaces, levels and password-protected links. You can export everything or delete your organization from settings at any time."
+      }
+    ]
+  },
+  "promises": {
+    "visible": true,
+    "eyebrow": "How we work with you",
+    "title": "Straightforward, from the first click to the invoice",
+    "text": "No sales call to get started and no surprises later.",
+    "items": [
+      {
+        "icon": "check",
+        "title": "Free to start",
+        "text": "A free plan and a 30-day Pro trial, no credit card."
+      },
+      {
+        "icon": "card",
+        "title": "Clear prices",
+        "text": "Prices on the website, monthly, cancel any time."
+      },
+      {
+        "icon": "lock",
+        "title": "No tracking by default",
+        "text": "No tracking cookies unless you allow them."
+      },
+      {
+        "icon": "mail",
+        "title": "Real people",
+        "text": "A person answers support, usually within one business day."
+      }
+    ]
+  },
+  "talk": {
+    "visible": true,
+    "eyebrow": "Talk to us",
+    "title": "Questions, product feedback or a partnership idea?",
+    "text": "We read every message and reply by email.",
+    "emailTitle": "Email us",
+    "email": "hello@kommently.app",
+    "form": {
+      "title": "Contact form",
+      "text": "On the support page",
+      "href": "/support#contact"
+    }
+  },
+  "cta": {
+    "visible": true,
+    "title": "Your next review round starts with a link",
+    "text": "Paste a URL, invite your team or client, and resolve every comment where the work lives.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "Compare plans",
+      "href": "/pricing"
+    }
+  }
+}

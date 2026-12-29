@@ -3,41 +3,21 @@ import Accordion from '../components/Accordion';
 import Select from '../components/Select';
 import { chatAvailable, openChat } from '../utils/supportChat';
 import { SiteLayout, Container, Icon } from '../components/site';
+import { usePageContent } from '../content/siteContent';
+import defaults from '../content/pages/support.json';
 
-// Short, accurate answers to the questions support gets most. The app's
-// Help & support panel shows the same list (client/src/components/support/supportFaq.js).
-const HELP_ITEMS = [
-  {
-    question: 'How do I invite a client to review?',
-    answer: 'Open the project and click Share to create a review link. Anyone with it can view the project and its pins without an account; you can add a password and an end date, or turn the link off. To let a client comment, invite them to the project or workspace with Can comment access.',
-  },
-  {
-    question: 'How do I control who can see a project?',
-    answer: 'Give each person Can manage, Can comment or Can view on a workspace, and it applies to every project in it. You can change it for a single project from its Members page. Owners and admins see everything, and guests can comment at most.',
-  },
-  {
-    question: 'Which files can I review?',
-    answer: 'Live websites (production, staging, or pages behind a login), and up to 10 PDFs or images per document project. Comments work the same way on all of them, on desktop, tablet and mobile sizes.',
-  },
-  {
-    question: 'Why doesn\u2019t a website load in Kommently?',
-    answer: 'Some sites use firewall or bot protection that blocks review tools. Kommently shows a message when that happens. You can still collect feedback by uploading screenshots or a PDF of the pages to a document project.',
-  },
-  {
-    question: 'How do I connect Slack, Jira, Discord or Teams?',
-    answer: 'Owners and admins can connect them from Integrations in the app, for the whole organization or one project, on the Starter plan and up. Slack, Discord and Teams use a channel webhook; Jira creates an issue for every new pin.',
-  },
-  {
-    question: 'How do I change my plan or get an invoice?',
-    answer: 'The organization owner can upgrade, downgrade or cancel in Settings → Billing, and find every invoice in Settings → Invoices. Cancelling keeps your plan until the end of the period you paid for.',
-  },
-];
-
+// Text: content/pages/support.json, editable in the admin panel. Its questions are
+// the ones support gets most; the app's Help & support panel has its own copy
+// (client/src/components/support/supportFaq.js). The form's topics are fixed: the
+// API knows only these (server/routes/support.routes.js).
+const TOPICS = ['Product support', 'Billing', 'Integrations', 'Security', 'Sales', 'Other'];
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
-const SUPPORT_EMAIL = 'hello@kommently.app';
-const EMPTY_FORM = { name: '', email: '', topic: 'Product support', message: '', website: '' };
+const EMPTY_FORM = { name: '', email: '', topic: TOPICS[0], message: '', website: '' };
 
 export default function SupportPage() {
+  const c = usePageContent('support', defaults);
+  const { chat, email, form: formOption } = c.options;
+  const labels = c.contact.form;
   const [form, setForm] = useState(EMPTY_FORM);
   const [status, setStatus] = useState({ state: 'idle', message: '' }); // idle | sending | sent | error
 
@@ -76,26 +56,26 @@ export default function SupportPage() {
   const contactOptions = [
     chatAvailable && {
       icon: 'chat',
-      title: 'Chat with us',
-      meta: 'Fastest during business hours',
-      copy: 'Ask a quick question and get an answer in the chat, or by email if we are away.',
-      label: 'Start a chat',
+      title: chat.title,
+      meta: chat.meta,
+      copy: chat.text,
+      label: chat.button,
       onClick: handleChat,
     },
     {
       icon: 'mail',
-      title: 'Email',
-      meta: SUPPORT_EMAIL,
-      copy: 'Best for billing, security and longer questions with screenshots.',
-      label: 'Write an email',
-      href: `mailto:${SUPPORT_EMAIL}`,
+      title: email.title,
+      meta: email.email,
+      copy: email.text,
+      label: email.button,
+      href: `mailto:${email.email}`,
     },
     {
       icon: 'edit',
-      title: 'Contact form',
-      meta: 'Reply by email',
-      copy: 'Tell us what you were trying to do and we reply by email.',
-      label: 'Open the form',
+      title: formOption.title,
+      meta: formOption.meta,
+      copy: formOption.text,
+      label: formOption.button,
       href: '#contact',
     },
   ].filter(Boolean);
@@ -105,9 +85,9 @@ export default function SupportPage() {
       <section className="km-co-hero center">
         <Container>
           <div className="km-co-hero-copy center">
-            <div className="km-hx-pill"><span className="km-hx-dot" />Support</div>
-            <h1 className="km-co-h1">How can we help?</h1>
-            <p className="km-co-lead">Find a quick answer below, or reach the team. We reply to every message.</p>
+            {c.hero.eyebrow ? <div className="km-hx-pill"><span className="km-hx-dot" />{c.hero.eyebrow}</div> : null}
+            <h1 className="km-co-h1">{c.hero.title}</h1>
+            <p className="km-co-lead">{c.hero.lead}</p>
           </div>
           <div className={`km-co-options c${contactOptions.length}`}>
             {contactOptions.map(({ icon, title, meta, copy, label, href, onClick }) => {
@@ -121,54 +101,50 @@ export default function SupportPage() {
                 </>
               );
               return onClick
-                ? <button key={title} type="button" className="km-co-option" onClick={onClick}>{inner}</button>
-                : <a key={title} className="km-co-option" href={href}>{inner}</a>;
+                ? <button key={icon} type="button" className="km-co-option" onClick={onClick}>{inner}</button>
+                : <a key={icon} className="km-co-option" href={href}>{inner}</a>;
             })}
           </div>
         </Container>
       </section>
 
-      <section className="km-sec muted">
+      {c.faq.visible ? <section className="km-sec muted">
         <Container>
           <div className="km-co-faq">
             <div className="km-co-faq-side">
-              <div className="km-eyebrow">Common questions</div>
-              <h2 className="km-h2 sm">Quick answers</h2>
-              <p className="km-co-sub">The questions we hear most, answered in a few lines.</p>
+              {c.faq.eyebrow ? <div className="km-eyebrow">{c.faq.eyebrow}</div> : null}
+              <h2 className="km-h2 sm">{c.faq.title}</h2>
+              {c.faq.text ? <p className="km-co-sub">{c.faq.text}</p> : null}
               <a className="km-co-still" href="#contact">
                 <span className="km-ico"><Icon name="help" size={18} /></span>
-                <span><b>Still stuck?</b><small>Send us a message</small></span>
+                <span><b>{c.faq.stillStuck.title}</b><small>{c.faq.stillStuck.text}</small></span>
                 <Icon name="arrow" size={16} stroke={2} />
               </a>
             </div>
-            <Accordion items={HELP_ITEMS} idPrefix="help" className="km-co-acc" />
+            <Accordion items={c.faq.items} idPrefix="help" className="km-co-acc" />
           </div>
         </Container>
-      </section>
+      </section> : null}
 
       <section id="contact" className="km-sec">
         <Container>
           <div className="km-co-contact">
             <div className="km-co-contact-side">
-              <div className="km-eyebrow">Contact</div>
-              <h2 className="km-h2 sm">Tell us what is blocking your review</h2>
-              <p>Include the project type, the workflow that is affected, and any links or screenshots your team can safely share.</p>
+              {c.contact.eyebrow ? <div className="km-eyebrow">{c.contact.eyebrow}</div> : null}
+              <h2 className="km-h2 sm">{c.contact.title}</h2>
+              <p>{c.contact.text}</p>
               <ul>
-                {[
-                  ['clock', 'Typical response within one business day'],
-                  ['shield', 'Security and billing requests are handled privately'],
-                  ['team', 'Enterprise teams can request onboarding help'],
-                ].map(([icon, text]) => (
-                  <li key={text}><span><Icon name={icon} size={16} stroke={2} /></span>{text}</li>
+                {c.contact.points.map(({ icon, text }, i) => (
+                  <li key={i}><span><Icon name={icon} size={16} stroke={2} /></span>{text}</li>
                 ))}
               </ul>
-              <a className="km-co-contact-mail" href={`mailto:${SUPPORT_EMAIL}`}><Icon name="mail" size={16} />{SUPPORT_EMAIL}</a>
+              <a className="km-co-contact-mail" href={`mailto:${c.contact.email}`}><Icon name="mail" size={16} />{c.contact.email}</a>
             </div>
 
           <form onSubmit={handleSubmit} className="km-co-form">
             <div className="km-grid c2" style={{ gap: 16 }}>
               <div className="kc-field">
-                <label htmlFor="support-name">Name</label>
+                <label htmlFor="support-name">{labels.name}</label>
                 <input
                   id="support-name"
                   required
@@ -178,7 +154,7 @@ export default function SupportPage() {
                 />
               </div>
               <div className="kc-field">
-                <label htmlFor="support-email">Email</label>
+                <label htmlFor="support-email">{labels.email}</label>
                 <input
                   id="support-email"
                   type="email"
@@ -190,22 +166,17 @@ export default function SupportPage() {
               </div>
             </div>
             <div className="kc-field">
-              <label htmlFor="support-topic">Topic</label>
+              <label htmlFor="support-topic">{labels.topic}</label>
               <Select
                 id="support-topic"
                 value={form.topic}
                 onChange={(event) => setForm({ ...form, topic: event.target.value })}
               >
-                <option>Product support</option>
-                <option>Billing</option>
-                <option>Integrations</option>
-                <option>Security</option>
-                <option>Sales</option>
-                <option>Other</option>
+                {TOPICS.map((topic) => <option key={topic}>{topic}</option>)}
               </Select>
             </div>
             <div className="kc-field">
-              <label htmlFor="support-message">Message</label>
+              <label htmlFor="support-message">{labels.message}</label>
               <textarea
                 id="support-message"
                 required
@@ -213,7 +184,7 @@ export default function SupportPage() {
                 value={form.message}
                 onChange={(event) => setForm({ ...form, message: event.target.value })}
                 className="kc-textarea"
-                placeholder="Share what you were trying to do and what happened."
+                placeholder={labels.placeholder}
               />
             </div>
             {/* Honeypot: hidden from people, filled by bots */}
@@ -228,17 +199,17 @@ export default function SupportPage() {
               style={{ position: 'absolute', left: -9999, width: 0, height: 0, opacity: 0 }}
             />
             <button type="submit" disabled={status.state === 'sending'} className="kc-btn pri lg block">
-              {status.state === 'sending' ? 'Sending…' : 'Send support request'}
+              {status.state === 'sending' ? labels.sending : labels.button}
               <Icon name="arrow" size={16} stroke={2} />
             </button>
             {status.state === 'sent' ? (
               <p role="status" style={{ margin: 0, padding: '12px 16px', borderRadius: 'var(--radius-lg)', background: 'var(--success-50)', color: 'var(--success-700)', fontWeight: 500 }}>
-                Thanks, your message was sent. We'll reply by email.
+                {labels.success}
               </p>
             ) : null}
             {status.state === 'error' ? (
               <p role="alert" style={{ margin: 0, padding: '12px 16px', borderRadius: 'var(--radius-lg)', background: 'var(--danger-50)', color: 'var(--danger-600)', fontWeight: 500 }}>
-                {status.message} You can also email <a style={{ textDecoration: 'underline' }} href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+                {status.message} You can also email <a style={{ textDecoration: 'underline' }} href={`mailto:${c.contact.email}`}>{c.contact.email}</a>.
               </p>
             ) : null}
           </form>

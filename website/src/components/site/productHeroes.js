@@ -1,6 +1,6 @@
 import React from 'react';
 import { TrialText } from '../../utils/livePlans';
-import { CTA, Container, Icon, Logo, Shot, SmartLink, TRIAL } from './index';
+import { ArrowLink, Container, CtaLink, Icon, Logo, Shot, TRIAL } from './index';
 import { ProviderLogo } from './providerLogos';
 import { SHOTS } from './heroes';
 
@@ -8,15 +8,11 @@ import { SHOTS } from './heroes';
 // template. Same tokens, type and real product screens as the home hero.
 // Styles: the "Product-page heroes" block in styles/kommently-site.css.
 
-function HeroActions({ secondary, center }) {
+function HeroActions({ primary = TRIAL, secondary, center }) {
   return (
     <div className={`km-hb-actions${center ? ' center' : ''}`}>
-      <CTA href={TRIAL.href} icon="arrow">{TRIAL.label}</CTA>
-      {secondary ? (
-        <SmartLink className="km-hb-link" href={secondary.href}>
-          {secondary.label} <Icon name="arrow" size={16} stroke={2} />
-        </SmartLink>
-      ) : null}
+      <CtaLink link={primary} icon="arrow" />
+      <ArrowLink link={secondary} />
     </div>
   );
 }
@@ -25,13 +21,13 @@ function Eyebrow({ children, dark }) {
   return <div className={`km-hx-pill${dark ? ' dark' : ''}`}><span className="km-hx-dot" />{children}</div>;
 }
 
-function Copy({ eyebrow, title, lead, secondary, note, center, dark, big }) {
+function Copy({ eyebrow, title, lead, primary, secondary, note, center, dark, big }) {
   return (
     <div className={center ? 'km-hs-top' : 'km-hf-copy'}>
-      <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
+      {eyebrow ? <Eyebrow dark={dark}>{eyebrow}</Eyebrow> : null}
       <h1 className={big ? 'km-hs-h1' : 'km-hf-h1'}>{title}</h1>
       <p className="km-hb-lead">{lead}</p>
-      <HeroActions secondary={secondary} center={center} />
+      <HeroActions primary={primary} secondary={secondary} center={center} />
       {note ? <p className="km-hb-note"><TrialText text={note} /></p> : null}
     </div>
   );
@@ -67,7 +63,7 @@ export function HeroStage({ shot = SHOTS.review, ...copy }) {
 }
 
 // Document review: split, a framed screenshot on a stack of pages and a files card
-export function HeroFiles({ shot = SHOTS.review, files = [], ...copy }) {
+export function HeroFiles({ image, filesTitle, files, ...copy }) {
   return (
     <section className="km-hf">
       <Container className="km-hf-in">
@@ -75,11 +71,11 @@ export function HeroFiles({ shot = SHOTS.review, files = [], ...copy }) {
         <div className="km-hf-visual">
           <div className="km-hf-sheet s2" aria-hidden="true" />
           <div className="km-hf-sheet s1" aria-hidden="true" />
-          <Shot src={shot.src} alt={shot.alt} url={shot.url} eager />
+          <Shot src={image.src} alt={image.alt} eager />
           <div className="km-hx-card km-hf-files" aria-hidden="true">
-            <div className="km-hx-card-h">Files in this project</div>
-            {files.map((f) => (
-              <div key={f.name} className="km-hf-file">
+            <div className="km-hx-card-h">{filesTitle}</div>
+            {files.map((f, i) => (
+              <div key={i} className="km-hf-file">
                 <span className={`km-hf-ext ${f.kind}`}>{f.kind === 'pdf' ? 'PDF' : 'IMG'}</span>
                 <div><b>{f.name}</b><small>{f.meta}</small></div>
                 <span className="km-hf-pins">{f.pins}</span>
@@ -116,14 +112,14 @@ export function HeroStatus({ shot = SHOTS.projects, states = [], ...copy }) {
 }
 
 // Integrations: a hub, Kommently in the middle, providers around it, events on the lines
-export function HeroHub({ events = [], ...copy }) {
+export function HeroHub({ events, imageLabel, ...copy }) {
   const providers = ['Slack', 'Jira', 'Discord', 'Microsoft Teams'];
   const corners = [[90, 90], [430, 90], [90, 430], [430, 430]];
   return (
     <section className="km-hh">
       <Container className="km-hf-in">
         <Copy {...copy} />
-        <div className="km-hh-hub" role="img" aria-label="Kommently sends pins to Slack, Jira, Discord and Microsoft Teams">
+        <div className="km-hh-hub" role="img" aria-label={imageLabel}>
           <svg className="km-hh-lines" viewBox="0 0 520 520" aria-hidden="true">
             <circle cx="260" cy="260" r="200" />
             <circle cx="260" cy="260" r="120" />
@@ -133,7 +129,7 @@ export function HeroHub({ events = [], ...copy }) {
           {providers.map((p, i) => (
             <div key={p} className={`km-hh-node n${i}`}><ProviderLogo name={p} size={56} /><span>{p}</span></div>
           ))}
-          {events.map((e, i) => <span key={e} className={`km-hh-event e${i}`}>{e}</span>)}
+          {events.map((e, i) => <span key={i} className={`km-hh-event e${i}`}>{e}</span>)}
         </div>
       </Container>
     </section>
@@ -141,48 +137,48 @@ export function HeroHub({ events = [], ...copy }) {
 }
 
 // Teams and clients: headline left, a bento of workspace, access, link and team tiles
-const WORKSPACES = [['F', 'Furniture', '7 projects', 'blue'], ['N', 'Northwind Foods', '3 projects', 'green'], ['H', 'Helio Labs', '2 projects', 'amber']];
-const ACCESS = [['DL', 'Dana Lee', 'Can manage', ''], ['DR', 'Dani Rojas', 'Can comment', 'amber'], ['CL', 'Client (guest)', 'Can view', 'slate']];
+const WORKSPACE_TONES = ['blue', 'green', 'amber'];
+const ACCESS_TONES = ['', 'amber', 'slate'];
 
-export function HeroBento(copy) {
+export function HeroBento({ workspaces, access, link, members, ...copy }) {
   return (
     <section className="km-hn">
       <Container className="km-hf-in">
         <Copy {...copy} />
         <div className="km-hn-grid" aria-hidden="true">
           <div className="km-hn-tile ws">
-            <div className="km-hx-card-h">Workspaces</div>
-            {WORKSPACES.map(([l, n, c, t], i) => (
-              <div key={n} className={`km-hn-ws${i === 0 ? ' on' : ''}`}>
-                <span className={`kc-tile ${t}`} style={{ width: 30, height: 30, fontSize: 13 }}>{l}</span>
-                <div><b>{n}</b><small>{c}</small></div>
+            <div className="km-hx-card-h">{workspaces.title}</div>
+            {workspaces.items.map((w, i) => (
+              <div key={i} className={`km-hn-ws${i === 0 ? ' on' : ''}`}>
+                <span className={`kc-tile ${WORKSPACE_TONES[i]}`} style={{ width: 30, height: 30, fontSize: 13 }}>{w.name[0]}</span>
+                <div><b>{w.name}</b><small>{w.text}</small></div>
                 {i === 0 ? <Icon name="check" size={16} stroke={2} /> : null}
               </div>
             ))}
           </div>
           <div className="km-hn-tile access">
-            <div className="km-hx-card-h">Access to Furniture</div>
-            {ACCESS.map(([ini, n, lvl, t]) => (
-              <div key={n} className="km-hn-row">
-                <span className={`kc-av ${t}`}>{ini}</span><b>{n}</b><span className="km-hn-lvl">{lvl}</span>
+            <div className="km-hx-card-h">{access.title}</div>
+            {access.items.map((a, i) => (
+              <div key={i} className="km-hn-row">
+                <span className={`kc-av ${ACCESS_TONES[i]}`}>{a.initials}</span><b>{a.name}</b><span className="km-hn-lvl">{a.level}</span>
               </div>
             ))}
           </div>
           <div className="km-hn-tile link">
-            <div className="km-hx-card-h">Client review link</div>
-            <div className="km-hn-url"><Icon name="link" size={15} />app.kommently.app/review/w/…</div>
+            <div className="km-hx-card-h">{link.title}</div>
+            <div className="km-hn-url"><Icon name="link" size={15} />{link.url}</div>
             <div className="km-hn-flags">
-              <span><Icon name="lock" size={14} />Password</span>
-              <span><Icon name="calendar" size={14} />Expires Dec 1</span>
+              <span><Icon name="lock" size={14} />{link.password}</span>
+              <span><Icon name="calendar" size={14} />{link.expiry}</span>
             </div>
           </div>
           <div className="km-hn-tile team">
-            <div className="km-hn-big">Members and guests</div>
+            <div className="km-hn-big">{members.title}</div>
             <div className="km-hn-avs">
-              {['AD', 'DL', 'DR', 'PS', 'MR'].map((x, i) => <span key={x} className={`kc-av ${['', 'green', 'amber', 'rose', 'slate'][i]}`}>{x}</span>)}
-              <span className="more">+12</span>
+              {members.people.map((x, i) => <span key={i} className={`kc-av ${['', 'green', 'amber', 'rose', 'slate'][i]}`}>{x}</span>)}
+              <span className="more">{members.more}</span>
             </div>
-            <small>2 pending invites</small>
+            <small>{members.text}</small>
           </div>
         </div>
       </Container>

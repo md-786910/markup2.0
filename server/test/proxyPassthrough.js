@@ -28,6 +28,8 @@ const check = (n, c, x = '') => { c ? pass++ : fail++; console.log(`${c ? 'PASS'
     if (req.url.startsWith('/api/private')) { res.writeHead(401, { 'Content-Type': 'application/json' }); return res.end('{"error":"login"}'); }
     if (req.url.startsWith('/api/echo')) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ authorization: req.headers.authorization || null, cookie: req.headers.cookie || '' })); }
     if (req.url.startsWith('/login')) { res.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': 'sess=xyz; Domain=example.com; Path=/app; Secure; HttpOnly' }); return res.end('{}'); }
+    if (req.url.startsWith('/me.js')) { res.writeHead(200, { 'Content-Type': 'application/javascript' }); return res.end(`window.me=${JSON.stringify(req.headers.cookie || '')}`); }
+    if (req.url.startsWith('/headers')) { res.writeHead(200, { 'Content-Type': 'text/plain', NEL: '{"report_to":"x","max_age":1}', 'Report-To': '{}', 'Alt-Svc': 'h3="evil:443"', 'Access-Control-Allow-Origin': 'https://evil.example', 'Access-Control-Allow-Credentials': 'true', 'X-Site': 'kept' }); return res.end('ok'); }
     if (req.url.startsWith('/gone')) { res.writeHead(404, { 'Content-Type': 'text/html' }); return res.end('<html><head></head><body>Gone</body></html>'); }
     res.writeHead(200, { 'Content-Type': 'text/html' });
     res.end('<html><head><title>Site</title></head><body><button class="nav-link">Buy</button></body></html>');
@@ -79,6 +81,15 @@ const check = (n, c, x = '') => { c ? pass++ : fail++; console.log(`${c ? 'PASS'
   check('customer apps on a shared hosting platform are separate sites', siteKey('a.vercel.app') !== siteKey('b.vercel.app') && siteKey('x.a.netlify.app') === siteKey('a.netlify.app') && siteKey('www.example.co.uk') === 'example.co.uk');
   const other = await echo('__markup_ls_other-client.com__authToken=other-site; __markup_ls_authToken=legacy-unscoped');
   check('another site\'s mirrored token is not forwarded', other.authorization === null, JSON.stringify(other));
+
+  // Headers that would apply to the whole API origin are not passed on
+  const h = (await proxied(`${siteUrl}/headers`)).headers;
+  check('the site cannot set reporting, alt-svc or cross-origin rules for our origin', !h.get('nel') && !h.get('report-to') && !h.get('alt-svc') && h.get('access-control-allow-origin') === '*' && h.get('x-site') === 'kept', `${h.get('nel')} ${h.get('access-control-allow-origin')}`);
+  // Scripts fetched with someone's sign-in are not kept for others
+  const script = (cookie) => fetch(`${base}/api/proxy?url=${encodeURIComponent(`${siteUrl}/me.js`)}&projectId=${project._id}&token=${token}`, { headers: cookie ? { Cookie: cookie } : {} });
+  const mine = await script('__mkc_127.0.0.1__sid=alice');
+  const theirs = await script();
+  check('a signed-in script is not cached for other people', (await mine.text()).includes('alice') && !(await theirs.text()).includes('alice') && /private/.test(mine.headers.get('cache-control')) && /public/.test(theirs.headers.get('cache-control')), `${mine.headers.get('cache-control')}`);
 
   // Share links: the guest proxy opens the project's own site; other sites only
   // from inside a proxied page (same-origin requests)

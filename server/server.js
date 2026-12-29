@@ -72,7 +72,7 @@ connectDB()
         const decoded = jwt.verify(token, process.env.JWT_SECRET, {
           algorithms: ["HS256"],
         });
-        if (isProxyToken(decoded)) return next(new Error("Invalid token"));
+        if (isProxyToken(decoded) || decoded.purpose) return next(new Error("Invalid token"));
         const user = await User.findById(decoded.id).select(
           "name email role organization sessionToken",
         );

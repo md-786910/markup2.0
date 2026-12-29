@@ -26,6 +26,7 @@ const {
   authLimiter,
   adminLimiter,
   globalLimiter,
+  webhookLimiter,
 } = require("./middleware/rateLimiters");
 const { verifyCsrf } = require("./middleware/csrf");
 const { ALLOWED_ORIGINS } = require("./config/env");
@@ -85,7 +86,7 @@ app.use(
       return cb(null, false);
     },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization", "X-CSRF-Token", "X-Guest-Access"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-CSRF-Token", "X-Guest-Access", "X-Guest-Password"],
     credentials: true,
   }),
 );
@@ -95,6 +96,7 @@ app.use(cookieParser());
 // verification can hash the exact bytes the provider sent.
 const { handleRazorpayWebhook } = require("./controllers/razorpay.webhook");
 const { handlePaypalWebhook } = require("./controllers/paypal.webhook");
+app.use("/api/billing/webhook", webhookLimiter);
 app.post(
   "/api/billing/webhook/razorpay",
   express.raw({ type: "application/json" }),
@@ -217,6 +219,13 @@ app.get("/api/site-notice", require("./controllers/siteNotice.controller").getPu
 // (nginx rewrites the website's /blog/* to /api/blog-site/*)
 app.use("/api/blog", require("./routes/blog.routes"));
 app.use("/api/blog-site", require("./routes/blogSite.routes"));
+
+// Landing pages: the changes made in the admin panel, and the pages with them in
+// (nginx sends the website's landing pages to /api/site-page/*)
+const sitePages = require("./controllers/sitePage.controller");
+app.get("/api/site-content", sitePages.publicContent);
+app.use("/api/site-page", sitePages.html);
+app.get("/api/site-sitemap", sitePages.sitemap);
 
 // Public plans endpoint — source of truth for billing tab + marketing site.
 // No auth: pricing is public.

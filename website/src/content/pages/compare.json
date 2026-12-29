@@ -1,0 +1,155 @@
+{
+  "hero": {
+    "title": "Kommently compared with other website feedback tools",
+    "lead": "See how Kommently compares on setup, what you can review, developer details and price. Every fact about another tool comes from its own website.",
+    "checks": [
+      "Nothing to install",
+      "Websites, PDFs and images",
+      "Developer details on every plan",
+      "From {price}/mo for up to {members} members"
+    ],
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See the comparison",
+      "href": "#table"
+    },
+    "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+    }
+  },
+  "why": {
+    "visible": true,
+    "label": "Why Kommently",
+    "title": "Four reasons teams pick Kommently",
+    "items": [
+      {
+        "big": "0",
+        "title": "Nothing to install",
+        "text": "Paste a URL and the site opens in Kommently. No script on the site and no browser extension, even for pages behind a login."
+      },
+      {
+        "big": "3",
+        "title": "Websites, PDFs and images",
+        "text": "Review live pages, PDFs and images in the same projects, with the same pins and comment threads."
+      },
+      {
+        "big": "Every plan",
+        "title": "Developer details on every pin",
+        "text": "Page, device, screenshot, console errors and failed requests are saved with each comment."
+      },
+      {
+        "big": "{price}",
+        "title": "For up to {members} members",
+        "text": "One monthly price for the team on {plan}, and a free plan with {freeProjects} projects and {freeMembers} members."
+      }
+    ]
+  },
+  "table": {
+    "visible": true,
+    "label": "At a glance",
+    "title": "Website review tools side by side",
+    "columns": {
+      "tool": "Tool",
+      "noInstall": "Nothing to install",
+      "docs": "PDFs and images",
+      "devInfo": "Developer details",
+      "from": "Paid plans from"
+    },
+    "pricingLink": {
+      "label": "Pricing",
+      "href": "/pricing"
+    },
+    "compareLink": "Compare"
+  },
+  "cards": {
+    "visible": true,
+    "label": "One by one",
+    "title": "Pick a comparison",
+    "linkText": "Read the comparison"
+  },
+  "other": {
+    "visible": true,
+    "label": "Different jobs",
+    "title": "Looking for something else?",
+    "text": "These tools solve a different problem than reviewing websites with your team and clients, so we don’t compare them feature by feature.",
+    "items": [
+      {
+        "title": "Creative proofing and approvals",
+        "text": "Approval workflows for creative files and campaigns, priced for marketing and creative operations teams.",
+        "tools": [
+          "Filestage",
+          "Ziflow",
+          "PageProof",
+          "ReviewStudio",
+          "Frame.io",
+          "Wipster"
+        ]
+      },
+      {
+        "title": "Product feedback and bug capture",
+        "text": "Feedback platforms, widgets and bug-recording extensions that collect feedback and bug reports from the users and testers of a software product.",
+        "tools": [
+          "Usersnap",
+          "Userback",
+          "Jam"
+        ]
+      },
+      {
+        "title": "Surveys and customer experience",
+        "text": "On-site surveys, NPS and sentiment analysis for website visitors and app users.",
+        "tools": [
+          "Mopinion",
+          "Qualaroo"
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "visible": true,
+    "label": "FAQ",
+    "title": "Questions about Kommently",
+    "items": [
+      {
+        "question": "Do I need to install anything to use Kommently?",
+        "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+        "question": "Can I review PDFs and images too?",
+        "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+        "question": "What does Kommently save with each comment?",
+        "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+        "question": "How much does Kommently cost?",
+        "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+        "question": "Which integrations does Kommently have?",
+        "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+        "question": "Where do the facts about other tools come from?",
+        "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+    ]
+  },
+  "cta": {
+    "visible": true,
+    "title": "Review your next page with pins",
+    "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    }
+  }
+}

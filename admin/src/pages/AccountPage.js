@@ -11,7 +11,7 @@ import {
   regenerateRecoveryCodesApi,
 } from '../services/authService';
 import Modal from '../components/common/Modal';
-import { Button, Card, Field, PageHeader, inputClass } from '../components/common/ui';
+import { Button, Field, PageHeader, SettingsSection, inputClass } from '../components/common/ui';
 import { Pill } from '../components/common/StatusBadge';
 import { PasswordInput } from '../components/auth/AuthShell';
 import { formatDate } from '../utils/formatters';
@@ -39,7 +39,7 @@ function RecoveryCodes({ codes, email }) {
   };
   return (
     <div>
-      <ul className="grid grid-cols-2 gap-x-6 gap-y-2 rounded-xl border border-gray-200 bg-gray-50 px-5 py-4 font-mono text-body-sm text-gray-900">
+      <ul className="grid grid-cols-2 gap-x-6 gap-y-2 rounded-lg bg-gray-50 px-5 py-4 font-mono text-body-sm text-gray-900">
         {codes.map((c) => <li key={c}>{c}</li>)}
       </ul>
       <div className="mt-3 flex gap-2">
@@ -212,7 +212,7 @@ function TwoFactorCard({ user, setupRequested }) {
 
   if (!status) {
     return (
-      <Card title="Two-step sign-in">
+      <SettingsSection title="Two-step sign-in">
         {loadFailed ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-body-sm text-gray-500">Could not load your two-step sign-in settings.</p>
@@ -221,7 +221,7 @@ function TwoFactorCard({ user, setupRequested }) {
         ) : (
           <p className="text-body-sm text-gray-500">Loading…</p>
         )}
-      </Card>
+      </SettingsSection>
     );
   }
 
@@ -252,10 +252,10 @@ function TwoFactorCard({ user, setupRequested }) {
   };
 
   return (
-    <Card
+    <SettingsSection
       title="Two-step sign-in"
       description="After your password, sign-in asks for a code from an authenticator app on your phone."
-      actions={status.enabled ? <Pill tone="green" dot>On</Pill> : <Pill tone={status.required ? 'red' : 'amber'} dot>Off</Pill>}
+      badge={status.enabled ? <Pill tone="green" dot>On</Pill> : <Pill tone={status.required ? 'red' : 'amber'} dot>Off</Pill>}
     >
       {status.enabled ? (
         <div className="space-y-4">
@@ -266,7 +266,7 @@ function TwoFactorCard({ user, setupRequested }) {
             </span>
           </p>
           {newCodes && (
-            <div className="space-y-3 rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+            <div className="space-y-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
               <p className="text-body-sm font-medium text-gray-900">Your new recovery codes. The old ones no longer work. Save these now.</p>
               <RecoveryCodes codes={newCodes} email={user.email} />
               <Button size="sm" variant="ghost" onClick={() => setNewCodes(null)}>I saved them</Button>
@@ -311,7 +311,7 @@ function TwoFactorCard({ user, setupRequested }) {
           onClose={() => setDialog(null)}
         />
       )}
-    </Card>
+    </SettingsSection>
   );
 }
 
@@ -332,7 +332,7 @@ function ProfileCard({ user }) {
     setBusy(false);
   };
   return (
-    <Card title="Profile">
+    <SettingsSection title="Profile">
       <form onSubmit={save} className="space-y-4">
         <Field label="Name">
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} className={inputClass} />
@@ -344,7 +344,7 @@ function ProfileCard({ user }) {
           <Button type="submit" variant="primary" disabled={busy || !name.trim() || name.trim() === user.name}>{busy ? 'Saving…' : 'Save'}</Button>
         </div>
       </form>
-    </Card>
+    </SettingsSection>
   );
 }
 
@@ -372,7 +372,7 @@ function PasswordCard() {
   };
 
   return (
-    <Card title="Password" description={`At least ${ADMIN_MIN_PASSWORD} characters. Changing it signs out every other session.`}>
+    <SettingsSection title="Password" description={`At least ${ADMIN_MIN_PASSWORD} characters. Changing it signs out every other session.`}>
       <form onSubmit={save} className="space-y-4">
         <Field label="Current password">
           <PasswordInput id="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
@@ -389,7 +389,7 @@ function PasswordCard() {
           </Button>
         </div>
       </form>
-    </Card>
+    </SettingsSection>
   );
 }
 
@@ -398,9 +398,9 @@ export default function AccountPage() {
   const [params] = useSearchParams();
   if (!user) return null;
   return (
-    <div className="max-w-3xl animate-fade-in">
+    <div className="max-w-5xl animate-fade-in">
       <PageHeader title="Your account" description="How you sign in to the admin panel." />
-      <div className="space-y-6">
+      <div className="mt-8">
         <TwoFactorCard user={user} setupRequested={params.get('setup') === '2fa'} />
         <PasswordCard />
         <ProfileCard user={user} />

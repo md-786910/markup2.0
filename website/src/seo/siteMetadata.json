@@ -100,7 +100,7 @@
         },
         {
           "question": "Do client reviewers count as members?",
-          "answer": "No. Guests have their own allowance (2 on Free, 10 on Starter, 50 on Pro) and review through a share link without joining your workspace."
+          "answer": "No. Guests have their own allowance (2 on Free, 10 on Starter, 50 on Pro) and anyone with a review link can view a project without an account."
         },
         {
           "question": "What happens if we outgrow our plan?",
@@ -160,7 +160,7 @@
       "path": "/privacy",
       "title": "Privacy Policy | Kommently",
       "description": "Read the Kommently Privacy Policy to understand how personal information, project data, cookies, and service providers are handled.",
-      "h1": "Privacy Policy",
+      "h1": "Privacy policy",
       "summary": "Kommently's privacy policy explains how account, project, usage, and cookie data are collected and protected.",
       "changefreq": "yearly",
       "priority": 0.4,
@@ -182,7 +182,7 @@
       "path": "/terms",
       "title": "Terms of Service | Kommently",
       "description": "Read the Kommently Terms of Service for account rules, acceptable use, guest review links, billing, cancellation, and service terms.",
-      "h1": "Terms of Service",
+      "h1": "Terms of service",
       "summary": "Kommently's terms define the rules for using visual comments, guest review links, billing, and account access.",
       "changefreq": "yearly",
       "priority": 0.4,
@@ -204,7 +204,7 @@
       "path": "/cookie-policy",
       "title": "Cookie Policy | Kommently",
       "description": "Learn how Kommently uses essential, analytics, preference, and marketing cookies and how visitors can manage cookie consent.",
-      "h1": "Cookie Policy",
+      "h1": "Cookie policy",
       "summary": "Kommently's cookie policy explains cookie types, consent controls, retention, and preference management.",
       "changefreq": "yearly",
       "priority": 0.4,
@@ -317,9 +317,9 @@
     {
       "path": "/teams",
       "title": "Workspaces for Teams and Clients | Kommently",
-      "description": "One workspace per client, members and guests, pending invites and one review link per client. Free 30-day Pro trial.",
+      "description": "One workspace per client, members and guests, clear access levels and view-only review links. Free 30-day Pro trial.",
       "h1": "One workspace for every client",
-      "summary": "One workspace per client, members and guests, pending invites and one review link per client. Free 30-day Pro trial.",
+      "summary": "One workspace per client, members and guests, clear access levels and view-only review links. Free 30-day Pro trial.",
       "changefreq": "monthly",
       "priority": 0.8,
       "schema": [

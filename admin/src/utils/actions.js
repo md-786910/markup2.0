@@ -84,6 +84,8 @@ export function describeAction(a) {
     case 'blog.author_deleted': return `removed the blog author "${m.name}"`;
     case 'blog.media_uploaded': return `uploaded the blog image "${m.name}"`;
     case 'blog.media_deleted': return `deleted the blog image "${m.name}"`;
+    case 'email.updated': return `edited the email "${m.name}"`;
+    case 'site_page.updated': return `edited the landing page "${m.name}"`;
     case 'admin.invite_resent': return `sent the admin invitation to ${m.name || m.email} again`;
     case 'plan.updated': return `changed the ${plan(m.planId)} plan`;
     case 'plan.toggled': return `${m.enabled ? 'turned on' : 'turned off'} the ${plan(m.planId)} plan`;

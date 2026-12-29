@@ -5,7 +5,7 @@ import DataTable from '../components/common/DataTable';
 import Pagination from '../components/common/Pagination';
 import SearchInput from '../components/common/SearchInput';
 import FilterDropdown from '../components/common/FilterDropdown';
-import { Avatar, PageHeader, Tabs } from '../components/common/ui';
+import { Avatar, FilterBar, Notice, PageHeader, Tabs } from '../components/common/ui';
 import { PlanBadge } from '../components/common/StatusBadge';
 import { timeAgo } from '../utils/formatters';
 import { toastError } from '../utils/toast';
@@ -62,8 +62,8 @@ export default function SupportInboxPage() {
       key: 'subject',
       label: 'Request',
       render: (row) => (
-        <div className="min-w-[240px]">
-          <p className="truncate font-medium text-gray-900">{row.subject}</p>
+        <div className="sm:min-w-[240px]">
+          <p className="font-medium text-gray-900">{row.subject}</p>
           <p className="truncate text-caption text-gray-500">#{row.number} · {row.requester?.name || 'Deleted user'} · {timeAgo(row.createdAt)}</p>
         </div>
       ),
@@ -115,9 +115,15 @@ export default function SupportInboxPage() {
 
       <Tabs tabs={tabs} active={view} onChange={(v) => setParams(v === 'open' ? {} : { view: v })} />
 
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-        <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 p-4">
-          <div className="min-w-[220px] flex-1">
+      {stats?.overdue > 0 && view === 'open' && !overdue && (
+        <Notice tone="red" className="mb-4">
+          {stats.overdue} {stats.overdue === 1 ? 'request is' : 'requests are'} past the first-reply target. <button type="button" onClick={() => setParam('overdue', '1')} className="font-medium underline underline-offset-2">Show them</button>
+        </Notice>
+      )}
+
+      <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
+        <FilterBar>
+          <div className="w-full sm:mr-auto sm:w-80">
             <SearchInput value={search} onChange={(v) => setParam('search', v)} placeholder="Search subject, #number or organization" />
           </div>
           <FilterDropdown value={priority} onChange={(v) => setParam('priority', v)} placeholder="Any priority" options={[{ value: 'urgent', label: 'Urgent' }, { value: 'high', label: 'High' }, { value: 'normal', label: 'Normal' }]} />
@@ -126,7 +132,7 @@ export default function SupportInboxPage() {
             <input type="checkbox" checked={overdue === '1'} onChange={(e) => setParam('overdue', e.target.checked ? '1' : null)} className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-600" />
             Overdue only
           </label>
-        </div>
+        </FilterBar>
         <DataTable
           columns={columns}
           data={data.tickets}
@@ -136,11 +142,6 @@ export default function SupportInboxPage() {
         />
         <Pagination page={page} totalPages={data.totalPages} total={data.total} pageSize={PAGE_SIZE} onPageChange={(p) => setParam('page', p > 1 ? String(p) : null)} />
       </div>
-      {stats?.overdue > 0 && view === 'open' && !overdue && (
-        <p className="mt-3 text-body-sm text-red-600">
-          {stats.overdue} {stats.overdue === 1 ? 'request is' : 'requests are'} past the first-reply target. <button type="button" onClick={() => setParam('overdue', '1')} className="font-medium underline">Show them</button>
-        </p>
-      )}
       <p className="mt-3 text-caption text-gray-500">First-reply targets come from each organization's plan (Plans & pricing) or its custom support terms.</p>
     </div>
   );

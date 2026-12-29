@@ -1,0 +1,138 @@
+{
+  "tool": {
+    "name": "Pastel",
+    "summary": "Pastel is a website annotation tool for agencies and marketing teams. It layers comments on live websites through a shared link.",
+    "sources": [
+      "https://usepastel.com/",
+      "https://usepastel.com/plans"
+    ],
+    "values": {
+      "setup": "Share a link; Pastel layers comments on the live site through its proxy",
+      "noInstall": true,
+      "docs": true,
+      "devInfo": null,
+      "board": "Assignees, labels and deadlines",
+      "integrations": "Trello, Asana, Jira, ClickUp, Monday, Zapier (Team plan)",
+      "free": "1 user, 1 canvas",
+      "from": "$35/mo (2 users, 3 canvases); $29/mo billed yearly"
+    }
+  },
+  "hero": {
+    "title": "Kommently vs Pastel",
+    "lead": "Pastel is a website annotation tool for agencies and marketing teams. It layers comments on live websites through a shared link. Choose Kommently if you want developer details on every comment and a lower price for the whole team.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+    },
+    "image": {
+      "src": "/images/product/app-board.webp",
+      "alt": "The Kommently task board: feedback cards in Open, In progress, In review and Resolved columns with priority, labels, due dates and assignees"
+    }
+  },
+  "why": {
+    "visible": true,
+    "label": "Why Kommently",
+    "title": "Where Kommently stands out against Pastel",
+    "items": [
+      {
+        "big": "{price}",
+        "title": "One price for up to {members} members",
+        "text": "Pastel Pro is $35/mo for 2 users. Its Team plan starts at $119/mo for 5 users, then $24 for each extra user."
+      },
+      {
+        "big": "Every plan",
+        "title": "Developer details on every pin",
+        "text": "Each comment saves the page, device, a screenshot, console errors and failed requests, on every Kommently plan, the free plan included."
+      },
+      {
+        "big": "4",
+        "title": "Chat and issue-tracker integrations",
+        "text": "Slack, Discord and Microsoft Teams notifications and Jira issues on {plan} and up. Pastel lists its project-tool integrations on its Team plan."
+      }
+    ]
+  },
+  "table": {
+    "visible": true,
+    "label": "Feature comparison",
+    "title": "How they compare",
+    "text": "Feature by feature, from Kommently and Pastel’s own websites.",
+    "capabilityColumn": "Capability"
+  },
+  "pricing": {
+    "visible": true,
+    "label": "Pricing",
+    "title": "One price for the whole team",
+    "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+    "teamOf10": {
+      "price": "$239/mo",
+      "how": "Pastel Team: $119/mo for 5 users, plus 5 × $24"
+    },
+    "lines": {
+      "tool": "Pastel:",
+      "toolTeam": "A team of 10 on Pastel:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+    },
+    "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+    }
+  },
+  "faq": {
+    "visible": true,
+    "label": "FAQ",
+    "title": "Questions about Kommently vs Pastel",
+    "items": [
+      {
+        "question": "Do I need to install anything to use Kommently?",
+        "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+        "question": "Can I review PDFs and images too?",
+        "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+        "question": "What does Kommently save with each comment?",
+        "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+        "question": "How much does Kommently cost?",
+        "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+        "question": "Which integrations does Kommently have?",
+        "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+        "question": "Where do the facts about Pastel come from?",
+        "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+    ]
+  },
+  "more": {
+    "visible": true,
+    "eyebrow": "More comparisons",
+    "title": "See how Kommently compares with other tools"
+  },
+  "cta": {
+    "visible": true,
+    "title": "Thinking about Pastel? Try Kommently on your own site",
+    "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    }
+  }
+}

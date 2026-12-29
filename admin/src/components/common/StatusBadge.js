@@ -3,19 +3,29 @@ import { PLAN_LABELS } from '../../config/plans';
 import { relativeDays } from '../../utils/formatters';
 
 const TONES = {
-  gray: 'bg-gray-100 text-gray-700 ring-gray-200',
-  blue: 'bg-blue-50 text-blue-700 ring-blue-100',
-  solid: 'bg-blue-600 text-white ring-blue-600',
-  dark: 'bg-gray-900 text-white ring-gray-900',
-  green: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
-  amber: 'bg-amber-50 text-amber-700 ring-amber-100',
-  red: 'bg-red-50 text-red-700 ring-red-100',
+  gray: 'bg-gray-100 text-gray-700',
+  blue: 'bg-blue-50 text-blue-700',
+  solid: 'bg-blue-600 text-white',
+  dark: 'bg-gray-800 text-white',
+  green: 'bg-emerald-50 text-emerald-700',
+  amber: 'bg-amber-50 text-amber-800',
+  red: 'bg-red-50 text-red-700',
 };
+const DOTS = { gray: 'bg-gray-400', blue: 'bg-blue-600', solid: 'bg-blue-600', dark: 'bg-gray-800', green: 'bg-emerald-500', amber: 'bg-amber-500', red: 'bg-red-500' };
+
+// A tag (plan, role, on/off), or with `dot` a status: coloured dot and a word
 
 export function Pill({ tone = 'gray', dot = false, children }) {
+  if (dot) {
+    return (
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gray-200 bg-white px-2 py-0.5 text-caption font-medium text-gray-700">
+        <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${DOTS[tone]}`} />
+        <span>{children}</span>
+      </span>
+    );
+  }
   return (
-    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-caption font-medium ring-1 ring-inset ${TONES[tone]}`}>
-      {dot && <span className="h-1.5 w-1.5 rounded-full bg-current" />}
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-caption font-medium ${TONES[tone]}`}>
       {children}
     </span>
   );

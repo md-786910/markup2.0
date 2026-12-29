@@ -206,11 +206,12 @@ function postBody(post, related, crumbs) {
 
 async function render({ seo, body, data }) {
   const template = await loadTemplate();
+  // Replacements are functions: in a plain string, "$'" in a post would be a pattern
   return template
     .replace(/<title>[\s\S]*?<\/title>/i, '')
     .replace(/<meta\b[^>]*data-blog-template[^>]*>/gi, '')
-    .replace('</head>', `    ${headTags(seo)}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${body}</div><script type="application/json" id="kommently-blog-data">${jsonForScript(data)}</script>`);
+    .replace('</head>', () => `    ${headTags(seo)}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div><script type="application/json" id="kommently-blog-data">${jsonForScript(data)}</script>`);
 }
 
 function listPage({ kind, result, categories, term, path, search }) {

@@ -1,6 +1,11 @@
 import React from 'react';
+import { EmptyState } from './ui';
 
-// Columns: { key, label, render?(row), align?: 'right', className? }
+// Columns: { key, label, render?(row), align?: 'right', className?, width? }
+// `width` (any CSS width) keeps columns lined up across several tables. On
+// phones every row is stacked: the first cell, then label and value. Tables with
+// six or more columns do that on tablets too, with the values side by side, as
+// soon as the space for the table is too narrow (index.css).
 export default function DataTable({ columns, data, loading, onRowClick, emptyMessage = 'Nothing here yet', emptyDescription }) {
   if (loading) {
     return (
@@ -16,25 +21,20 @@ export default function DataTable({ columns, data, loading, onRowClick, emptyMes
     );
   }
 
-  if (!data || data.length === 0) {
-    return (
-      <div className="px-6 py-12 text-center">
-        <p className="text-body-sm font-medium text-gray-700">{emptyMessage}</p>
-        {emptyDescription && <p className="mt-1 text-body-sm text-gray-500">{emptyDescription}</p>}
-      </div>
-    );
-  }
+  if (!data || data.length === 0) return <EmptyState title={emptyMessage} description={emptyDescription} />;
 
+  const fixed = columns.some((col) => col.width);
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[640px]">
+    <div className="data-table-box overflow-x-auto">
+      <table className={`data-table w-full ${columns.length >= 6 ? 'data-table-wide' : ''} ${fixed ? 'lg:table-fixed' : ''}`}>
         <thead>
-          <tr className="border-b border-gray-100 bg-gray-50/60">
+          <tr className="border-b border-gray-200 bg-gray-50">
             {columns.map((col) => (
               <th
                 key={col.key}
                 scope="col"
-                className={`whitespace-nowrap px-5 py-2.5 text-caption font-medium text-gray-500 ${col.align === 'right' ? 'text-right' : 'text-left'}`}
+                style={col.width ? { width: col.width } : undefined}
+                className={`whitespace-nowrap px-2 py-2.5 text-caption font-medium text-gray-600 first:pl-5 last:pr-5 2xl:px-3 2xl:first:pl-5 2xl:last:pr-5 ${col.align === 'right' ? 'text-right' : 'text-left'}`}
               >
                 {col.label}
               </th>
@@ -51,7 +51,8 @@ export default function DataTable({ columns, data, loading, onRowClick, emptyMes
               {columns.map((col) => (
                 <td
                   key={col.key}
-                  className={`px-5 py-3 text-body-sm text-gray-700 ${col.align === 'right' ? 'text-right tabular-nums' : ''} ${col.className || ''}`}
+                  data-label={col.label || undefined}
+                  className={`px-2 py-3 text-body-sm text-gray-700 first:pl-5 last:pr-5 2xl:px-3 2xl:first:pl-5 2xl:last:pr-5 ${col.align === 'right' ? 'text-right tabular-nums' : ''} ${col.className || ''}`}
                 >
                   {col.render ? col.render(row) : row[col.key]}
                 </td>

@@ -54,7 +54,7 @@ export default function AuditLogPage() {
                       </Link>
                     )}
                   </div>
-                  <span className="shrink-0 text-caption text-gray-400" title={formatDateTime(a.createdAt)}>{timeAgo(a.createdAt)}</span>
+                  <span className="shrink-0 text-caption text-gray-500" title={formatDateTime(a.createdAt)}>{timeAgo(a.createdAt)}</span>
                 </li>
               ))}
             </ol>

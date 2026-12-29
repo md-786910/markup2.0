@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import CommentSidebar from './CommentSidebar';
 import { useAuth } from '../../hooks/useAuth';
 import SidebarTabs from './SidebarTabs';
+import { commentPlainText } from '../../utils/htmlUtils';
 import renderCommentBody from '../../utils/renderCommentBody';
 import { formatTimestamp, formatFullTimestamp } from '../../utils/formatTimestamp';
 import { Icon, IconButton } from '../kc';
@@ -308,10 +309,10 @@ export default function PinListSidebar({
     }
 
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
+      const q = searchQuery.trim().replace(/\s+/g, ' ').toLowerCase();
       result = result.filter((p) =>
-        (p.firstComment?.body || '').toLowerCase().includes(q) ||
-        (p.latestComment?.body || '').toLowerCase().includes(q) ||
+        commentPlainText(p.firstComment?.body).toLowerCase().includes(q) ||
+        commentPlainText(p.latestComment?.body).toLowerCase().includes(q) ||
         (p.createdBy?.name || '').toLowerCase().includes(q)
       );
     }

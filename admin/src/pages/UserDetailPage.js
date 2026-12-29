@@ -57,10 +57,10 @@ export default function UserDetailPage() {
         <p className="mt-2 text-body-sm text-gray-500">{user.email} · Joined {formatDate(user.createdAt)}</p>
       </PageHeader>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2">
         <Card title="Organization">
           {org ? (
-            <Link to={`/organizations/${org._id}`} className="flex items-center gap-3 rounded-lg border border-gray-200 p-3 hover:border-gray-300">
+            <Link to={`/organizations/${org._id}`} className="flex items-center gap-3 rounded-lg bg-gray-50 p-3 transition-colors hover:bg-gray-100">
               <Avatar name={org.name} square />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-body-sm font-medium text-gray-900">{org.name}</span>

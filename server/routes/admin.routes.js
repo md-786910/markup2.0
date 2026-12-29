@@ -6,6 +6,7 @@ const ctrl = require('../controllers/admin.controller');
 const team = require('../controllers/adminUsers.controller');
 const support = require('../controllers/adminSupport.controller');
 const notice = require('../controllers/siteNotice.controller');
+const sitePages = require('../controllers/sitePage.controller');
 
 // Admin panel users (AdminUser) only, with two-step sign-in on
 router.use(adminAuth());
@@ -81,5 +82,20 @@ router.patch('/trial-settings', requireAdminRole('superadmin'), ctrl.updateTrial
 
 // Blog management (every admin; routes/blogAdmin.routes.js)
 router.use('/blog', require('./blogAdmin.routes'));
+
+// Landing pages of the website (every admin, like the blog)
+router.use('/site-pages', sitePages.only('pages'));
+router.get('/site-pages', sitePages.list);
+router.get('/site-pages/:key', sitePages.get);
+router.put('/site-pages/:key', sitePages.update);
+router.get('/site-pages/:key/versions/:version', sitePages.getRevision);
+
+// Texts of the emails: edited like the landing pages, but no part of the website
+router.use('/emails', sitePages.only('emails'));
+router.get('/emails', sitePages.listEmails);
+router.get('/emails/:key', sitePages.get);
+router.put('/emails/:key', sitePages.update);
+router.post('/emails/:key/preview', sitePages.previewEmail);
+router.get('/emails/:key/versions/:version', sitePages.getRevision);
 
 module.exports = router;

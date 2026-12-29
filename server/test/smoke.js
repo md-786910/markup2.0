@@ -10,6 +10,8 @@ process.env.MONGODB_URI = process.env.TEST_MONGODB_URI || 'mongodb://localhost:2
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'smoke-test-secret-'.padEnd(48, 'x');
 process.env.EMAIL_BATCH_DELAY_MS = '3600000';
 process.env.SENTRY_DSN = '';
+// The SSRF checks need the guard on, whatever the local .env allows
+process.env.PROXY_ALLOW_PRIVATE = 'false';
 // Decide the Redis mode once: scripts loaded later call dotenv, which could set REDIS_URL from .env
 const TEST_REDIS = !!process.env.TEST_REDIS_URL;
 if (TEST_REDIS) process.env.REDIS_URL = process.env.TEST_REDIS_URL;
@@ -99,6 +101,7 @@ function check(name, cond, extra = '') {
   check('proxy token rejected by the API', (await call('GET', '/api/projects', { token: proxyToken })).status === 401);
   const list = await call('GET', '/api/projects', { user: ownerA });
   check('project list issues no proxy tokens (only GET /projects/:id does)', list.status === 200 && list.data.projects.length > 0 && list.data.projects.every((p) => !p.proxyToken));
+  check('getProject names the workspace', !!(await call('GET', `/api/projects/${PA._id}`, { user: adminA })).data?.workspaceName);
   {
     const evilUrl = `https://example.com/?q=</script><script>window.__pwn=1</script>&x='y'${String.fromCharCode(0x2028)}`;
     const injected = r('utils/proxyRewriter').injectScript('<html><head></head><body></body></html>', evilUrl, String(PA._id), 'https://api.e2e', '', false);
@@ -150,6 +153,17 @@ function check(name, cond, extra = '') {
   check('comment create works', xss.status === 201 || xss.status === 200, String(xss.status));
   const stored = await Comment.findOne({ pin: pinA._id }).sort({ createdAt: -1 });
   check('stored comment is sanitized', stored && !/onerror|<script|<img/i.test(stored.body) && /<strong>b<\/strong>/.test(stored.body), stored?.body);
+  const spaced = r('utils/sanitizeComment').sanitizeCommentBody('<p>needs&nbsp;a\u00a0photo</p>');
+  check('comment spaces are stored as normal spaces', spaced === '<p>needs a photo</p>', spaced);
+  const nextChunk = 'a=["/assets/cube.glb"]';
+  const rewriteJs = (path) => r('utils/proxyRewriter').rewriteJsUrls(nextChunk, `https://site.test${path}`, 'p1', 'https://api.e2e', '', false);
+  check('paths inside Next.js chunks are left alone, others are proxied', rewriteJs('/_next/static/chunks/a.js') === nextChunk && rewriteJs('/js/app.js').includes('/api/proxy?url='));
+  // Signed-in people have their own request allowance; a forged token doesn't
+  const left = async (token) => Number((await fetch(`${base}/api/health`, { headers: { Authorization: `Bearer ${token}` } })).headers.get('ratelimit-remaining'));
+  const fakeSession = require('jsonwebtoken').sign({ id: 'someone-new' }, 'not-the-secret');
+  const [forged1, forged2] = [await left(fakeSession), await left(require('jsonwebtoken').sign({ id: 'someone-else' }, 'not-the-secret'))];
+  const own = await left(require('jsonwebtoken').sign({ id: 'rate-limit-user' }, process.env.JWT_SECRET, { algorithm: 'HS256' }));
+  check('request limit is per signed-in user, per IP for forged tokens', own === 599 && forged2 === forged1 - 1, [own, forged1, forged2].join(','));
 
   // --- dashboard counts (aggregation): PA has 1 resolved pin with 1 comment
   const dash = await call('GET', '/api/projects', { user: ownerA });
@@ -1816,6 +1830,125 @@ function check(name, cond, extra = '') {
     const resent = await Invitation.findById(legacyInv._id);
     check('resending an invitation stores the new token hashed', resend.status === 200 && resent.tokenHashed === true && resent.token !== resentRaw
       && (await call('GET', `/api/invitations/${resentRaw}`)).status === 200 && (await call('GET', `/api/invitations/${legacyInv.token}`)).status === 404, `${resend.status}`);
+  }
+
+  // --- security audit (Dec 2026)
+  {
+    const from = (n) => ({ 'X-Forwarded-For': `10.77.0.${n}` });
+    const { formatCommentForEmail } = r('utils/mentionHelper');
+    const mail = formatCommentForEmail('hi <a href=https://evil.example/login style=font-size:40px');
+    check('a comment with an unclosed tag stays text in emails', !/<a /i.test(mail) && mail.includes('&lt;a href'), mail);
+    check('rich-text comments keep their formatting in emails', formatCommentForEmail('<p>a <strong>b</strong></p>').includes('<strong>b</strong>'));
+
+    const { isPrivateAddress } = r('utils/ssrfGuard');
+    const inside = ['64:ff9b:1::7f00:1', '2001::1', 'fec0::1', '::ffff:0:7f00:1', '::ffff:a9fe:a9fe', '::1', 'fd00::1'];
+    check('IPv6 forms of internal addresses are blocked, public ones are not', inside.every(isPrivateAddress) && !isPrivateAddress('2606:4700:4700::1111') && !isPrivateAddress('2001:4860:4860::8888'), inside.filter((a) => !isPrivateAddress(a)).join(' '));
+
+    const aOwner = await mkUser('audowner', 'owner');
+    const aOrg = await Organization.create({ name: 'Audit Co', slug: 'audit-co-e2e', owner: aOwner._id, plan: 'trial', trialEndsAt: new Date(Date.now() + 9e8), billingDetails: { legalName: 'Audit Co Legal' } });
+    aOwner.organization = aOrg._id; await aOwner.save({ validateBeforeSave: false });
+    const aGuest = await mkUser('audguest', 'guest', { organization: aOrg._id });
+    const aMember = await mkUser('audmember', 'member', { organization: aOrg._id });
+    const ap = await Project.create({ name: 'Audit', projectType: 'website', websiteUrl: 'https://example.com', owner: aOwner._id, organization: aOrg._id, members: [aOwner._id, aGuest._id, aMember._id], memberAccess: [{ user: aGuest._id, level: 'comment' }] });
+
+    // Tokens made for another purpose are not sessions
+    const odd = jwt.sign({ id: aOwner._id, sessionToken: aOwner.sessionToken, purpose: 'guest' }, process.env.JWT_SECRET, { algorithm: 'HS256' });
+    check('a token made for another purpose does not sign in', (await call('GET', '/api/auth/me', { token: odd, headers: from(1) })).status === 401);
+
+    // Proxy: signing out or losing access ends it, whatever cookies are sent
+    const { signProxyToken } = r('utils/proxyToken');
+    const viaProxy = (u, cookie) => call('GET', `/api/proxy?url=${encodeURIComponent('http://169.254.169.254/x.css')}&projectId=${ap._id}${cookie ? '' : `&token=${signProxyToken(u, ap._id)}`}`, { headers: { ...from(2), Cookie: `__markup_proxy_ctx=${encodeURIComponent(JSON.stringify({ projectId: String(ap._id), token: signProxyToken(u, ap._id) }))}` } });
+    // (403 "cannot be loaded" = past the sign-in check, stopped by the SSRF guard)
+    const passed = (x) => x.status === 403 && /cannot be loaded/.test(x.data?.message || '');
+    check('the proxy opens for a project member, by address and by cookie', passed(await viaProxy(aMember)) && passed(await viaProxy(aMember, true)));
+    const stale = { _id: aMember._id, sessionToken: 'an-older-session' };
+    const outP = await viaProxy(stale, true);
+    check('the proxy is closed after signing out', outP.status === 401 && outP.data?.code === 'SESSION_REPLACED', `${outP.status} ${outP.data?.message}`);
+    check('the proxy is closed to people without access to the project', (await viaProxy(ownerB, true)).data?.message === 'Not a member of this project');
+
+    // Removing someone who isn't on the project reveals nothing and notifies nobody
+    const Notification = r('models/Notification');
+    const ghost = await call('DELETE', `/api/projects/${ap._id}/members/${ownerB._id}`, { user: aOwner, headers: from(3) });
+    await new Promise((res) => setTimeout(res, 150));
+    check('removing a stranger from a project is refused, without a notification', ghost.status === 404 && !(await Notification.exists({ recipient: ownerB._id, project: ap._id })), String(ghost.status));
+
+    // Org guests: no technical details, no reviewers' addresses
+    const aPin = await Pin.create({ project: ap._id, pageUrl: 'https://example.com/', xPercent: 1, yPercent: 1, pinNumber: 1, createdByGuest: { name: 'Rev', email: 'reviewer@client.example' }, context: { browser: 'Chrome', consoleErrors: [{ level: 'error', message: 'secret stack' }] } });
+    await Comment.create({ pin: aPin._id, authorGuest: { name: 'Rev', email: 'reviewer@client.example' }, body: 'hello' });
+    await r('models/Activity').create({ project: ap._id, organization: aOrg._id, action: 'guest.commented', actorGuest: { name: 'Rev', email: 'reviewer@client.example' } });
+    const seen = await Promise.all([
+      call('PATCH', `/api/projects/${ap._id}/pins/${aPin._id}`, { user: aGuest, body: { status: 'resolved' }, headers: from(4) }),
+      call('GET', `/api/projects/${ap._id}/pins`, { user: aGuest, headers: from(4) }),
+      call('GET', `/api/pins/${aPin._id}/comments`, { user: aGuest, headers: from(4) }),
+      call('GET', `/api/projects/${ap._id}/activity`, { user: aGuest, headers: from(4) }),
+    ]);
+    const seenText = JSON.stringify(seen.map((s) => s.data));
+    check('org guests get no console errors or reviewer emails', seen[0].status === 200 && seen[2].status === 200 && !seenText.includes('secret stack') && !seenText.includes('reviewer@client.example'), seen.map((s) => s.status).join('/'));
+    const teamView = await call('GET', `/api/pins/${aPin._id}/comments`, { user: aMember, headers: from(4) });
+    check('the team still sees who a reviewer is', JSON.stringify(teamView.data).includes('reviewer@client.example'));
+
+    // Wrong passwords from elsewhere don't lock the owner of the account out
+    await User.create({ name: 'Lock', email: 'lockme@e2e.test', passwordHash: 'Right-Pass-1', role: 'owner', organization: aOrg._id, sessionToken: 'l' });
+    const attempt = (n, password) => call('POST', '/api/auth/login', { headers: from(n), body: { email: 'lockme@e2e.test', password } });
+    let refused = 0;
+    for (let i = 0; i < 12; i++) if ((await attempt(50, 'wrong')).status === 429) refused++;
+    const owner = await attempt(51, 'Right-Pass-1');
+    check('password guessing is stopped, and the account owner can still sign in', refused >= 2 && owner.status === 200, `${refused} refused, owner ${owner.status}`);
+    let spread = 0;
+    for (let i = 0; i < 110; i++) if ((await attempt(100 + (i % 20), 'wrong')).status === 429) spread++;
+    check('guessing spread over many addresses is stopped too', spread > 0, String(spread));
+
+    // Support agents extending a trial see no billing details
+    const { signAdminToken: signAdm } = r('utils/adminSession');
+    const agent = await r('models/AdminUser').create({ name: 'Agent', email: 'agent@audit.e2e.test', passwordHash: 'Passw0rd!Passw0rd!', role: 'support', status: 'active', sessionToken: 'ag', twoFactor: { enabled: true } });
+    const ext = await call('POST', `/api/admin/organizations/${aOrg._id}/extend-trial`, { token: signAdm(agent), headers: from(5), body: { days: 2 } });
+    check('extending a trial shows support agents no billing details', ext.status === 200 && !JSON.stringify(ext.data).includes('Audit Co Legal'), String(ext.status));
+
+    // Changing the email ends reset links sent to the old address
+    const mover = await User.create({ name: 'Mover', email: 'mover@e2e.test', passwordHash: 'Right-Pass-1', role: 'member', organization: aOrg._id, sessionToken: 'mv', resetPasswordToken: 'old-link', resetPasswordExpires: new Date(Date.now() + 36e5) });
+    const EV = r('models/EmailVerification');
+    await EV.create({ email: 'moved@e2e.test', otpHash: 'x', expiresAt: new Date(Date.now() + 6e5), verifiedAt: new Date() });
+    const moved = await call('PATCH', '/api/auth/profile', { user: mover, headers: from(6), body: { email: 'moved@e2e.test', currentPassword: 'Right-Pass-1' } });
+    check('a new email address cancels reset links sent to the old one', moved.status === 200 && !(await User.findById(mover._id).select('+resetPasswordToken')).resetPasswordToken, String(moved.status));
+
+    // Values of the wrong type are a 400, never a server error
+    const typed = [];
+    for (const [method, url, body, u] of [
+      ['POST', '/api/auth/forgot-password', { email: ['a'] }], ['POST', '/api/auth/send-otp', { email: { a: 1 } }], ['POST', '/api/auth/verify-otp', { email: 5, otp: 1 }],
+      ['POST', '/api/auth/validate-email', { email: ['a@b.co'] }], ['POST', '/api/auth/signup', { name: { a: 1 }, email: 'z@z.co', password: 'Str0ng!Passw0rd' }],
+      ['POST', '/api/auth/signup', { name: 'x'.repeat(500), email: 'z@z.co', password: 'Str0ng!Passw0rd' }],
+      ['PATCH', '/api/auth/profile', { name: ['x'] }, aOwner], ['PATCH', '/api/auth/profile', { email: ['x'] }, aOwner], ['PATCH', '/api/auth/change-password', { currentPassword: 5, newPassword: 'Str0ng!Passw0rd' }, aOwner],
+      ['POST', '/api/projects', { name: ['x'], websiteUrl: 'https://example.com' }, aOwner], ['PATCH', `/api/projects/${ap._id}`, { name: { a: 1 } }, aOwner],
+      ['POST', `/api/projects/${ap._id}/members`, { email: { a: 1 } }, aOwner], ['POST', `/api/projects/${ap._id}/share`, { allowComments: { a: 1 } }, aOwner],
+      ['PATCH', `/api/projects/${ap._id}/review`, { deadlineAt: 'never' }, aOwner],
+    ]) typed.push(`${(await call(method, url, { user: u, body, headers: from(20 + typed.length) })).status} ${url.split('/').pop()}`);
+    check('wrong value types are refused with a 400', typed.every((t) => t.startsWith('400')), typed.filter((t) => !t.startsWith('400')).join(', '));
+
+    // Review link passwords go in a header, not in the address
+    ap.shareSettings = { enabled: true, token: 'auditshare01', passwordHash: await bcrypt.hash('pässwörd 1', 4) }; await ap.save();
+    const unlock = (pw) => call('GET', '/api/guest/auditshare01', { headers: { ...from(7), 'X-Guest-Password': encodeURIComponent(pw) } });
+    const unlocked = await unlock('pässwörd 1');
+    check('a review link opens with its password in a header', unlocked.status === 200 && !!unlocked.data.guestAccessToken && (await unlock('nope')).status === 401, String(unlocked.status));
+    let guesses = 0;
+    for (let i = 0; i < 12; i++) if ((await unlock('nope')).status === 429) guesses++;
+    check('guessing a review link password is limited', guesses > 0, String(guesses));
+
+    // Blog: own-address check and "$" patterns in post content
+    const { sanitizeBlogHtml } = r('utils/blog/sanitizeBlogHtml');
+    const site = r('config/env').URLS.site;
+    check('a look-alike of our address counts as another site', sanitizeBlogHtml(`<a href="${site}.evil.example/x">x</a>`).includes('noopener') && !sanitizeBlogHtml(`<a href="${site}/pricing">x</a>`).includes('_blank'));
+
+    // Damaged pictures crash the image library: the server must survive them
+    const { renderDocumentThumbnail } = r('utils/documentThumbnail');
+    const canvas = require('@napi-rs/canvas').createCanvas(300, 200);
+    canvas.getContext('2d').fillRect(0, 0, 50, 50);
+    const draw = (buf, type) => renderDocumentThumbnail(buf, type).then((x) => (x ? 'drawn' : 'none'), () => 'refused');
+    const pngHeader = (w) => { const b = Buffer.alloc(64); Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]).copy(b); b.writeUInt32BE(w, 16); b.writeUInt32BE(w, 20); return b; };
+    const drawn = await Promise.all([
+      draw(canvas.toBuffer('image/png'), 'image/png'), draw(canvas.toBuffer('image/jpeg'), 'image/jpeg'), draw(canvas.toBuffer('image/webp'), 'image/webp'),
+      draw(canvas.toBuffer('image/jpeg').subarray(0, 700), 'image/jpeg'), draw(pngHeader(100), 'image/png'), draw(pngHeader(50000), 'image/png'),
+    ]);
+    check('thumbnails are drawn; damaged and huge pictures are refused without a crash', drawn.slice(0, 3).every((d) => d === 'drawn') && drawn.slice(3).every((d) => d !== 'drawn'), drawn.join(' '));
   }
 
   // --- health

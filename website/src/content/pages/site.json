@@ -1,0 +1,181 @@
+{
+  "nav": {
+    "productLabel": "Product",
+    "products": [
+      {
+        "label": "Website review",
+        "href": "/website-review",
+        "icon": "globe",
+        "menuTone": "blue",
+        "text": "Pin comments on live websites, staging, and web apps."
+      },
+      {
+        "label": "Document review",
+        "href": "/document-review",
+        "icon": "doc",
+        "menuTone": "indigo",
+        "text": "Review PDFs, images, and mockups with numbered pins."
+      },
+      {
+        "label": "Approvals & status",
+        "href": "/approvals",
+        "icon": "okc",
+        "menuTone": "green",
+        "text": "Track projects across In review, Changes, and Approved."
+      },
+      {
+        "label": "Integrations",
+        "href": "/integrations",
+        "icon": "link",
+        "menuTone": "amber",
+        "text": "Sync pins and comments to Slack, Jira, Discord, and Teams."
+      },
+      {
+        "label": "Teams and clients",
+        "href": "/teams",
+        "icon": "team",
+        "menuTone": "rose",
+        "text": "Client workspaces with password-protected guest links."
+      },
+      {
+        "label": "Workflows & use cases",
+        "href": "/use-cases",
+        "icon": "layers",
+        "menuTone": "purple",
+        "text": "Tailored review cycles for agencies, designers, and devs."
+      }
+    ],
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing"
+      },
+      {
+        "label": "Compare",
+        "href": "/compare"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Support",
+        "href": "/support"
+      }
+    ],
+    "login": {
+      "label": "Log in",
+      "href": "{app}/login"
+    },
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    }
+  },
+  "footer": {
+    "tagline": "Point at the page. Say what to change.",
+    "social": {
+      "linkedin": "https://www.linkedin.com/",
+      "x": "https://x.com/",
+      "facebook": "https://www.facebook.com/"
+    },
+    "email": "hello@kommently.app",
+    "columns": [
+      {
+        "title": "Product",
+        "links": [
+          {
+            "label": "Website review",
+            "href": "/website-review"
+          },
+          {
+            "label": "Document review",
+            "href": "/document-review"
+          },
+          {
+            "label": "Approvals & status",
+            "href": "/approvals"
+          },
+          {
+            "label": "Integrations",
+            "href": "/integrations"
+          },
+          {
+            "label": "Teams and clients",
+            "href": "/teams"
+          },
+          {
+            "label": "Workflows & use cases",
+            "href": "/use-cases"
+          },
+          {
+            "label": "Pricing",
+            "href": "/pricing"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "Use cases",
+            "href": "/use-cases"
+          },
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Blog",
+            "href": "/blog"
+          },
+          {
+            "label": "Compare",
+            "href": "/compare"
+          },
+          {
+            "label": "Support",
+            "href": "/support"
+          },
+          {
+            "label": "Contact",
+            "href": "mailto:hello@kommently.app"
+          }
+        ]
+      },
+      {
+        "title": "Account",
+        "links": [
+          {
+            "label": "Log in",
+            "href": "{app}/login"
+          },
+          {
+            "label": "Start free trial",
+            "href": "{app}/onboarding"
+          }
+        ]
+      }
+    ],
+    "copyright": "Kommently",
+    "legal": [
+      {
+        "label": "Privacy policy",
+        "href": "/privacy"
+      },
+      {
+        "label": "Cookie policy",
+        "href": "/cookie-policy"
+      },
+      {
+        "label": "Terms of service",
+        "href": "/terms"
+      }
+    ],
+    "cookieSettings": "Cookie settings"
+  }
+}

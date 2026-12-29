@@ -69,8 +69,8 @@ export default function SEO({ route }) {
     upsertMeta('meta[property="og:type"][data-seo="true"]', { property: 'og:type', content: seo.ogType || 'website' });
     upsertMeta('meta[property="og:url"][data-seo="true"]', { property: 'og:url', content: canonical || absoluteUrl(seo.path) });
     upsertMeta('meta[property="og:image"][data-seo="true"]', { property: 'og:image', content: image });
-    if (seo.ogType === 'article') {
-      // A post's own image: its size isn't known here
+    if (seo.ogType === 'article' || seo.ogImage) {
+      // A page's own image: its size isn't known here
       document.head.querySelectorAll('meta[property="og:image:width"][data-seo="true"], meta[property="og:image:height"][data-seo="true"]').forEach((el) => el.remove());
     } else {
       upsertMeta('meta[property="og:image:width"][data-seo="true"]', { property: 'og:image:width', content: '1200' });

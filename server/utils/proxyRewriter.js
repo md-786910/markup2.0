@@ -57,6 +57,7 @@ function rewriteCssUrls(css, baseUrl, projectId, serverBase, workerBase, isGuest
 function rewriteJsUrls(js, pageUrl, projectId, serverBase, workerBase, isGuest) {
   let pageOrigin;
   try { pageOrigin = new URL(pageUrl).origin; } catch { return js; }
+  const isNextChunk = new URL(pageUrl).pathname.includes('/_next/');
 
   function buildProxy(path) {
     const abs = new URL(path, pageOrigin).href;
@@ -104,7 +105,11 @@ function rewriteJsUrls(js, pageUrl, projectId, serverBase, workerBase, isGuest) 
     // next quote and swallowed code (broke the Turbopack runtime). /_next/ paths are
     // left alone: they reach the proxy through the app.js catch-all, and Next builds
     // URLs like "/_next/image" + "?url=…", which broke on a rewritten ?url= prefix.
+    // Inside Next.js's own chunks no path is rewritten: the same strings are route
+    // patterns there, and a full URL crashes the page. fetch, images and the catch-all
+    // still send those paths through the proxy.
     .replace(/(["'])(\/(?:assets|static|__next|build|dist|chunks?|js|css|media|fonts)\/[^"'\s\\]+)\1/g, (match, quote, path) => {
+      if (isNextChunk) return match;
       if (path.indexOf('/api/proxy?') !== -1 || path.indexOf('?url=') !== -1) return match;
       try { return `${quote}${buildProxy(path)}${quote}`; }
       catch { return match; }
@@ -1013,7 +1018,10 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
                     _fallbackObs.disconnect();
                     window.location.href = toProxy(targetUrl);
                 }, 150);
-                var _fallbackObs = new MutationObserver(function() {
+                var _fallbackObs = new MutationObserver(function(records) {
+                    // Our own pin overlay redraws when the address changes: not the site's doing
+                    var bySite = records.some(function(r) { return !pinContainer || !pinContainer.contains(r.target); });
+                    if (!bySite) return;
                     clearTimeout(_fallbackTimer);
                     _fallbackObs.disconnect();
                 });
@@ -1739,14 +1747,57 @@ function injectScript(html, pageUrl, projectId, serverBase, workerBase, isGuest)
 })();
 </script>`;
 
+  // Keeps the page inside the review. Some sites send the browser to their own
+  // address when they run anywhere else (location.replace('https://site.com/…')),
+  // which ends in a browser error in the frame. The same page: stay on it.
+  // Another page of the site: open it through the proxy. Another site: stay, and
+  // tell the app. Runs before the site's scripts. Browsers without the Navigation
+  // API keep the plain behaviour.
+  const stayScript = `
+<script>
+(function() {
+  if (!window.navigation || !window.navigation.addEventListener) return;
+  var pageUrl = ${jsString(pageUrl)};
+  var proxyBase = ${jsString(`${serverBase}/api/proxy?projectId=${projectId}${isGuest ? '&guest=true' : ''}`)};
+  var workerBase = ${jsString(workerBase)};
+  var parents = ${JSON.stringify(parentOrigins())};
+  var token = new URLSearchParams(window.location.search).get('token');
+  var host = function(u) { return u.host.replace(/^www\\./, ''); };
+  var path = function(u) { return u.pathname.replace(/\\/$/, '') + u.search; };
+  // The main script gives the frame the page's own path; until then it is /api/proxy
+  var currentPage = function() {
+    if (window.location.pathname === '/api/proxy') return new URL(pageUrl);
+    return new URL(window.location.pathname + window.location.search, pageUrl);
+  };
+  window.navigation.addEventListener('navigate', function(e) {
+    try {
+      if (!e.cancelable || e.hashChange || e.formData || e.downloadRequest != null) return;
+      var dest = new URL(e.destination.url);
+      if (!/^https?:$/.test(dest.protocol) || dest.origin === window.location.origin) return;
+      if (workerBase && dest.origin === new URL(workerBase).origin) return;
+      var here = currentPage();
+      e.preventDefault();
+      if (host(dest) !== host(here)) {
+        parents.forEach(function(origin) {
+          try { window.parent.postMessage({ type: 'MARKUP_BLOCKED', kind: 'left', domain: dest.hostname }, origin); } catch (err) {}
+        });
+      } else if (path(dest) !== path(here)) {
+        var next = proxyBase + '&url=' + encodeURIComponent(dest.href) + (token ? '&token=' + encodeURIComponent(token) : '');
+        setTimeout(function() { window.location.href = next; }, 0);
+      }
+    } catch (err) {}
+  });
+})();
+</script>`;
+
   // Insert the capture script as early as possible (right after <head>), so it
   // precedes the page's smooth-scroll library + init scripts.
   const headMatch = html.match(/<head[^>]*>/i);
   if (headMatch) {
     const idx = headMatch.index + headMatch[0].length;
-    html = html.slice(0, idx) + cookieScript + captureScript + html.slice(idx);
+    html = html.slice(0, idx) + cookieScript + stayScript + captureScript + html.slice(idx);
   } else {
-    html = cookieScript + captureScript + html;
+    html = cookieScript + stayScript + captureScript + html;
   }
 
   // Inject the main script before the LAST </body> to avoid inserting inside inline

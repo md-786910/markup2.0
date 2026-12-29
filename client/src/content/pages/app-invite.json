@@ -1,0 +1,28 @@
+{
+  "invite": {
+    "title": "Create your account",
+    "banner": {
+      "title": "{inviter} invited you to {project}",
+      "text": "Create your account to get started."
+    },
+    "name": {
+      "field": "Name",
+      "example": "Your name"
+    },
+    "email": {
+      "field": "Email",
+      "example": "you@example.com"
+    },
+    "password": {
+      "field": "Password",
+      "example": "Min 8 characters",
+      "hint": "At least 8 characters."
+    },
+    "submit": "Join project",
+    "busy": "Creating account…"
+  },
+  "under": {
+    "text": "Already have an account?",
+    "linkLabel": "Log in"
+  }
+}

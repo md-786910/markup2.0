@@ -1,0 +1,138 @@
+{
+  "tool": {
+    "name": "Feedbucket",
+    "summary": "Feedbucket is a website feedback tool for agencies. A script tag or WordPress plugin on the site lets clients leave feedback from their normal browser, synced with your project tool.",
+    "sources": [
+      "https://www.feedbucket.app/",
+      "https://www.feedbucket.app/pricing"
+    ],
+    "values": {
+      "setup": "A script tag in the page head, or the WordPress plugin",
+      "noInstall": false,
+      "docs": "Feedback on images",
+      "devInfo": "Device, browser, viewport; console logs on Business",
+      "board": "Statuses synced with your project tool",
+      "integrations": "Asana, Jira, ClickUp, Trello, Slack, Linear, GitHub and more",
+      "free": "No (14-day trial)",
+      "from": "$49/mo (2 team members)"
+    }
+  },
+  "hero": {
+    "title": "Kommently vs Feedbucket",
+    "lead": "Feedbucket is a website feedback tool for agencies. A script tag or WordPress plugin on the site lets clients leave feedback from their normal browser, synced with your project tool. Choose Kommently if you review sites you can’t change, plus PDFs, at a lower price.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "All comparisons",
+      "href": "/compare"
+    },
+    "image": {
+      "src": "/images/product/app-projects.webp",
+      "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
+    }
+  },
+  "why": {
+    "visible": true,
+    "label": "Why Kommently",
+    "title": "Where Kommently stands out against Feedbucket",
+    "items": [
+      {
+        "big": "0",
+        "title": "Nothing to add to the site",
+        "text": "No script tag and no WordPress plugin, so you can review sites you can’t change."
+      },
+      {
+        "big": "{members}",
+        "title": "Members on the first paid plan",
+        "text": "Kommently {plan} is {price}/mo for up to {members} members. Feedbucket Pro is $49/mo for 2 team members."
+      },
+      {
+        "big": "Free",
+        "title": "A free plan, and PDF review",
+        "text": "Start free with {freeProjects} projects, and review PDFs as well as websites and images."
+      }
+    ]
+  },
+  "table": {
+    "visible": true,
+    "label": "Feature comparison",
+    "title": "How they compare",
+    "text": "Feature by feature, from Kommently and Feedbucket’s own websites.",
+    "capabilityColumn": "Capability"
+  },
+  "pricing": {
+    "visible": true,
+    "label": "Pricing",
+    "title": "One price for the whole team",
+    "text": "Kommently {plan} is {price}/mo for up to {members} members, with no price per user. There is also a free plan with {freeProjects} projects and {freeMembers} members.",
+    "teamOf10": {
+      "price": "",
+      "how": ""
+    },
+    "lines": {
+      "tool": "Feedbucket:",
+      "toolTeam": "A team of 10 on Feedbucket:",
+      "usTeam": "A team of 10 on Kommently:",
+      "us": "Up to {members} members on Kommently:"
+    },
+    "card": {
+      "teamTitle": "Monthly price for a team of 10",
+      "title": "Kommently {plan}",
+      "priceText": "for up to {members} members",
+      "freeTitle": "Free",
+      "freeText": "{freeProjects} projects, {freeMembers} members",
+      "note": "Published monthly list prices in USD, checked on {checkedOn}."
+    }
+  },
+  "faq": {
+    "visible": true,
+    "label": "FAQ",
+    "title": "Questions about Kommently vs Feedbucket",
+    "items": [
+      {
+        "question": "Do I need to install anything to use Kommently?",
+        "answer": "No. Paste a website address and the site opens in Kommently, ready for pins. There is no script to add to the site and no browser extension, also for pages behind a login."
+      },
+      {
+        "question": "Can I review PDFs and images too?",
+        "answer": "Yes. Upload PDFs and images to a project and pin comments on them the same way as on a website."
+      },
+      {
+        "question": "What does Kommently save with each comment?",
+        "answer": "The page, the device size and a screenshot, and on websites the console errors and failed requests from that moment. Developers see exactly what the reviewer saw, on every plan."
+      },
+      {
+        "question": "How much does Kommently cost?",
+        "answer": "There is a free plan with {freeProjects} projects and {freeMembers} members. Paid plans start at {price}/mo for up to {members} members, with no price per user."
+      },
+      {
+        "question": "Which integrations does Kommently have?",
+        "answer": "Slack, Discord and Microsoft Teams notifications for new pins and comments, and a Jira issue for each new pin, on {plan} and up."
+      },
+      {
+        "question": "Where do the facts about Feedbucket come from?",
+        "answer": "From each vendor’s own website, checked on {checkedOn}. Prices are published list prices in USD; products change, so check their site for the latest."
+      }
+    ]
+  },
+  "more": {
+    "visible": true,
+    "eyebrow": "More comparisons",
+    "title": "See how Kommently compares with other tools"
+  },
+  "cta": {
+    "visible": true,
+    "title": "Thinking about Feedbucket? Try Kommently on your own site",
+    "text": "Start your 30-day Pro trial and add your first project in minutes. No credit card needed.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    }
+  }
+}

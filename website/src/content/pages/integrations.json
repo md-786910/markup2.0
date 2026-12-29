@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "eyebrow": "Integrations",
+    "title": "Send pins to the tools your team uses",
+    "lead": "Connect Slack, Jira, Discord or Microsoft Teams for the whole workspace or for one project, and choose which events are sent.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    },
+    "note": "Included from the Starter plan, and in the 30-day Pro trial.",
+    "imageLabel": "Kommently sends pins to Slack, Jira, Discord and Microsoft Teams",
+    "events": [
+      "New pin",
+      "New comment",
+      "Pin resolved",
+      "Pin reopened"
+    ]
+  },
+  "providers": {
+    "visible": true,
+    "eyebrow": "",
+    "title": "Four providers",
+    "lead": "",
+    "items": [
+      {
+        "name": "Slack",
+        "text": "Choose a channel and post new pins and comments there."
+      },
+      {
+        "name": "Jira",
+        "text": "Create an issue for every new pin."
+      },
+      {
+        "name": "Discord",
+        "text": "Notify a studio or community server."
+      },
+      {
+        "name": "Microsoft Teams",
+        "text": "Notify a team channel in Teams."
+      }
+    ]
+  },
+  "events": {
+    "visible": true,
+    "eyebrow": "",
+    "title": "You choose what is sent",
+    "lead": "",
+    "items": [
+      {
+        "icon": "plus",
+        "title": "New pin",
+        "text": "When someone adds a comment to the page."
+      },
+      {
+        "icon": "chat",
+        "title": "New comment",
+        "text": "When a discussion moves on a pin."
+      },
+      {
+        "icon": "okc",
+        "title": "Pin resolved",
+        "text": "When feedback is handled."
+      },
+      {
+        "icon": "restore",
+        "title": "Pin reopened",
+        "text": "When a resolved pin needs more work."
+      }
+    ]
+  },
+  "cta": {
+    "visible": true,
+    "title": "Connect your first tool",
+    "text": "",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    }
+  }
+}

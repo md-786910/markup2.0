@@ -10,7 +10,7 @@ import {
 } from '../services/adminService';
 import DataTable from '../components/common/DataTable';
 import Modal from '../components/common/Modal';
-import { Avatar, Button, Card, Field, PageHeader, inputClass } from '../components/common/ui';
+import { Avatar, Button, Card, Field, Notice, PageHeader, inputClass } from '../components/common/ui';
 import { Pill } from '../components/common/StatusBadge';
 import { formatDate, formatDateTime, timeAgo } from '../utils/formatters';
 import { toast, toastError } from '../utils/toast';
@@ -71,6 +71,28 @@ function InviteDialog({ onClose, onInvited }) {
   );
 }
 
+// One admin: who and what can be done with the account, then the details under labels
+function AdminRow({ row, columns }) {
+  const person = columns[0];
+  const actions = columns[columns.length - 1];
+  return (
+    <li className="px-5 py-5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        {person.render(row)}
+        {actions.render(row)}
+      </div>
+      <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 sm:pl-12 lg:grid-cols-5">
+        {columns.slice(1, -1).map((col) => (
+          <div key={col.key} className="min-w-0">
+            <dt className="text-caption text-gray-500">{col.label}</dt>
+            <dd className="mt-1.5 text-body-sm text-gray-700">{col.render(row)}</dd>
+          </div>
+        ))}
+      </dl>
+    </li>
+  );
+}
+
 export default function AdminTeamPage() {
   const [admins, setAdmins] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -104,12 +126,12 @@ export default function AdminTeamPage() {
       key: 'name',
       label: 'Admin',
       render: (row) => (
-        <div className="flex min-w-[220px] items-center gap-3">
-          <Avatar name={row.name} size="sm" />
+        <div className="flex min-w-0 items-center gap-3">
+          <Avatar name={row.name} />
           <div className="min-w-0">
-            <p className="truncate font-medium text-gray-900">
+            <p className="truncate text-body-sm font-medium text-gray-900">
               {row.name}
-              {row.isYou && <span className="ml-1.5 text-caption font-normal text-gray-400">(you)</span>}
+              {row.isYou && <span className="ml-1.5 text-caption font-normal text-gray-500">(you)</span>}
             </p>
             <p className="truncate text-caption text-gray-500">{row.email}</p>
           </div>
@@ -134,9 +156,9 @@ export default function AdminTeamPage() {
       key: 'added',
       label: 'Added',
       render: (row) => (
-        <span className="whitespace-nowrap text-gray-500">
+        <span>
           {formatDate(row.createdAt)}
-          {row.invitedBy && <span className="block text-caption">by {row.invitedBy}</span>}
+          {row.invitedBy && <span className="ml-1 text-gray-500">by {row.invitedBy}</span>}
         </span>
       ),
     },
@@ -145,7 +167,7 @@ export default function AdminTeamPage() {
       label: '',
       align: 'right',
       render: (row) => row.isYou ? null : (
-        <div className="flex justify-end gap-1">
+        <div className="-ml-3 flex flex-wrap gap-1 sm:ml-0 sm:justify-end">
           {row.status === 'invited' && (
             <Button size="sm" variant="ghost" onClick={() => act({
               title: `Send the invitation to ${row.email} again?`,
@@ -216,12 +238,18 @@ export default function AdminTeamPage() {
         actions={<Button variant="primary" onClick={() => setInviting(true)}>Add admin</Button>}
       />
       {without2fa > 0 && (
-        <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-body-sm text-amber-900">
+        <Notice>
           {without2fa} active {without2fa === 1 ? 'admin has' : 'admins have'} not turned on two-step sign-in yet. They are asked to at their next sign-in.
-        </div>
+        </Notice>
       )}
       <Card padded={false}>
-        <DataTable columns={columns} data={admins} loading={loading} emptyMessage="No admins yet" />
+        {loading || !admins.length ? (
+          <DataTable columns={columns} data={admins} loading={loading} emptyMessage="No admins yet" />
+        ) : (
+          <ul className="divide-y divide-gray-200">
+            {admins.map((row) => <AdminRow key={row.id} row={row} columns={columns} />)}
+          </ul>
+        )}
       </Card>
       {inviting && <InviteDialog onClose={() => setInviting(false)} onInvited={() => { setInviting(false); load(); }} />}
     </div>

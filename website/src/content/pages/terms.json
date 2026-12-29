@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "title": "Terms of service",
+    "updated": "Last updated: December 29, 2026"
+  },
+  "contents": {
+    "visible": true,
+    "title": "Table of contents"
+  },
+  "sections": {
+    "items": [
+      {
+        "title": "1. Acceptance of Terms",
+        "anchor": "acceptance",
+        "text": "By accessing or using Kommently (\"the Service\"), operated by Kommently (\"we,\" \"us,\" or \"our\") at [kommently.app](https://kommently.app) and [app.kommently.app](https://app.kommently.app), you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, you may not access or use the Service.\n\n\"You\" refers to the individual or entity accessing the Service. If you are using the Service on behalf of an organization, you represent and warrant that you have the authority to bind that organization to these Terms."
+      },
+      {
+        "title": "2. Description of Service",
+        "anchor": "description",
+        "text": "Kommently is a visual comment and collaboration platform that enables teams to streamline their design review and approval process. The Service provides the following core capabilities:\n\n- Pin-based visual comment on live websites, PDFs, and design files\n- Real-time collaboration with team members and stakeholders\n- Password-protected guest review links for external reviewers\n- Device mode preview across desktop, tablet, and mobile viewports\n- Integrations with third-party services including Slack, Discord, Microsoft Teams, and Jira\n- Activity logging, version history, and project management tools\n\nWe reserve the right to modify, suspend, or discontinue any part of the Service at any time, with or without notice. We will make reasonable efforts to notify users of significant changes."
+      },
+      {
+        "title": "3. User accounts",
+        "anchor": "user-accounts",
+        "text": "To access certain features of the Service, you must create an account. When creating and maintaining your account, you agree to the following:\n\n- You must be at least 16 years of age to use the Service.\n- You must provide accurate, current, and complete registration information.\n- You are responsible for maintaining the confidentiality of your account credentials.\n- You are responsible for all activities that occur under your account.\n- You must notify us immediately at [hello@kommently.app](mailto:hello@kommently.app) if you suspect unauthorized access to your account.\n- You may not create multiple accounts for the purpose of circumventing plan limitations.\n\nWe reserve the right to suspend or terminate accounts that violate these Terms or that have been inactive for an extended period, with prior notice where practicable."
+      },
+      {
+        "title": "4. Acceptable use policy",
+        "anchor": "acceptable-use",
+        "text": "You agree to use the Service only for lawful purposes and in accordance with these Terms. You may not:\n\n- Violate any applicable local, state, national, or international law or regulation.\n- Infringe upon the intellectual property rights, privacy rights, or other rights of third parties.\n- Upload, transmit, or distribute any malicious code, viruses, or harmful software.\n- Attempt to gain unauthorized access to any part of the Service, other accounts, or connected systems.\n- Use the Service to send unsolicited communications, spam, or promotional materials.\n- Interfere with or disrupt the integrity or performance of the Service or its infrastructure.\n- Use automated tools, bots, or scripts to access the Service in a manner that exceeds reasonable usage or places undue burden on our systems.\n- Harass, abuse, threaten, or intimidate other users of the Service.\n- Impersonate any person or entity, or falsely represent your affiliation with any person or entity.\n- Use the Service to develop a competing product or service.\n\nWe reserve the right to investigate and take appropriate action against any violations, including suspending or terminating your access to the Service without prior notice."
+      },
+      {
+        "title": "5. Intellectual property",
+        "anchor": "intellectual-property",
+        "text": "## 5.1 Our intellectual property\n\nThe Service, including its original content, features, functionality, user interface, design, logos, and documentation, is and shall remain the exclusive property of Kommently and its licensors. The Service is protected by copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, sell, or lease any part of our Service without our explicit written permission.\n\n## 5.2 Your Content\n\nYou retain full ownership of all content you upload, create, or share through the Service, including comments, annotations, uploaded files, and project data (\"Your Content\"). By using the Service, you grant us a limited, non-exclusive, worldwide, royalty-free license to host, store, display, reproduce, and process Your Content solely for the purpose of providing and improving the Service. This license terminates when you delete Your Content or your account.\n\n## 5.3 Comments about the Service\n\nIf you provide us with suggestions, ideas, or comment about the Service (\"Service Comments\"), you acknowledge that we may use such Service Comments without any obligation to compensate you. Service Comments is distinct from Your Content and is not subject to the content ownership provisions above."
+      },
+      {
+        "title": "6. Guest review links",
+        "anchor": "guest-review-links",
+        "text": "The Service allows you to create guest review links, with an optional password, that enable external collaborators to view project content and its feedback without creating a Kommently account. Guest review links are view-only. By using this feature, you acknowledge and agree that:\n\n- You are solely responsible for determining who receives access to your guest review links and passwords.\n- Project content shared through guest review links may be viewed by anyone with the link and, if you set one, the password.\n- You may revoke access to guest review links at any time through your project settings.\n- Kommently is not responsible for any unauthorized sharing of guest review links or passwords by recipients.\n- Guest reviewers are subject to our Acceptable Use Policy while using the Service."
+      },
+      {
+        "title": "7. Payment terms",
+        "anchor": "payment-terms",
+        "text": "## 7.1 Plans and pricing\n\nKommently offers the following subscription plans:\n\n- **Free:** $0, where offered — Includes a limited number of projects, team members and guests, and the core pin and comment tools.\n- **Starter:** {starterPrice}/month — Includes expanded project, member and guest limits, guest review links, integrations (Slack, Jira, Discord, Microsoft Teams), activity log, and email support.\n- **Pro:** {proPrice}/month — Includes unlimited projects and members, higher guest limits, all integrations, version history, and priority support.\n- **Enterprise:** Custom pricing — Includes everything in Pro plus dedicated support and onboarding, on terms agreed with us in writing.\n\n## 7.2 Billing\n\nPaid plans are billed monthly in advance. Your first payment is made at checkout. Before each following monthly period we issue an invoice, which is payable within 10 days through our third-party payment processors (Razorpay or PayPal). We do not store your card details, and we do not charge you without your action. Applicable taxes are shown on your invoice.\n\n## 7.3 Price changes\n\nWe reserve the right to modify our pricing at any time. We will provide at least 30 days' advance notice of any price increases. Price changes will take effect at the beginning of your next billing cycle following the notice period.\n\n## 7.4 Refunds\n\nSubscription fees are non-refundable except where required by applicable law. No refunds or credits will be issued for partial months of service. If you believe you have been charged in error, please contact us at [hello@kommently.app](mailto:hello@kommently.app) within 14 days of the charge.\n\n## 7.5 Failure to pay\n\nIf an invoice is not paid within 10 days, we send reminders during that period and then place your organization in read-only mode: your team can still sign in and view projects, but cannot add new feedback or make changes. Your data is preserved, and full access is restored as soon as the invoice is paid. You may also move to the Free plan, where offered, instead of paying."
+      },
+      {
+        "title": "8. Free trial & cancellation",
+        "anchor": "free-trial",
+        "text": "New organizations start with a {trialDays}-day free trial that includes all Pro plan features. No payment method is required to start a trial, and you will not be charged automatically when it ends. We email the organization owner before the trial ends. If you have not chosen a paid plan by then, the organization is placed in read-only mode until you do; your data is preserved.\n\nYou may cancel your paid subscription at any time through your account settings. Upon cancellation:\n\n- You will retain access to paid features until the end of your current billing period.\n- After the billing period ends, your account will be downgraded to the Free plan.\n- Your data will be preserved, but features beyond the Free plan's limitations will no longer be accessible.\n- You may upgrade again at any time to restore access to paid features."
+      },
+      {
+        "title": "9. Termination",
+        "anchor": "termination",
+        "text": "We may suspend or terminate your access to the Service, without prior notice or liability, for any reason, including but not limited to:\n\n- Violation of these Terms or any applicable laws.\n- Engaging in conduct that is harmful to other users, the Service, or third parties.\n- Non-payment of fees owed under a paid plan.\n- Upon your request to delete your account.\n\nYou may delete your account at any time through your account settings or by contacting us at [hello@kommently.app](mailto:hello@kommently.app). Upon termination, your data will be deleted within 30 days, except where retention is required by law or for legitimate business purposes.\n\nThe following provisions survive termination: Intellectual Property, Disclaimers, Limitation of Liability, Indemnification, and Governing Law."
+      },
+      {
+        "title": "10. Disclaimers",
+        "anchor": "disclaimers",
+        "text": "THE SERVICE IS PROVIDED ON AN \"AS IS\" AND \"AS AVAILABLE\" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, KOMMENTLY DISCLAIMS ALL WARRANTIES, INCLUDING BUT NOT LIMITED TO:\n\n- IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.\n- WARRANTIES THAT THE SERVICE WILL BE UNINTERRUPTED, TIMELY, SECURE, OR ERROR-FREE.\n- WARRANTIES REGARDING THE ACCURACY OR RELIABILITY OF ANY INFORMATION OBTAINED THROUGH THE SERVICE.\n- WARRANTIES THAT DEFECTS IN THE SERVICE WILL BE CORRECTED.\n\nYou acknowledge that you use the Service at your own risk and discretion. No advice or information, whether oral or written, obtained from Kommently or through the Service shall create any warranty not expressly stated herein."
+      },
+      {
+        "title": "11. Limitation of liability",
+        "anchor": "limitation-of-liability",
+        "text": "TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL KOMMENTLY, ITS DIRECTORS, EMPLOYEES, PARTNERS, AGENTS, SUPPLIERS, OR AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO:\n\n- Loss of profits, revenue, data, or business opportunities.\n- Cost of procurement of substitute services.\n- Damages arising from unauthorized access to or alteration of your data.\n- Any other intangible losses arising from your use of or inability to use the Service.\n\nIN NO EVENT SHALL OUR TOTAL AGGREGATE LIABILITY TO YOU FOR ALL CLAIMS ARISING FROM OR RELATED TO THE SERVICE EXCEED THE GREATER OF (A) THE AMOUNT YOU PAID TO KOMMENTLY DURING THE TWELVE (12) MONTHS PRECEDING THE CLAIM, OR (B) ONE HUNDRED DOLLARS ($100 USD).\n\nThese limitations apply regardless of the theory of liability, whether based on warranty, contract, statute, tort (including negligence), or otherwise, and even if Kommently has been advised of the possibility of such damages."
+      },
+      {
+        "title": "12. Indemnification",
+        "anchor": "indemnification",
+        "text": "You agree to defend, indemnify, and hold harmless Kommently and its officers, directors, employees, agents, licensors, and service providers from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising out of or relating to:\n\n- Your violation of these Terms.\n- Your use of the Service, including any data or content you submit, post, or transmit through the Service.\n- Your violation of any third-party rights, including intellectual property, privacy, or publicity rights.\n- Any claim that Your Content caused damage to a third party."
+      },
+      {
+        "title": "13. Governing law & dispute resolution",
+        "anchor": "governing-law",
+        "text": "These Terms shall be governed by and construed in accordance with applicable law, without regard to conflict of law principles. Any disputes arising from or relating to these Terms or the Service shall be resolved as follows:\n\n- **Informal resolution:** The parties shall first attempt to resolve any dispute through good-faith negotiation. You agree to contact us at [hello@kommently.app](mailto:hello@kommently.app) before initiating any formal proceedings.\n- **Formal resolution:** If the dispute cannot be resolved informally within 30 days, either party may pursue resolution through binding arbitration or the courts of competent jurisdiction.\n- **Class action waiver:** You agree that any dispute resolution proceedings will be conducted on an individual basis and not in a class, consolidated, or representative action."
+      },
+      {
+        "title": "14. Changes to these Terms",
+        "anchor": "changes",
+        "text": "We reserve the right to modify or replace these Terms at any time at our sole discretion. When we make material changes, we will provide notice by email to the address associated with your account or by posting a prominent notice within the Service at least 30 days before the changes take effect.\n\nYour continued use of the Service after the revised Terms take effect constitutes your acceptance of those changes. If you do not agree to the new Terms, you must stop using the Service and may delete your account."
+      },
+      {
+        "title": "15. Severability",
+        "anchor": "severability",
+        "text": "If any provision of these Terms is found to be unenforceable or invalid by a court of competent jurisdiction, that provision shall be limited or eliminated to the minimum extent necessary so that the remaining provisions of these Terms shall continue in full force and effect."
+      },
+      {
+        "title": "16. Contact us",
+        "anchor": "contact",
+        "text": "If you have any questions or concerns about these Terms of Service, please contact us:\n\n- **Email:** [hello@kommently.app](mailto:hello@kommently.app)\n- **Website:** [kommently.app](https://kommently.app)\n\nWe are committed to resolving any disputes or concerns promptly and fairly."
+      }
+    ]
+  }
+}

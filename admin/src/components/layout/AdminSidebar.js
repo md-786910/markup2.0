@@ -6,12 +6,12 @@ import useAuth from '../../hooks/useAuth';
 import { Avatar } from '../common/ui';
 
 const Icon = ({ d }) => (
-  <svg className="h-[18px] w-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
+  <svg className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
     <path strokeLinecap="round" strokeLinejoin="round" d={d} />
   </svg>
 );
 
-const NAV = [
+export const NAV = [
   {
     items: [
       { to: '/dashboard', label: 'Overview', icon: 'M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z' },
@@ -24,6 +24,18 @@ const NAV = [
       { to: '/organizations', label: 'Organizations', icon: 'M2.25 21h19.5M3.75 3v18m16.5-18v18M5.25 3h13.5M5.25 21V6.75a.75.75 0 01.75-.75h4.5a.75.75 0 01.75.75V21m5.25 0V10.5a.75.75 0 01.75-.75h1.5a.75.75 0 01.75.75V21' },
       { to: '/users', label: 'People', icon: 'M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z' },
       { to: '/projects', label: 'Projects', icon: 'M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z' },
+    ],
+  },
+  {
+    label: 'Website',
+    items: [
+      { to: '/site-pages', label: 'Landing pages', icon: 'M3 8.25V18a2.25 2.25 0 002.25 2.25h13.5A2.25 2.25 0 0021 18V8.25m-18 0V6a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 6v2.25m-18 0h18M5.25 6h.008v.008H5.25V6zM7.5 6h.008v.008H7.5V6zm2.25 0h.008v.008H9.75V6z' },
+    ],
+  },
+  {
+    label: 'Emails',
+    items: [
+      { to: '/emails', label: 'Email texts', icon: 'M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75' },
     ],
   },
   {
@@ -68,25 +80,25 @@ export default function AdminSidebar({ open, onClose }) {
 
   return (
     <>
-      {open && <div className="fixed inset-0 z-40 bg-black/50 lg:hidden" onClick={onClose} />}
+      {open && <div className="fixed inset-0 z-40 bg-gray-900/50 lg:hidden" onClick={onClose} />}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-gray-900 text-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        className={`admin-sidebar fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-gray-900 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="flex h-14 shrink-0 items-center gap-2.5 border-b border-gray-800 px-4">
-          <BrandMark className="h-8 w-8" />
-          <span className="text-body-lg font-semibold tracking-[-0.03em]">Kommently</span>
+          <BrandMark className="h-7 w-7" />
+          <span className="text-body font-semibold tracking-[-0.03em] text-white">Kommently</span>
           <span className="ml-auto rounded-md bg-gray-800 px-1.5 py-0.5 text-caption font-medium text-gray-300">Admin</span>
         </div>
 
-        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4 scrollbar-thin">
+        <nav className="flex-1 space-y-3 overflow-y-auto px-3 py-2.5 scrollbar-thin">
           {NAV.map((group) => ({ ...group, items: group.items.filter((item) => !item.superadminOnly || user?.role !== 'support') }))
             .filter((group) => group.items.length > 0)
             .map((group, i) => (
             <div key={group.label || i}>
-              {group.label && <p className="mb-1.5 px-3 text-caption font-medium text-gray-500">{group.label}</p>}
-              <div className="space-y-0.5">
+              {group.label && <p className="mb-0.5 px-2.5 text-caption font-medium text-gray-400">{group.label}</p>}
+              <div>
                 {group.items.map((item) => (
                   <NavLink
                     key={item.to}
@@ -94,8 +106,8 @@ export default function AdminSidebar({ open, onClose }) {
                     end={item.end}
                     onClick={onClose}
                     className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-lg px-3 py-2 text-body-sm font-medium transition-colors ${
-                        isActive ? 'bg-gray-800 text-white' : 'text-gray-400 hover:bg-gray-800/60 hover:text-white'
+                      `flex h-10 items-center gap-2.5 rounded-lg px-2.5 text-label transition-colors lg:h-7 ${
+                        isActive ? 'bg-gray-700 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white'
                       }`
                     }
                   >
@@ -111,19 +123,19 @@ export default function AdminSidebar({ open, onClose }) {
           ))}
         </nav>
 
-        <div className="border-t border-gray-800 p-3">
+        <div className="border-t border-gray-800 p-2.5">
           <div className="flex items-center gap-1 rounded-lg">
-            <NavLink to="/account" onClick={onClose} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-gray-800/60" title="Your account">
+            <NavLink to="/account" onClick={onClose} className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-gray-800" title="Your account">
               <Avatar name={user?.name || 'Admin'} size="sm" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-body-sm font-medium">{user?.name || 'Admin'}</p>
-                <p className="truncate text-caption text-gray-400">{user?.email}</p>
+                <p className="truncate text-label text-white">{user?.name || 'Admin'}</p>
+                <p className="mt-0.5 truncate text-caption text-gray-400">{user?.email}</p>
               </div>
             </NavLink>
             <button
               type="button"
               onClick={logout}
-              className="rounded-md p-1.5 text-gray-400 transition-colors hover:bg-gray-800 hover:text-white"
+              className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-800 hover:text-white"
               title="Sign out"
               aria-label="Sign out"
             >

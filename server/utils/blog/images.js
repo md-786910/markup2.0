@@ -45,6 +45,14 @@ function dimensions(buf, type) {
   return { width: null, height: null };
 }
 
+/** Size of a JPEG, PNG, WebP or GIF from its header, or null. */
+function imageSize(buf) {
+  if (buf.length > 10 && buf.toString('ascii', 0, 3) === 'GIF') return { width: buf.readUInt16LE(6), height: buf.readUInt16LE(8) };
+  const type = sniffType(buf);
+  const size = type && dimensions(buf, type);
+  return size && size.width && size.height ? size : null;
+}
+
 /** Reads an uploaded file: { type, width, height }, type null when it isn't an allowed image. */
 async function inspectImage(filePath) {
   const buf = await fs.promises.readFile(filePath);
@@ -79,4 +87,4 @@ function toStoredPath(value) {
   return parseStoredPath(m[1]) ? m[1] : null;
 }
 
-module.exports = { TYPES, inspectImage, imageUrl, toStoredPath };
+module.exports = { imageSize, TYPES, inspectImage, imageUrl, toStoredPath };

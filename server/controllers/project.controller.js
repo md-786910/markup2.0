@@ -95,7 +95,7 @@ exports.createProject = asyncHandler(async (req, res) => {
   const { name, websiteUrl, projectType = 'website' } = req.body;
 
   // Uploads were reserved by enforceStorageQuota: refusals give them back
-  if (!name) {
+  if (typeof name !== 'string' || !name.trim()) {
     await refundUploads(req);
     return res.status(400).json({ message: 'Project name is required' });
   }
@@ -297,11 +297,15 @@ exports.getProject = asyncHandler(async (req, res) => {
     .populate('members', 'name email role lastSeen avatar');
 
   // Workspace members see the project too: offered for @mentions and presence
-  const { workspaceMemberUsers } = require('../utils/workspaces');
-  const workspaceMembers = await workspaceMemberUsers(project, 'name email role lastSeen avatar');
+  const { workspaceMemberUsers, workspaceOfProject } = require('../utils/workspaces');
+  const [workspaceMembers, workspace] = await Promise.all([
+    workspaceMemberUsers(project, 'name email role lastSeen avatar'),
+    workspaceOfProject(project),
+  ]);
   res.json({
     project: { ...project.toJSON(), shareSettings: shareSettingsFor(project.shareSettings, req.access) },
     access: req.access,
+    workspaceName: workspace?.name || '',
     workspaceMembers,
     proxyToken: signProxyToken(req.user, project._id),
   });
@@ -346,6 +350,7 @@ exports.updateProject = asyncHandler(async (req, res) => {
   const oldProjectStatus = project.projectStatus;
   const oldStatus = project.status;
 
+  if (name && typeof name !== 'string') return res.status(400).json({ message: 'Project name must be text' });
   if (name) project.name = name;
   // A new address gets a new thumbnail (the stored one of the old address is deleted after the save)
   let replacedThumbnail = null;
@@ -432,7 +437,8 @@ exports.deleteProject = asyncHandler(async (req, res) => {
 
 exports.inviteMember = asyncHandler(async (req, res) => {
   const io = req.app.get('io');
-  const { email, role: invitedRole, level: invitedLevel } = req.body;
+  const { role: invitedRole, level: invitedLevel } = req.body;
+  const email = typeof req.body.email === 'string' ? req.body.email.toLowerCase().trim() : '';
   const project = req.project;
 
   // Needs 'manage' on this project (creator, org admins, or granted)
@@ -441,6 +447,9 @@ exports.inviteMember = asyncHandler(async (req, res) => {
   }
 
   // Validate and enforce role hierarchy
+  if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ message: 'Enter a valid email address' });
+  }
   const validRoles = ['admin', 'member', 'guest'];
   const roleToAssign = validRoles.includes(invitedRole) ? invitedRole : 'member';
 
@@ -577,7 +586,8 @@ exports.inviteMember = asyncHandler(async (req, res) => {
     await sendInvitationEmail(email, req.user.name, project.name, signupUrl);
   } catch (err) {
     emailSent = false;
-    emailError = err.message || 'Unknown email error';
+    // The mail server's own words (hosts, logins) stay in the log
+    emailError = 'The email could not be sent.';
     console.error('Failed to send invitation email:', err.message);
   }
 
@@ -707,6 +717,14 @@ exports.removeMember = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: 'Cannot remove the project owner' });
   }
 
+  // Only people on this project: anyone else would get a notification, and
+  // their name would be shown, from an account id alone
+  const onProject = project.members.some((m) => m.toString() === userId)
+    || (project.memberAccess || []).some((m) => m.user.toString() === userId);
+  if (!onProject) {
+    return res.status(404).json({ message: 'This person is not a member of the project' });
+  }
+
   // Protect platform owner from being removed
   const targetUser = await User.findById(userId);
   if (targetUser && targetUser.role === 'owner') {
@@ -784,6 +802,9 @@ exports.getActivity = asyncHandler(async (req, res) => {
     Activity.countDocuments({ project: projectId }),
   ]);
 
+  // Reviewers' email addresses are for the team, not for guests
+  if (req.user.role === 'guest') activities.forEach((a) => { if (a.actorGuest) delete a.actorGuest.email; });
+
   res.json({
     activities,
     pagination: {
@@ -809,6 +830,7 @@ exports.enableShare = asyncHandler(async (req, res) => {
 
   // Review links are view-only unless a request asks otherwise
   const { password, allowComments = false, expiresAt } = req.body;
+  if (allowComments !== undefined && typeof allowComments !== 'boolean') return res.status(400).json({ message: 'allowComments must be true or false' });
   const passwordError = sharePasswordError(password);
   if (passwordError) return res.status(400).json({ message: passwordError });
   const expiryError = shareExpiryError(expiresAt);
@@ -863,6 +885,7 @@ exports.updateShare = asyncHandler(async (req, res) => {
   }
 
   const { password, allowComments, expiresAt } = req.body;
+  if (allowComments !== undefined && typeof allowComments !== 'boolean') return res.status(400).json({ message: 'allowComments must be true or false' });
   const passwordError = sharePasswordError(password);
   if (passwordError) return res.status(400).json({ message: passwordError });
   const expiryError = shareExpiryError(expiresAt);
@@ -963,6 +986,9 @@ exports.updateReviewSettings = asyncHandler(async (req, res) => {
 
   project.review = project.review || {};
 
+  if (deadlineAt && Number.isNaN(new Date(deadlineAt).getTime())) {
+    return res.status(400).json({ message: 'The deadline is not a valid date.' });
+  }
   if (deadlineAt !== undefined) {
     project.review.deadlineAt = deadlineAt ? new Date(deadlineAt) : null;
   }

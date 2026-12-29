@@ -1,0 +1,150 @@
+{
+  "hero": {
+    "eyebrow": "Teams and clients",
+    "title": "One workspace for every client",
+    "lead": "Keep each client's websites and documents in their own workspace, invite members and guests, and give everyone exactly the access they need.",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    },
+    "note": "30-day Pro trial · No credit card",
+    "workspaces": {
+      "title": "Workspaces",
+      "items": [
+        {
+          "name": "Furniture",
+          "text": "7 projects"
+        },
+        {
+          "name": "Northwind Foods",
+          "text": "3 projects"
+        },
+        {
+          "name": "Helio Labs",
+          "text": "2 projects"
+        }
+      ]
+    },
+    "access": {
+      "title": "Access to Furniture",
+      "items": [
+        {
+          "initials": "DL",
+          "name": "Dana Lee",
+          "level": "Can manage"
+        },
+        {
+          "initials": "DR",
+          "name": "Dani Rojas",
+          "level": "Can comment"
+        },
+        {
+          "initials": "CL",
+          "name": "Client (guest)",
+          "level": "Can view"
+        }
+      ]
+    },
+    "link": {
+      "title": "Client review link",
+      "url": "app.kommently.app/review/…",
+      "password": "Password",
+      "expiry": "Expires Dec 1"
+    },
+    "members": {
+      "title": "Members and guests",
+      "people": [
+        "AD",
+        "DL",
+        "DR",
+        "PS",
+        "MR"
+      ],
+      "more": "+12",
+      "text": "2 pending invites"
+    }
+  },
+  "features": {
+    "visible": true,
+    "eyebrow": "",
+    "title": "Built for agencies and in-house teams",
+    "lead": "",
+    "items": [
+      {
+        "icon": "layers",
+        "title": "Workspaces",
+        "text": "Switch between clients from the top of the Projects panel."
+      },
+      {
+        "icon": "team",
+        "title": "Members and guests",
+        "text": "Invite teammates to work and guests to review."
+      },
+      {
+        "icon": "shield",
+        "title": "Access levels",
+        "text": "Can manage, Can comment or Can view, per workspace or per project."
+      },
+      {
+        "icon": "share",
+        "title": "View-only review links",
+        "text": "Share a project with a link. Add a password and an expiry date."
+      },
+      {
+        "icon": "mail",
+        "title": "Pending invites",
+        "text": "See who has not joined yet without leaving the Team page."
+      },
+      {
+        "icon": "search",
+        "title": "Search everything",
+        "text": "Press Ctrl K to jump to a project, page or workspace."
+      }
+    ]
+  },
+  "clients": {
+    "visible": true,
+    "pill": "Clients",
+    "title": "Clients see every pin with a link, no account needed",
+    "text": "Share a view-only review link and clients follow every pin and its status. When a client should comment too, invite them as a guest and they pin feedback on the page just like your team.",
+    "points": [
+      "Password and expiry on every link",
+      "Invite clients as guests to comment",
+      "Guest feedback arrives in your workspace"
+    ],
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "View team plans",
+      "href": "/pricing"
+    },
+    "card": {
+      "icon": "lock",
+      "title": "Protected Review Link",
+      "text": "Password protected · No login required"
+    },
+    "image": {
+      "src": "/images/product/hero-review.webp",
+      "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
+    }
+  },
+  "cta": {
+    "visible": true,
+    "title": "Give each client a home",
+    "text": "",
+    "primary": {
+      "label": "Start free trial",
+      "href": "{app}/onboarding"
+    },
+    "secondary": {
+      "label": "See pricing",
+      "href": "/pricing"
+    }
+  }
+}

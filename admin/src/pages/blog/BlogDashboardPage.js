@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { getBlogStatsApi } from '../../services/blogService';
 import StatCard from '../../components/common/StatCard';
 import DataTable from '../../components/common/DataTable';
-import { Button, Card, PageHeader } from '../../components/common/ui';
+import { Button, Card, PageHeader, StatGroup } from '../../components/common/ui';
 import BlogStatus from '../../components/blog/BlogStatus';
 import { timeAgo } from '../../utils/formatters';
 import { toastError } from '../../utils/toast';
@@ -29,15 +29,15 @@ export default function BlogDashboardPage() {
         description="Posts on the website's blog. Only published posts are public."
         actions={<Button variant="primary" onClick={() => navigate('/blog/posts/new')}>New post</Button>}
       />
-      <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <StatGroup className="mb-6 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
         {stat('All posts', c?.total, '/blog/posts')}
         {stat('Published', c?.published, '/blog/posts?status=published')}
         {stat('Drafts', c?.draft, '/blog/posts?status=draft')}
         {stat('Scheduled', c?.scheduled, '/blog/posts?status=scheduled')}
         {stat('Archived', c?.archived, '/blog/posts?status=archived')}
-      </div>
+      </StatGroup>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
+      <div className="grid gap-6 items-start xl:grid-cols-[minmax(0,1fr)_18rem]">
         <Card title="Recently updated" padded={false} actions={<Link to="/blog/posts" className="text-body-sm font-medium text-blue-600 hover:text-blue-700">All posts</Link>}>
           {failed ? (
             <p className="px-5 py-10 text-center text-body-sm text-gray-500">Could not load the posts.</p>
@@ -51,13 +51,13 @@ export default function BlogDashboardPage() {
               columns={[
                 { key: 'title', label: 'Title', render: (r) => <span className="font-medium text-gray-900">{r.title}</span> },
                 { key: 'status', label: 'Status', render: (r) => <BlogStatus status={r.status} /> },
-                { key: 'updatedAt', label: 'Updated', render: (r) => `${timeAgo(r.updatedAt)}${r.updatedBy?.name ? ` by ${r.updatedBy.name}` : ''}` },
+                { key: 'updatedAt', label: 'Updated', className: 'sm:whitespace-nowrap', render: (r) => `${timeAgo(r.updatedAt)}${r.updatedBy?.name ? ` by ${r.updatedBy.name}` : ''}` },
               ]}
             />
           )}
         </Card>
         <Card title="Library">
-          <ul className="space-y-2 text-body-sm">
+          <ul className="-mx-2 -mb-2 space-y-0.5 text-body-sm">
             {[
               ['Categories', c?.categories, '/blog/categories'],
               ['Tags', c?.tags, '/blog/tags'],
@@ -65,9 +65,9 @@ export default function BlogDashboardPage() {
               ['Images', c?.media, '/blog/media'],
             ].map(([label, n, to]) => (
               <li key={label}>
-                <Link to={to} className="flex items-center justify-between rounded-lg px-2 py-1.5 text-gray-700 hover:bg-gray-50">
+                <Link to={to} className="flex items-center justify-between rounded-lg px-2 py-2 text-gray-700 transition-colors hover:bg-gray-100">
                   <span>{label}</span>
-                  <span className="tabular-nums text-gray-500">{n ?? '–'}</span>
+                  <span className="font-medium tabular-nums text-gray-900">{n ?? '–'}</span>
                 </Link>
               </li>
             ))}

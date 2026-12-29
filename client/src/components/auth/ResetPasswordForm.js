@@ -2,10 +2,13 @@ import React, { useState } from 'react';
 import PasswordInput from '../common/PasswordInput';
 import { Link, useParams } from 'react-router-dom';
 import { resetPasswordApi } from '../../services/authService';
+import { useAuthContent, usePreviewFocus } from '../../content/authContent';
 import { AuthHeading } from '../layout/AuthLayout';
 import { Banner, Button, Field, Icon } from '../kc';
 
 export default function ResetPasswordForm() {
+  const { form: c, done: d } = useAuthContent('app-reset');
+  const showDone = usePreviewFocus().startsWith('app-reset.done'); // admin preview
   const { token } = useParams();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -38,14 +41,14 @@ export default function ResetPasswordForm() {
     }
   };
 
-  if (success) {
+  if (success || showDone) {
     return (
       <div className="kc-auth-state">
         <span className="ico ok"><Icon name="check" size={20} stroke={2} /></span>
-        <h1 className="kc-display">Password reset</h1>
-        <p>Your password has been reset. You can now log in with your new password.</p>
+        <h1 className="kc-display">{d.title}</h1>
+        {d.text ? <p>{d.text}</p> : null}
         <div style={{ marginTop: 24 }}>
-          <Link to="/login" className="kc-btn pri lg block">Go to log in</Link>
+          <Link to="/login" className="kc-btn pri lg block">{d.linkLabel}</Link>
         </div>
       </div>
     );
@@ -53,20 +56,20 @@ export default function ResetPasswordForm() {
 
   return (
     <>
-      <AuthHeading title="Reset password">Enter your new password below.</AuthHeading>
+      <AuthHeading title={c.title}>{c.lead}</AuthHeading>
       <form onSubmit={handleSubmit} className="kc-auth-stack">
         {error && <Banner tone="danger">{error}</Banner>}
-        <Field id="reset-password" label="New password" hint="At least 8 characters.">
-          <PasswordInput id="reset-password" wrapperClassName="kc-pass" className="kc-input" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} placeholder="Min 8 characters" />
+        <Field id="reset-password" label={c.password.field} hint={c.password.hint}>
+          <PasswordInput id="reset-password" wrapperClassName="kc-pass" className="kc-input" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} placeholder={c.password.example} />
         </Field>
-        <Field id="reset-confirm" label="Confirm password">
-          <PasswordInput id="reset-confirm" wrapperClassName="kc-pass" className="kc-input" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required minLength={8} placeholder="Re-enter password" />
+        <Field id="reset-confirm" label={c.confirm.field}>
+          <PasswordInput id="reset-confirm" wrapperClassName="kc-pass" className="kc-input" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required minLength={8} placeholder={c.confirm.example} />
         </Field>
         <Button type="submit" variant="primary" size="lg" block loading={loading}>
-          {loading ? 'Resetting…' : 'Reset password'}
+          {loading ? c.busy : c.submit}
         </Button>
       </form>
-      <p className="kc-auth-alt"><Link to="/login" className="kc-link">Back to log in</Link></p>
+      <p className="kc-auth-alt"><Link to="/login" className="kc-link">{c.linkLabel}</Link></p>
     </>
   );
 }

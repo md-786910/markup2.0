@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { getSupportTicketApi, replySupportTicketApi, updateSupportTicketApi } from '../services/adminService';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { Avatar, Button, Card, DefinitionList, PageHeader, inputClass } from '../components/common/ui';
-import { PlanBadge, StatusBadge } from '../components/common/StatusBadge';
+import { Pill, PlanBadge, StatusBadge } from '../components/common/StatusBadge';
 import { CATEGORY_LABELS, PriorityPill, TicketStatusPill, dueLabel } from '../components/support/supportBadges';
 import { formatDateTime, formatUsd, timeAgo } from '../utils/formatters';
 import { actorName, describeAction } from '../utils/actions';
@@ -14,25 +14,27 @@ const SERVER_URL = (process.env.REACT_APP_SERVER_URL || 'http://localhost:5000')
 
 function Message({ m }) {
   const fromCustomer = m.authorType === 'customer';
-  const tone = m.internal ? 'border-amber-200 bg-amber-50' : fromCustomer ? 'border-gray-200 bg-white' : 'border-blue-100 bg-blue-50/60';
+  const tone = m.internal ? 'border-amber-200 bg-amber-50' : fromCustomer ? 'border-gray-200 bg-white' : 'border-blue-100 bg-blue-50';
   return (
-    <div className={`rounded-xl border p-4 ${tone}`}>
-      <div className="mb-2 flex items-center gap-2 text-body-sm">
-        <Avatar name={m.authorName || '?'} size="sm" />
+    <div className="flex items-start gap-3">
+      <span className="mt-2 hidden sm:block"><Avatar name={m.authorName || '?'} /></span>
+      <div className={`min-w-0 flex-1 rounded-xl border px-4 py-3.5 ${tone}`}>
+      <div className="mb-1.5 flex flex-wrap items-center gap-2 text-body-sm">
         <span className="font-medium text-gray-900">{m.authorName}</span>
-        {!fromCustomer && <span className="text-caption text-gray-500">{m.internal ? 'Internal note' : 'Kommently'}</span>}
-        <span className="ml-auto text-caption text-gray-400" title={formatDateTime(m.createdAt)}>{timeAgo(m.createdAt)}</span>
+        {!fromCustomer && <Pill tone={m.internal ? 'amber' : 'blue'}>{m.internal ? 'Internal note' : 'Kommently'}</Pill>}
+        <span className="ml-auto text-caption text-gray-500" title={formatDateTime(m.createdAt)}>{timeAgo(m.createdAt)}</span>
       </div>
       <p className="whitespace-pre-wrap break-words text-body-sm text-gray-800">{m.body}</p>
       {m.attachments?.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {m.attachments.map((a) => (
-            <a key={a.filename} href={`${SERVER_URL}/${a.path}`} target="_blank" rel="noreferrer" className="max-w-[220px] truncate rounded-md border border-gray-200 bg-white px-2 py-1 text-caption text-blue-700 hover:underline">
+            <a key={a.filename} href={`${SERVER_URL}/${a.path}`} target="_blank" rel="noreferrer" className="max-w-[260px] truncate rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-caption font-medium text-blue-700 transition-colors hover:border-gray-300">
               {a.originalName || 'Attachment'}
             </a>
           ))}
         </div>
       )}
+      </div>
     </div>
   );
 }
@@ -117,7 +119,7 @@ export default function SupportTicketPage() {
           ? <Button onClick={() => update({ status: 'resolved' }, 'Request resolved. The customer was told by email.')}>Mark resolved</Button>
           : <Button onClick={() => update({ status: 'open' }, 'Request reopened.')}>Reopen</Button>}
       >
-        <div className="mt-2 flex flex-wrap items-center gap-2 text-body-sm text-gray-500">
+        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-body-sm text-gray-500">
           <span>#{t.number}</span>
           <TicketStatusPill status={t.status} />
           <PriorityPill priority={t.priority} />
@@ -127,19 +129,19 @@ export default function SupportTicketPage() {
         </div>
       </PageHeader>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="min-w-0 space-y-4">
           {t.messages.map((m) => <Message key={m._id} m={m} />)}
           <div ref={endRef} />
 
-          <Card padded>
-            <div className="mb-3 flex gap-1 rounded-lg bg-gray-100 p-1 text-body-sm">
+          <Card padded className="sm:ml-12">
+            <div className="mb-3 flex gap-1 rounded-lg bg-gray-100 p-1 sm:inline-flex">
               {[[false, 'Reply to customer'], [true, 'Internal note']].map(([value, label]) => (
                 <button
                   key={label}
                   type="button"
                   onClick={() => setInternal(value)}
-                  className={`flex-1 rounded-md px-3 py-1.5 font-medium transition-colors ${internal === value ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-800'}`}
+                  className={`flex-1 whitespace-nowrap rounded-md px-3 py-2 text-label transition-colors ${internal === value ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-800'}`}
                 >
                   {label}
                 </button>
@@ -151,7 +153,7 @@ export default function SupportTicketPage() {
               rows={5}
               maxLength={10000}
               placeholder={internal ? 'Only admins see this.' : `Write to ${t.requester?.name?.split(' ')[0] || 'the customer'}. They get it in the app and by email.`}
-              className={`${inputClass} h-auto py-2 ${internal ? 'border-amber-200 bg-amber-50/40' : ''}`}
+              className={`${inputClass} h-auto py-2 ${internal ? 'border-amber-300 bg-amber-50' : ''}`}
             />
             <div className="mt-3 flex flex-wrap justify-end gap-2">
               {internal ? (
@@ -166,11 +168,11 @@ export default function SupportTicketPage() {
           </Card>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-4">
           <Card title="Request">
             <div className="space-y-4">
               <label className="block text-label">
-                <span className="mb-1.5 block text-gray-500">Assignee</span>
+                <span className="mb-2 block text-gray-700">Assignee</span>
                 <Select value={t.assignee?._id || ''} onChange={(e) => update({ assignee: e.target.value || null })}>
                   <option value="">Unassigned</option>
                   {/* An assignee whose account was turned off stays visible */}
@@ -181,7 +183,7 @@ export default function SupportTicketPage() {
                 </Select>
               </label>
               <label className="block text-label">
-                <span className="mb-1.5 block text-gray-500">Priority</span>
+                <span className="mb-2 block text-gray-700">Priority</span>
                 <Select value={t.priority} onChange={(e) => update({ priority: e.target.value })}>
                   <option value="urgent">Urgent</option>
                   <option value="high">High</option>
@@ -189,7 +191,7 @@ export default function SupportTicketPage() {
                 </Select>
               </label>
               <label className="block text-label">
-                <span className="mb-1.5 block text-gray-500">Status</span>
+                <span className="mb-2 block text-gray-700">Status</span>
                 <Select value={t.status} onChange={(e) => update({ status: e.target.value })}>
                   <option value="open">Open</option>
                   <option value="waiting_on_customer">Waiting on customer</option>
@@ -202,7 +204,7 @@ export default function SupportTicketPage() {
 
           <Card title="Customer">
             {org ? (
-              <Link to={`/organizations/${org._id}`} className="mb-3 flex items-center gap-3 rounded-lg border border-gray-200 p-3 hover:border-gray-300">
+              <Link to={`/organizations/${org._id}`} className="mb-3 flex items-center gap-3 rounded-lg bg-gray-50 p-3 transition-colors hover:bg-gray-100">
                 <Avatar name={org.name} square />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-body-sm font-medium text-gray-900">{org.name}</span>
@@ -227,12 +229,12 @@ export default function SupportTicketPage() {
 
           {customer.recentActivity?.length > 0 && (
             <Card title="Recent activity">
-              <ul className="space-y-2.5">
+              <ul className="space-y-3">
                 {customer.recentActivity.map((a) => (
                   <li key={a._id} className="text-body-sm">
                     <span className="font-medium text-gray-900">{actorName(a)}</span>{' '}
                     <span className="text-gray-600">{describeAction(a)}{a.project?.name ? ` in ${a.project.name}` : ''}</span>
-                    <span className="block text-caption text-gray-400">{timeAgo(a.createdAt)}</span>
+                    <span className="mt-0.5 block text-caption text-gray-500">{timeAgo(a.createdAt)}</span>
                   </li>
                 ))}
               </ul>

@@ -5,9 +5,11 @@ import { takeReturnTo } from '../../utils/returnTo';
 import PasswordInput from '../common/PasswordInput';
 import { AuthHeading } from '../layout/AuthLayout';
 import { Banner, Button, Field, Input } from '../kc';
+import { useAuthContent } from '../../content/authContent';
 import { SITE_URL } from '../../config/site';
 
 export default function LoginForm() {
+  const { login: c, signup: s } = useAuthContent('app-login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -40,17 +42,17 @@ export default function LoginForm() {
 
   return (
     <>
-      <AuthHeading title="Welcome back">Log in to your account to continue.</AuthHeading>
+      <AuthHeading title={c.title}>{c.lead}</AuthHeading>
 
       <div className="kc-auth-stack">
         {sessionMsg && <Banner tone="info">{sessionMsg}</Banner>}
         {error && <Banner tone="danger">{error}</Banner>}
 
         <form onSubmit={handleSubmit} className="kc-auth-stack">
-          <Field id="login-email" label="Email">
-            <Input id="login-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="you@example.com" />
+          <Field id="login-email" label={c.email.field}>
+            <Input id="login-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder={c.email.example} />
           </Field>
-          <Field id="login-password" label="Password">
+          <Field id="login-password" label={c.password.field}>
             <PasswordInput
               id="login-password"
               wrapperClassName="kc-pass"
@@ -59,25 +61,25 @@ export default function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              placeholder="Enter your password"
+              placeholder={c.password.example}
             />
           </Field>
           <div className="kc-auth-row" style={{ justifyContent: 'flex-end' }}>
-            <Link to="/forgot-password" className="kc-link" style={{ fontSize: 13 }}>Forgot password?</Link>
+            <Link to="/forgot-password" className="kc-link" style={{ fontSize: 13 }}>{c.forgot}</Link>
           </div>
           <div className="kc-onb-actions">
             <Button type="button" variant="secondary" size="lg" disabled={loading} onClick={() => { window.location.href = SITE_URL; }}>
-              Back
+              {c.back}
             </Button>
             <Button type="submit" variant="primary" size="lg" className="grow" loading={loading}>
-              {loading ? 'Logging in…' : 'Log in'}
+              {loading ? c.busy : c.submit}
             </Button>
           </div>
         </form>
       </div>
 
       <p className="kc-auth-alt">
-        Don&apos;t have an account? <Link to="/onboarding" state={{ from: 'login' }} className="kc-link">Start free trial</Link>
+        {s.text} <Link to="/onboarding" state={{ from: 'login' }} className="kc-link">{s.linkLabel}</Link>
       </p>
     </>
   );

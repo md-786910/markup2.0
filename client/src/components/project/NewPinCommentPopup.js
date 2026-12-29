@@ -7,6 +7,7 @@ import { createCommentApi } from '../../services/commentService';
 import { createPinApi, updatePinApi } from '../../services/pinService';
 import useEscape from '../../hooks/useEscape';
 import AttachmentChip from './AttachmentChip';
+import { commentPlainText } from '../../utils/htmlUtils';
 import { ACCEPTED_ATTACHMENT_TYPES } from '../../utils/attachmentHelpers';
 import { toastError } from '../../utils/toast';
 import { DatePicker, SelectMenu } from '../ui';
@@ -75,10 +76,7 @@ export default function NewPinCommentPopup({ pinData, projectId, onClose, onPinS
   const formats = ['bold', 'italic', 'underline', 'code', 'blockquote', 'list', 'link', 'mention'];
 
   // Strip HTML to check if content is empty
-  const isBodyEmpty = () => {
-    const text = body.replace(/<[^>]*>/g, '').trim();
-    return text.length === 0;
-  };
+  const isBodyEmpty = () => !commentPlainText(body);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
