@@ -12,7 +12,14 @@ import defaults from '../content/pages/support.json';
 // API knows only these (server/routes/support.routes.js).
 const TOPICS = ['Product support', 'Billing', 'Integrations', 'Security', 'Sales', 'Other'];
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
-const EMPTY_FORM = { name: '', email: '', topic: TOPICS[0], message: '', website: '' };
+const EMPTY_FORM = { name: '', email: '', topic: TOPICS[0], message: '', website: '', consent: false };
+
+// The consent text, with {privacy} as a link to the privacy policy
+function ConsentText({ text }) {
+  const [before, ...after] = text.split('{privacy}');
+  if (!after.length) return text;
+  return <>{before}<a href="/privacy" target="_blank" rel="noopener">Privacy policy</a>{after.join('')}</>;
+}
 
 export default function SupportPage() {
   const c = usePageContent('support', defaults);
@@ -187,6 +194,16 @@ export default function SupportPage() {
                 placeholder={labels.placeholder}
               />
             </div>
+            <label className="km-co-consent">
+              <input
+                type="checkbox"
+                name="consent"
+                required
+                checked={form.consent}
+                onChange={(event) => setForm({ ...form, consent: event.target.checked })}
+              />
+              <span><ConsentText text={labels.consent} /></span>
+            </label>
             {/* Honeypot: hidden from people, filled by bots */}
             <input
               type="text"

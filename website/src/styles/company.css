@@ -254,6 +254,9 @@
 }
 .km-co-contact-mail:hover { text-decoration: underline; }
 .km-co-form { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 44px; }
+.km-co-consent { display: flex; align-items: flex-start; gap: 10px; font: 400 13px/20px var(--font-sans); color: var(--text-secondary); cursor: pointer; }
+.km-co-consent input { flex-shrink: 0; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--brand-600); }
+.km-co-consent a { color: var(--brand-600); text-decoration: underline; }
 
 .km-select { position: relative; }
 .km-select-btn {

@@ -85,6 +85,7 @@
       "topic": "Topic",
       "message": "Message",
       "placeholder": "Share what you were trying to do and what happened.",
+      "consent": "I agree that Kommently uses my details to answer this request, as described in the {privacy}.",
       "button": "Send support request",
       "sending": "Sending…",
       "success": "Thanks, your message was sent. We'll reply by email."
