@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { SiteLayout, Hero, Section, SectionHeader, CTABand, Icon, Badge } from '../components/site';
+import OurBrands from '../components/site/ourBrands';
 import { usePageContent } from '../content/siteContent';
 import defaults from '../content/pages/use-cases.json';
 
@@ -92,6 +93,7 @@ export default function CustomersPage() {
         </div>
       </Section> : null}
 
+      <OurBrands tone="muted" copy={c.brands} />
       <CTABand {...c.cta} />
     </SiteLayout>
   );

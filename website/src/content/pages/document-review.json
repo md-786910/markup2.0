@@ -104,6 +104,12 @@
       "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
     }
   },
+  "brands": {
+    "visible": true,
+    "eyebrow": "Our brands",
+    "title": "Trusted by the brands we work with",
+    "lead": ""
+  },
   "cta": {
     "visible": true,
     "title": "Send your first document for review",

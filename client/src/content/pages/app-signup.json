@@ -46,6 +46,7 @@
       "field": "Profile photo",
       "upload": "Upload photo"
     },
+    "consent": "I agree to the {terms} and have read the {privacy}.",
     "back": "Back",
     "submit": "Continue"
   },

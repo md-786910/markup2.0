@@ -260,7 +260,7 @@ function check(name, cond, extra = '') {
   check('pending workspace invitations are listed without tokens', pendingList.data?.invitations?.length === 1 && !pendingList.data.invitations[0].token);
   const inviteInfo = await call('GET', `/api/invitations/${wsInvite.token}`);
   check('invitation page names the workspace', inviteInfo.status === 200 && /Client X/.test(inviteInfo.data.invitation.projectName));
-  const signupRes = await call('POST', '/api/auth/signup', { body: { name: 'New Client', email: 'newclient@e2e.test', password: 'Str0ng!Passw0rd', invitationToken: wsInvite.token } });
+  const signupRes = await call('POST', '/api/auth/signup', { body: { name: 'New Client', email: 'newclient@e2e.test', password: 'Str0ng!Passw0rd', acceptTerms: true, invitationToken: wsInvite.token } });
   const newClient = await User.findOne({ email: 'newclient@e2e.test' });
   check('accepting a workspace invitation joins the org and the workspace',
     signupRes.status === 201 && signupRes.data.invitedWorkspaceId === wsId && String(newClient.organization) === String(orgA._id)
@@ -272,7 +272,7 @@ function check(name, cond, extra = '') {
   // another org must not carry its role (or its projects) into this one
   const mixAdmin = await Invitation.create({ email: 'mixed@e2e.test', project: PB._id, organization: orgB._id, invitedBy: ownerB._id, role: 'admin', token: 'mixb'.repeat(16) });
   const mixGuest = await Invitation.create({ email: 'mixed@e2e.test', project: PA._id, organization: orgA._id, invitedBy: ownerA._id, role: 'guest', level: 'view', token: 'mixa'.repeat(16) });
-  const mixRes = await call('POST', '/api/auth/signup', { headers: { 'X-Forwarded-For': '10.66.0.1' }, body: { name: 'Mixed', email: 'mixed@e2e.test', password: 'Str0ng!Passw0rd', invitationToken: mixGuest.token } });
+  const mixRes = await call('POST', '/api/auth/signup', { headers: { 'X-Forwarded-For': '10.66.0.1' }, body: { name: 'Mixed', email: 'mixed@e2e.test', password: 'Str0ng!Passw0rd', acceptTerms: true, invitationToken: mixGuest.token } });
   const mixed = await User.findOne({ email: 'mixed@e2e.test' });
   check('signup applies only the invited organization\'s invitations', mixRes.status === 201 && String(mixed?.organization) === String(orgA._id)
     && mixed.role === 'guest' && (await Invitation.findById(mixAdmin._id)).status === 'pending'
@@ -846,7 +846,7 @@ function check(name, cond, extra = '') {
 
     // Onboarding creates the organization in the signup request itself
     await EV.create({ email: 'neworg@e2e.test', otpHash: EV.hashOtp('111111'), expiresAt: new Date(Date.now() + 6e5), verifiedAt: new Date() });
-    const newOrgRes = await call('POST', '/api/auth/signup', { headers: { 'X-Forwarded-For': '10.67.0.60' }, body: { name: 'New Org', email: 'neworg@e2e.test', password: 'Str0ng!Passw0rd', orgName: '  Fresh Co  ' } });
+    const newOrgRes = await call('POST', '/api/auth/signup', { headers: { 'X-Forwarded-For': '10.67.0.60' }, body: { name: 'New Org', email: 'neworg@e2e.test', password: 'Str0ng!Passw0rd', acceptTerms: true, orgName: '  Fresh Co  ' } });
     const newOrgUser = await User.findOne({ email: 'neworg@e2e.test' });
     const newOrg = newOrgUser?.organization && await Organization.findById(newOrgUser.organization);
     check('signup with an organization name creates the organization in the same request',
@@ -892,6 +892,8 @@ function check(name, cond, extra = '') {
   const resetStatuses = [];
   for (let i = 0; i < 4; i++) resetStatuses.push((await call('POST', '/api/auth/forgot-password', { body: { email: 'victim@e2e.test' } })).status);
   check('password reset emails are limited per address', resetStatuses[3] === 429 && resetStatuses[0] !== 429, resetStatuses.join(','));
+  const noTerms = await call('POST', '/api/auth/signup', { headers: { 'X-Forwarded-For': '10.67.0.61' }, body: { name: 'No Terms', email: 'noterms@e2e.test', password: 'Str0ng!Passw0rd' } });
+  check('sign up needs the consent checkbox, which is stored', noTerms.status === 400 && /agree/.test(noTerms.data?.message || '') && !!(await User.findOne({ email: 'newclient@e2e.test' }))?.termsAcceptedAt, `${noTerms.status}`);
   const shortPw = await call('POST', '/api/auth/signup', { body: { name: 'S', email: 'short@e2e.test', password: '1234567' } });
   check('passwords shorter than 8 characters are rejected', shortPw.status === 400 && /8/.test(shortPw.data?.message || ''), shortPw.data?.message);
 
@@ -922,10 +924,12 @@ function check(name, cond, extra = '') {
   // --- website contact form
   process.env.SUPPORT_EMAIL = 'support@e2e.test';
   const supportMail = () => sentMail.filter((m) => m.startsWith('sendSupportRequest:'));
-  const goodMsg = { name: 'Visitor', email: 'visitor@e2e.test', topic: 'Billing', message: 'Can I pay yearly for the Pro plan?' };
+  const goodMsg = { name: 'Visitor', email: 'visitor@e2e.test', topic: 'Billing', message: 'Can I pay yearly for the Pro plan?', consent: true };
   const sentOk = await call('POST', '/api/support/contact', { body: goodMsg });
   check('contact form sends the message to the support inbox', sentOk.status === 201 && supportMail().length === 1, `${sentOk.status}`);
   const badMsg = await call('POST', '/api/support/contact', { body: { ...goodMsg, email: 'nope' } });
+  const noConsent = await call('POST', '/api/support/contact', { body: { ...goodMsg, consent: false } });
+  check('contact form needs consent', noConsent.status === 400 && supportMail().length === 1, `${noConsent.status}`);
   const botMsg = await call('POST', '/api/support/contact', { body: { ...goodMsg, website: 'http://spam' } });
   check('contact form rejects invalid input and silently drops bots', badMsg.status === 400 && botMsg.status === 200 && supportMail().length === 1);
 
@@ -1844,7 +1848,7 @@ function check(name, cond, extra = '') {
       && (await call('GET', `/api/invitations/${storedInv?.token}`)).status === 404);
     const legacyInv = await Invitation.create({ email: 'legacy-invite@e2e.test', project: sp._id, organization: sOrg._id, invitedBy: sOwner._id, role: 'member', token: 'legacy00'.repeat(8) });
     check('plaintext invitation tokens from before hashing still work', (await call('GET', `/api/invitations/${legacyInv.token}`)).status === 200);
-    const hashedSignup = await call('POST', '/api/auth/signup', { headers: ip(30), body: { name: 'Hashed Invite', email: 'hashed-invite@e2e.test', password: 'Str0ng!Passw0rd', invitationToken: rawInvToken } });
+    const hashedSignup = await call('POST', '/api/auth/signup', { headers: ip(30), body: { name: 'Hashed Invite', email: 'hashed-invite@e2e.test', password: 'Str0ng!Passw0rd', acceptTerms: true, invitationToken: rawInvToken } });
     check('signup accepts the raw token of a hashed invitation', hashedSignup.status === 201 && String((await User.findOne({ email: 'hashed-invite@e2e.test' }))?.organization) === String(sOrg._id), `${hashedSignup.status} ${hashedSignup.data?.message || ''}`);
     const resend = await call('POST', `/api/invitations/${legacyInv._id}/resend`, { user: sOwner });
     const resendMail = [...sentMailArgs].reverse().find((m) => m.name === 'sendInvitationEmail' && m.to === 'legacy-invite@e2e.test');

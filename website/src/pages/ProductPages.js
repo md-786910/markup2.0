@@ -3,6 +3,7 @@ import { SiteLayout, FeatureGrid, ContentSplit, StepList, IntegrationGrid, CTABa
 import { HeroFiles, HeroHub, HeroBento } from '../components/site/productHeroes';
 import { HeroStory, StatusColumns, Deadlines } from '../components/site/approvals';
 import { HeroAnatomy, Surfaces, Devices } from '../components/site/websiteReview';
+import OurBrands from '../components/site/ourBrands';
 import { usePageContent } from '../content/siteContent';
 import websiteReview from '../content/pages/website-review.json';
 import documentReview from '../content/pages/document-review.json';
@@ -24,6 +25,7 @@ export function WebsiteReviewPage() {
       <Devices {...c.devices} />
       <ContentSplit tone="muted" c={c.tasks} />
       <StepList tone="light" {...c.steps} />
+      <OurBrands tone="muted" copy={c.brands} />
       <CTABand {...c.cta} />
     </SiteLayout>
   );
@@ -36,6 +38,7 @@ export function DocumentReviewPage() {
       <HeroFiles {...c.hero} />
       <FeatureGrid {...c.features} />
       <ContentSplit tone="muted" reverse c={c.workflow} />
+      <OurBrands tone="light" copy={c.brands} />
       <CTABand {...c.cta} />
     </SiteLayout>
   );
@@ -50,6 +53,7 @@ export function ApprovalsPage() {
       <ContentSplit tone="light" c={c.board} />
       <Deadlines tone="muted" {...c.deadlines} />
       <FeatureGrid {...c.features} />
+      <OurBrands tone="muted" copy={c.brands} />
       <CTABand {...c.cta} />
     </SiteLayout>
   );
@@ -62,6 +66,7 @@ export function IntegrationsPage() {
       <HeroHub {...c.hero} />
       <IntegrationGrid tone="light" {...c.providers} />
       <FeatureGrid tone="muted" cols={4} {...c.events} />
+      <OurBrands tone="light" copy={c.brands} />
       <CTABand {...c.cta} />
     </SiteLayout>
   );
@@ -74,6 +79,7 @@ export function TeamsPage() {
       <HeroBento {...c.hero} />
       <FeatureGrid {...c.features} />
       <ContentSplit tone="muted" c={c.clients} />
+      <OurBrands tone="light" copy={c.brands} />
       <CTABand {...c.cta} />
     </SiteLayout>
   );

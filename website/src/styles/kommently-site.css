@@ -3407,3 +3407,78 @@ a.kc-card {
   width: 100%;
   height: auto;
 }
+
+/* Our brands: a wall of logo cards; an incomplete last row is centred */
+.km-brands-list {
+  --cols: 6;
+  --gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.km-brands-list li {
+  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+}
+
+.km-brands-list li > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  transition: border-color .15s ease;
+}
+
+.km-brands-list a:hover {
+  border-color: var(--slate-400);
+}
+
+.km-brands-list img {
+  display: block;
+  max-width: min(100%, 136px);
+  max-height: 56px;
+  object-fit: contain;
+}
+
+.km-brands-list span {
+  font: 600 15px/20px var(--font-sans);
+  color: var(--slate-700);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  .km-brands-list {
+    --cols: 4;
+  }
+}
+
+@media (max-width: 640px) {
+  .km-brands-list {
+    --cols: 3;
+    --gap: 8px;
+  }
+
+  .km-brands-list li > * {
+    height: 76px;
+    padding: 10px 2px;
+  }
+
+  .km-brands-list img {
+    max-width: 84%;
+    max-height: 44px;
+  }
+
+  .km-brands-list span {
+    font-size: 11px;
+    line-height: 15px;
+  }
+}

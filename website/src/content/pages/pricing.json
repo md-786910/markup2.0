@@ -140,6 +140,12 @@
       "href": "/support"
     }
   },
+  "brands": {
+    "visible": true,
+    "eyebrow": "Our brands",
+    "title": "Trusted by the brands we work with",
+    "lead": ""
+  },
   "cta": {
     "visible": true,
     "title": "Your next review round starts with a link",

@@ -12,11 +12,13 @@ const LABELS = {
   setup: 'How reviewers open the site', noInstall: 'Nothing to install', docs: 'PDFs and images', devInfo: 'Developer details', board: 'Task board', free: 'Free plan', from: 'Paid plans from',
   field: 'Name of the field', example: 'Example inside the field', hint: 'Hint under the field', step: 'Name in the list of steps', submit: 'Main button', busy: 'Main button while it is working', back: 'Back button', upload: 'Upload text', linkLabel: 'Text of the link', banner: 'Blue note',
   updated: 'Date line under the title', anchor: 'Address of the section',
+  consent: 'Consent checkbox',
   linkedin: 'LinkedIn page', x: 'X (Twitter) page', facebook: 'Facebook page',
 };
 
 // Sections, and fields whose last name says too little
 const PATH_LABELS = {
+  brands: 'Our brands', 'brands.items.name': 'Brand name', 'brands.items.image': 'Logo', 'brands.items.href': 'Website',
   board: 'Task board', projects: 'Projects and workspaces', pricing: 'Pricing', integrations: 'Integrations', providers: 'Integrations', story: 'Story', principles: 'Principles', promises: 'Promises',
   talk: 'Get in touch', surfaces: 'Kinds of pages you can review', devices: 'Screen sizes', tasks: 'Tasks', workflow: 'Workflow', states: 'Review statuses', deadlines: 'Deadlines', clients: 'Client workspaces',
   events: 'What is sent', teams: 'Teams', access: 'Access levels and roles', plans: 'Plan cards', tiers: 'Plan comparison table', market: 'Price comparison with other tools', options: 'Ways to get help', contact: 'Contact form',
@@ -62,10 +64,13 @@ const HELP = {
   eyebrow: 'Leave empty to hide it.', pill: 'Leave empty to hide it.',
   primary: 'The blue button. Empty the text to hide it.',
   secondary: 'Empty the text to hide it.',
+  consent: 'People must tick this before they can send the form.',
   imageLabel: 'Read aloud to visitors who can’t see the picture. Not shown on the page.',
 };
 const PATH_HELP = {
   'hero.title': 'The main headline. Search engines read it too, so say what the page is about.',
+  'brands.lead': 'Leave empty to hide it. The logos are the same on every page: change them on the Home page, under Our brands.',
+  'brands.items.image': 'Without a logo, the brand name is shown.', 'brands.items.href': 'Opens in a new tab. Leave empty to show the logo without a link.',
   'hero.updated': 'Change the date when you change what the page says.',
   'contents.title': 'The list under it is made from the section titles.',
   sections: 'Click a section to change it. The numbers are part of the titles: adjust them when you add, move or remove a section.',
@@ -84,7 +89,7 @@ const EXAMPLE = 'Sample text inside the picture. It is only there to show how Ko
 
 // What one item of a list is called, for its buttons
 const ITEM = {
-  'faq.items': 'question', 'sections.items': 'section', points: 'bullet point', 'nav.products': 'page', 'nav.links': 'link', 'footer.columns.links': 'link', 'footer.legal': 'link', 'market.tools': 'tool', 'tool.sources': 'address', people: 'person',
+  'brands.items': 'brand', 'faq.items': 'question', 'sections.items': 'section', points: 'bullet point', 'nav.products': 'page', 'nav.links': 'link', 'footer.columns.links': 'link', 'footer.legal': 'link', 'market.tools': 'tool', 'tool.sources': 'address', people: 'person',
   'steps.items': 'step', 'features.items': 'feature', 'why.items': 'reason', 'story.paragraphs': 'paragraph', 'hero.files': 'file', 'other.items.tools': 'tool', 'hero.checks': 'point', 'hero.before.questions': 'question',
 };
 
@@ -119,7 +124,7 @@ export const optionLabel = (o) => OPTION_LABELS[o] || sentence(o);
 export const isRichText = (path) => /^sections\.items\.\d+\.text$/.test(path);
 
 /** Notes about words in a text that the website fills in by itself. */
-const TOKENS = { starterPrice: 'the price of Starter', proPrice: 'the price of Pro', price: 'our lowest paid price', members: 'its team members', plan: 'its plan name', freeProjects: 'projects on the free plan', freeMembers: 'members on the free plan', checkedOn: 'the date in Comparison facts', trial: 'the length of the trial', trialDays: 'the number of trial days', organization: 'the workspace name they entered', inviter: 'who invited them', project: 'the project or workspace' };
+const TOKENS = { terms: 'a link to the Terms of service', privacy: 'a link to the Privacy policy', starterPrice: 'the price of Starter', proPrice: 'the price of Pro', price: 'our lowest paid price', members: 'its team members', plan: 'its plan name', freeProjects: 'projects on the free plan', freeMembers: 'members on the free plan', checkedOn: 'the date in Comparison facts', trial: 'the length of the trial', trialDays: 'the number of trial days', organization: 'the workspace name they entered', inviter: 'who invited them', project: 'the project or workspace' };
 export function filledIn(text, path = '') {
   const words = [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))].filter((w) => TOKENS[w]);
   if (words.length) return `Filled in automatically, keep as written: ${words.map((w) => `{${w}} = ${TOKENS[w]}`).join(', ')}.`;

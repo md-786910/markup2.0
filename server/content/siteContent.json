@@ -153,6 +153,203 @@
       "button": "Open in Kommently"
      }
     },
+    "brands": {
+     "visible": true,
+     "eyebrow": "Our brands",
+     "title": "Trusted by the brands we work with",
+     "lead": "From engineering and energy companies to restaurants, salons and family businesses: these brands use our products and services.",
+     "items": [
+      {
+       "name": "AM Pioneers",
+       "image": {
+        "src": "/images/brands/am-pioneers.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Bright Jobs",
+       "image": {
+        "src": "/images/brands/bright-jobs.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Elektro Schwendinger",
+       "image": {
+        "src": "/images/brands/elektro-schwendinger.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Stromgalerie",
+       "image": {
+        "src": "/images/brands/stromgalerie.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "AM Pioneers FlexMIM",
+       "image": {
+        "src": "/images/brands/flexmim.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "SolXperts",
+       "image": {
+        "src": "/images/brands/solxperts.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Kroneggerhof",
+       "image": {
+        "src": "/images/brands/kroneggerhof.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Wirt auf da Hoad",
+       "image": {
+        "src": "/images/brands/wirt-auf-da-hoad.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Hair & Beauty Lounge",
+       "image": {
+        "src": "/images/brands/hair-beauty-lounge.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Digital Astetix",
+       "image": {
+        "src": "/images/brands/digital-astetix.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Waldmoos",
+       "image": {
+        "src": "/images/brands/waldmoos.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Holzbau Spiegl",
+       "image": {
+        "src": "/images/brands/holzbau-spiegl.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "A Augenhöhe",
+       "image": {
+        "src": "/images/brands/a-augenhoehe.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Bright Digital Austria",
+       "image": {
+        "src": "/images/brands/bright-digital-austria.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Württembergische Werte",
+       "image": {
+        "src": ""
+       },
+       "href": ""
+      },
+      {
+       "name": "Grandios",
+       "image": {
+        "src": "/images/brands/grandios.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Nebel",
+       "image": {
+        "src": "/images/brands/nebel.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Wirt des Vertrauens",
+       "image": {
+        "src": ""
+       },
+       "href": ""
+      },
+      {
+       "name": "Bright Consulting",
+       "image": {
+        "src": "/images/brands/bright-consulting.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Bright Digital Germany",
+       "image": {
+        "src": "/images/brands/bright-digital-germany.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Bright Group",
+       "image": {
+        "src": "/images/brands/bright-group.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "LeanPort",
+       "image": {
+        "src": "/images/brands/leanport.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Limofahr",
+       "image": {
+        "src": "/images/brands/limofahr.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Project Management Application",
+       "image": {
+        "src": "/images/brands/project-management.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Leave Management Application",
+       "image": {
+        "src": "/images/brands/leave-management.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Umzugsfirma Junker Berlin",
+       "image": {
+        "src": "/images/brands/umzugsfirma-junker.webp"
+       },
+       "href": ""
+      },
+      {
+       "name": "Stemotics",
+       "image": {
+        "src": "/images/brands/stemotics.webp"
+       },
+       "href": ""
+      }
+     ]
+    },
     "steps": {
      "visible": true,
      "eyebrow": "How it works",
@@ -470,6 +667,12 @@
       "href": "/support"
      }
     },
+    "brands": {
+     "visible": true,
+     "eyebrow": "Our brands",
+     "title": "Trusted by the brands we work with",
+     "lead": ""
+    },
     "cta": {
      "visible": true,
      "title": "Your next review round starts with a link",
@@ -614,6 +817,12 @@
       ]
      }
     },
+    "brands": {
+     "visible": true,
+     "eyebrow": "Our brands",
+     "title": "Trusted by the brands we work with",
+     "lead": "From engineering and energy companies to restaurants, salons and family businesses."
+    },
     "cta": {
      "visible": true,
      "title": "Your next review round starts with a link",
@@ -750,6 +959,12 @@
       "href": "/support#contact"
      }
     },
+    "brands": {
+     "visible": true,
+     "eyebrow": "Our brands",
+     "title": "Trusted by the brands we work with",
+     "lead": "These brands use our products and services."
+    },
     "cta": {
      "visible": true,
      "title": "Your next review round starts with a link",
@@ -864,6 +1079,7 @@
       "topic": "Topic",
       "message": "Message",
       "placeholder": "Share what you were trying to do and what happened.",
+      "consent": "I agree that Kommently uses my details to answer this request, as described in the {privacy}.",
       "button": "Send support request",
       "sending": "Sending…",
       "success": "Thanks, your message was sent. We'll reply by email."
@@ -1028,6 +1244,12 @@
       }
      ]
     },
+    "brands": {
+     "visible": true,
+     "eyebrow": "Our brands",
+     "title": "Trusted by the brands we work with",
+     "lead": ""
+    },
     "cta": {
      "visible": true,
      "title": "Try it on your next page",
@@ -1160,6 +1382,12 @@
       "src": "/images/product/app-projects.webp",
       "alt": "The Kommently Projects page: project cards with review status, open and resolved counts, filtered by view and type"
      }
+    },
+    "brands": {
+     "visible": true,
+     "eyebrow": "Our brands",
+     "title": "Trusted by the brands we work with",
+     "lead": ""
     },
     "cta": {
      "visible": true,
@@ -1408,6 +1636,12 @@
       }
      ]
     },
+    "brands": {
+     "visible": true,
+     "eyebrow": "Our brands",
+     "title": "Trusted by the brands we work with",
+     "lead": ""
+    },
     "cta": {
      "visible": true,
      "title": "Give every project a clear status",
@@ -1508,6 +1742,12 @@
        "text": "When a resolved pin needs more work."
       }
      ]
+    },
+    "brands": {
+     "visible": true,
+     "eyebrow": "Our brands",
+     "title": "Trusted by the brands we work with",
+     "lead": ""
     },
     "cta": {
      "visible": true,
@@ -1671,6 +1911,12 @@
       "src": "/images/product/hero-review.webp",
       "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
      }
+    },
+    "brands": {
+     "visible": true,
+     "eyebrow": "Our brands",
+     "title": "Trusted by the brands we work with",
+     "lead": "From engineering and energy companies to restaurants, salons and family businesses."
     },
     "cta": {
      "visible": true,
@@ -3631,6 +3877,7 @@
       "field": "Profile photo",
       "upload": "Upload photo"
      },
+     "consent": "I agree to the {terms} and have read the {privacy}.",
      "back": "Back",
      "submit": "Continue"
     },
@@ -3685,6 +3932,7 @@
       "example": "Min 8 characters",
       "hint": "At least 8 characters."
      },
+     "consent": "I agree to the {terms} and have read the {privacy}.",
      "submit": "Join project",
      "busy": "Creating account…"
     },

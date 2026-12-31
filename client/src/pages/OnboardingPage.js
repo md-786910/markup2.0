@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { updateOrganizationApi, uploadAvatarApi, validateEmailApi, sendOtpApi, verifyOtpApi } from '../services/authService';
 import { getPublicPlansApi, createCheckoutSessionApi, verifyPaymentApi, upgradePlanApi, getBillingConfigApi } from '../services/billingService';
 import AuthLayout, { AuthHeading } from '../components/layout/AuthLayout';
+import ConsentCheckbox from '../components/auth/ConsentCheckbox';
 import PasswordInput from '../components/common/PasswordInput';
 import { Badge, Banner, Button, Field, Icon, Input, Progress, cx } from '../components/kc';
 import { track } from '../monitoring/analytics';
@@ -77,6 +78,7 @@ export default function OnboardingPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [consent, setConsent] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [passwordError, setPasswordError] = useState('');
 
@@ -194,7 +196,7 @@ export default function OnboardingPage() {
 
   const handleAccountNext = (e) => {
     e.preventDefault();
-    if (!emailVerified) return;
+    if (!emailVerified || !consent) return;
     if (!name.trim() || !password || password.length < 8) return;
     if (password !== confirmPassword) {
       setPasswordError('Passwords do not match');
@@ -269,7 +271,7 @@ export default function OnboardingPage() {
       // failure in between can't leave an account without an organization.
       // The call below still sets the logo (and the name, unchanged).
       if (!signedUpRef.current) {
-        await signup(name, email, password, undefined, orgName.trim());
+        await signup(name, email, password, undefined, orgName.trim(), consent);
         signedUpRef.current = true;
       }
       await wait(400); // small minimum so the checklist doesn't pop
@@ -655,11 +657,13 @@ export default function OnboardingPage() {
                 </div>
               </Field>
 
+              <ConsentCheckbox text={c.account.consent} checked={consent} onChange={setConsent} />
+
               <div className="kc-onb-actions">
                 <Button variant="secondary" size="lg" onClick={handleBack}>{c.account.back}</Button>
                 <Button type="submit" variant="primary" size="lg" className="grow"
-                  disabled={!IS_PREVIEW && (!emailVerified || !name.trim() || password.length < 8 || password !== confirmPassword)}
-                  title={!emailVerified ? 'Verify your email to continue' : undefined}>
+                  disabled={!IS_PREVIEW && (!emailVerified || !name.trim() || password.length < 8 || password !== confirmPassword || !consent)}
+                  title={!emailVerified ? 'Verify your email to continue' : !consent ? 'Tick the box above to continue' : undefined}>
                   {c.account.submit}
                 </Button>
               </div>

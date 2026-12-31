@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import PlanCards, { useTrialDays, usePlansData } from '../components/PlanCards';
 import { SiteLayout, Section, SectionHeader, FAQ as FaqBlock, CTABand, Icon, SmartLink } from '../components/site';
 import { TrialText } from '../utils/livePlans';
+import OurBrands from '../components/site/ourBrands';
 import { usePageContent } from '../content/siteContent';
 import defaults from '../content/pages/pricing.json';
 
@@ -168,6 +169,7 @@ export default function PricingPage() {
         </p>
       </FaqBlock>
 
+      <OurBrands tone="light" copy={c.brands} />
       <CTABand {...c.cta} />
     </SiteLayout>
   );

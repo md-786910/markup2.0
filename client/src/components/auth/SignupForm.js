@@ -8,6 +8,7 @@ import { fill, useAuthContent } from '../../content/authContent';
 import { IS_PREVIEW } from '../../content/preview';
 import { AuthHeading } from '../layout/AuthLayout';
 import { Banner, Button, Field, Icon, Input } from '../kc';
+import ConsentCheckbox from './ConsentCheckbox';
 
 // The admin preview has no invitation of its own
 const SAMPLE = { invitedBy: 'Dana Lee', projectName: 'Furniture', email: '' };
@@ -17,6 +18,7 @@ export default function SignupForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [consent, setConsent] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [invitation, setInvitation] = useState(IS_PREVIEW ? SAMPLE : null);
@@ -52,7 +54,7 @@ export default function SignupForm() {
     setError('');
     setLoading(true);
     try {
-      const data = await signup(name, email, password, token);
+      const data = await signup(name, email, password, token, undefined, consent);
       // Invited to a workspace: open it on the dashboard
       if (data?.invitedWorkspaceId) rememberWorkspace(data.user?.organization, data.invitedWorkspaceId);
       navigate(data?.invitedProjectId ? `/project/${data.invitedProjectId}` : '/dashboard');
@@ -114,6 +116,7 @@ export default function SignupForm() {
         <Field id="signup-password" label={c.password.field} hint={c.password.hint}>
           <PasswordInput id="signup-password" wrapperClassName="kc-pass" className="kc-input" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} placeholder={c.password.example} />
         </Field>
+        <ConsentCheckbox text={c.consent} checked={consent} onChange={setConsent} />
         <Button type="submit" variant="primary" size="lg" block loading={loading}>
           {loading ? c.busy : invitation ? c.submit : 'Create account'}
         </Button>

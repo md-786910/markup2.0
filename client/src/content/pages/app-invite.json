@@ -18,6 +18,7 @@
       "example": "Min 8 characters",
       "hint": "At least 8 characters."
     },
+    "consent": "I agree to the {terms} and have read the {privacy}.",
     "submit": "Join project",
     "busy": "Creating account…"
   },

@@ -30,6 +30,8 @@ router.post('/contact', supportLimiter, asyncHandler(async (req, res) => {
   if (message.length < 10) return res.status(400).json({ message: 'Please add a few more details (at least 10 characters).' });
   if (message.length > 5000) return res.status(400).json({ message: 'Please keep your message under 5,000 characters.' });
 
+  if (body.consent !== true) return res.status(400).json({ message: 'Please tick the box to agree before sending.' });
+
   const inbox = supportInbox();
   if (!inbox) return res.status(503).json({ message: 'Support email is not configured. Please email us directly.' });
 

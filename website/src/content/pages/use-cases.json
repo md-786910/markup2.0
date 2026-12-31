@@ -115,6 +115,12 @@
       ]
     }
   },
+  "brands": {
+    "visible": true,
+    "eyebrow": "Our brands",
+    "title": "Trusted by the brands we work with",
+    "lead": "From engineering and energy companies to restaurants, salons and family businesses."
+  },
   "cta": {
     "visible": true,
     "title": "Your next review round starts with a link",

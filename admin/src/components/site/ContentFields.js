@@ -26,6 +26,8 @@ const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const LONG = new Set(['text', 'lead', 'answer', 'quote', 'summary', 'note', 'how']);
 const LONG_LIST = /paragraphs$/;
 const CELL = /^(tool\.values|table\.kommently)\.\w+$/;
+// Logos in a list: any shape, and no original to go back to
+const LOGO = /^brands\.items\.\d+\.image$/;
 const URL_FIELD = /(^|\.)href$|^footer\.social\.\w+$/;
 
 function sizeOf(path, sizes) {
@@ -204,26 +206,29 @@ function useImageSize(url) {
   return size;
 }
 
-/** Preview, size advice, Replace and, once changed, Use original. `src` is a stored path, `images` maps it to its address. */
-export function ImagePick({ label, src, original, fallback, size: wanted, images, onImage, onPick, onReset }) {
+/** Preview, size advice, Replace and, once changed, Use original (a `logo` can be removed instead). `src` is a stored path, `images` maps it to its address. */
+export function ImagePick({ label, logo = false, src, original, fallback, size: wanted, images, onImage, onPick, onReset }) {
   const [open, setOpen] = useState(false);
   const [picked, setPicked] = useState(null); // { path, size in bytes }
   const url = images[src || fallback];
   const size = useImageSize(url);
   const originalSize = useImageSize(images[original || fallback]);
   const ideal = wanted || originalSize;
-  const offShape = size && ideal && Math.abs(size.w / size.h / (ideal.w / ideal.h) - 1) > 0.03;
-  const tooSmall = size && ideal && size.w < ideal.w * 0.75;
+  const offShape = !logo && size && ideal && Math.abs(size.w / size.h / (ideal.w / ideal.h) - 1) > 0.03;
+  const tooSmall = !logo && size && ideal && size.w < ideal.w * 0.75;
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-        <img src={url} alt="" className="h-28 w-44 shrink-0 rounded-lg border border-gray-200 bg-gray-50 object-contain" />
+        {url
+          ? <img src={url} alt="" className={`h-28 w-44 shrink-0 rounded-lg border border-gray-200 object-contain ${logo ? 'bg-white p-3' : 'bg-gray-50'}`} />
+          : <span className="flex h-28 w-44 shrink-0 items-center justify-center rounded-lg border border-dashed border-gray-300 bg-gray-50 text-caption text-gray-500">No image yet</span>}
         <div className="min-w-0">
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" onClick={() => setOpen(true)}>Replace image</Button>
-            {src !== original && <Button size="sm" variant="ghost" onClick={onReset}>Use original</Button>}
+            <Button size="sm" onClick={() => setOpen(true)}>{logo ? (src ? 'Replace logo' : 'Add logo') : 'Replace image'}</Button>
+            {logo ? src && <Button size="sm" variant="ghost" onClick={onReset}>Remove logo</Button> : src !== original && <Button size="sm" variant="ghost" onClick={onReset}>Use original</Button>}
           </div>
-          {ideal && <p className="mt-2 text-caption text-gray-500">Best size: {ideal.w} × {ideal.h} pixels. JPEG, PNG or WebP, up to 5 MB.</p>}
+          {logo && <p className="mt-2 text-caption text-gray-500">Best: a PNG or WebP with a transparent background, about 400 pixels wide, that is readable on white. Up to 5 MB.</p>}
+          {!logo && ideal && <p className="mt-2 text-caption text-gray-500">Best size: {ideal.w} × {ideal.h} pixels. JPEG, PNG or WebP, up to 5 MB.</p>}
         </div>
       </div>
       {src !== original && (offShape || tooSmall) && (
@@ -385,12 +390,13 @@ function ContentField({ name, path, base, value, onChange, ctx }) {
       <FieldBox {...box} group>
         <ImagePick
           label={label}
+          logo={LOGO.test(path)}
           src={value.src}
           original={base.src}
           images={ctx.images}
           onImage={ctx.onImage}
           onPick={(item) => onChange('alt' in base ? { src: item.path, alt: item.alt || value.alt } : { src: item.path })}
-          onReset={() => onChange(base)}
+          onReset={() => onChange(LOGO.test(path) ? { ...base, src: '' } : base)}
         />
         {'alt' in base && <><label className="mt-3 block">
           <span className="mb-1 block text-caption text-gray-500">Description (alt text)</span>
@@ -417,7 +423,7 @@ function ContentField({ name, path, base, value, onChange, ctx }) {
   if (URL_FIELD.test(path)) {
     return (
       <FieldBox {...box} exact onUndo={undo}>
-        {name === 'href' && !path.startsWith('market.')
+        {name === 'href' && !/^(market|brands)\./.test(path)
           ? <LinkTarget label={label} value={value} pages={ctx.links} onChange={onChange} />
           : <input aria-label={label} className={inputClass} value={value} placeholder="https://…" onChange={(e) => onChange(e.target.value.trim())} />}
       </FieldBox>

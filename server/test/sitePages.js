@@ -189,6 +189,7 @@ const site = http.createServer((req, res) => {
       ['the reset button', 'app-reset', (b) => { b.content.form.submit = ''; }],
       ['a link', 'app-login', (b) => { b.content.signup.linkLabel = ''; }],
     ]) check(`${name} of these screens can't lose its text`, (await save(key, change)).data.reason === 'can’t be empty.');
+    check('the consent text keeps its links', (await save('app-signup', (b) => { b.content.account.consent = 'I agree'; })).data.reason?.includes('{terms}') && (await save('support', (b) => { b.content.contact.form.consent = ''; })).data.reason === 'can’t be empty.');
     check('the blue note can be emptied', (await save('app-signup', (b) => { b.content.organization.banner = ''; })).status === 200);
 
     // --- the password reset email
@@ -288,6 +289,16 @@ const site = http.createServer((req, res) => {
     check('an uploaded image is stored by path', img.status === 200 && img.data.page.seo.ogImage === media.path, img.text.slice(0, 200));
     await save('home', (b) => { b.content.hero.image = { src: media.path, alt: 'Alt' }; });
     check('the public content has its full address', /^https?:\/\/.+\/uploads\/1111/.test((await call('GET', '/api/site-content', { token: null })).data.pages.home.content.hero.image.src));
+    // Our brands: logos from the media library, no logo = the name, in the readable text
+    const brands = await save('home', (b) => { b.content.brands.items = [{ name: 'Acme & Co', image: { src: media.path }, href: 'https://acme.test/' }, { name: 'No logo', image: { src: '' }, href: '' }]; });
+    const wall = (await call('GET', '/api/site-content', { token: null })).data.pages.home?.content.brands?.items;
+    check('brands can be changed, a logo and an address are optional', brands.status === 200 && wall?.length === 2 && /^https?:.+\/uploads\/1111/.test(wall[0].image.src) && wall[1].image.src === '', brands.text.slice(0, 200));
+    check('brand names are in the readable text', (await call('GET', '/api/site-page/', { token: null })).text.includes('<li>Acme &amp; Co</li><li>No logo</li>'));
+    check('the other pages show the same brands', (await call('GET', '/api/site-page/pricing', { token: null })).text.includes('<li>Acme &amp; Co</li><li>No logo</li>'));
+    await bad('a brand needs a name', 'home', (b) => { b.content.brands.items[0].name = ''; }, 'empty');
+    await bad('brand links are checked', 'home', (b) => { b.content.brands.items[0].href = 'javascript:alert(1)'; }, 'not a link');
+    await bad('logos from elsewhere are refused', 'home', (b) => { b.content.brands.items[0].image.src = 'https://evil.test/x.png'; }, 'media library');
+    await bad('at most 60 brands', 'home', (b) => { b.content.brands.items = Array(61).fill(b.content.brands.items[0]); }, '1 to 60');
     const about = (await call('GET', '/api/site-page/about', { token: null })).text;
     check('og:image and twitter:image change', (about.match(/content="https?:\/\/[^"]+\/uploads\/1111[^"]*"/g) || []).length === 2 && !about.includes('og:image:width'));
     check('an image a landing page uses can\'t be deleted', (await call('DELETE', `/api/admin/blog/media/${media._id}`)).status === 409);
@@ -300,7 +311,7 @@ const site = http.createServer((req, res) => {
     check('two saves at once: one wins', both.map((x) => x.status).sort().join() === '200,409');
     const history = (await get('home')).history;
     const old = await call('GET', '/api/admin/site-pages/home/versions/2');
-    check('earlier versions can be read back', history.length === 4 && old.data.content.hero.title === 'New <b>headline</b> & more' && old.data.content.hero.lead.length > 10);
+    check('earlier versions can be read back', history.length === 5 && old.data.content.hero.title === 'New <b>headline</b> & more' && old.data.content.hero.lead.length > 10);
     check('unknown version: 404', (await call('GET', '/api/admin/site-pages/home/versions/99')).status === 404);
     const { defaults } = await get('home');
     await save('home', (b) => { b.content = defaults.content; b.seo = defaults.seo; });

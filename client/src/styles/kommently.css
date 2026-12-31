@@ -1525,6 +1525,19 @@ a.kc-card {
   margin: 0;
 }
 
+.kc-check.kc-auth-consent {
+  display: flex;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+
+.kc-auth-consent input {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 .kc-section {
   background: var(--surface);
   border: 1px solid var(--border);

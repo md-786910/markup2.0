@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLink, SiteLayout, Container, CTABand, CtaLink, Icon, PinNumber } from '../components/site';
 import { TrialText } from '../utils/livePlans';
+import OurBrands from '../components/site/ourBrands';
 import { usePageContent } from '../content/siteContent';
 import defaults from '../content/pages/about.json';
 
@@ -155,6 +156,7 @@ export default function AboutPage() {
         </Container>
       </section> : null}
 
+      <OurBrands tone="muted" copy={c.brands} />
       <CTABand {...c.cta} />
     </SiteLayout>
   );

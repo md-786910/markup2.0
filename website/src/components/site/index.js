@@ -339,6 +339,27 @@ export function IntegrationGrid({ id, visible = true, eyebrow, title, lead, item
   );
 }
 
+// Logos of the brands we work with. items: { name, image: {src}, href }; without a
+// logo the name is shown, without an address the logo is no link.
+export function BrandWall({ id, visible = true, eyebrow, title, lead, items, tone = 'light' }) {
+  if (!visible) return null;
+  return (
+    <Section id={id} tone={tone} className="km-brands">
+      <SectionHeader eyebrow={eyebrow} title={title} lead={lead} />
+      <ul className="km-brands-list">
+        {items.map((b, i) => {
+          const logo = b.image.src ? <img src={b.image.src} alt={b.name} loading="lazy" decoding="async" /> : <span>{b.name}</span>;
+          return (
+            <li key={i}>
+              {b.href ? <a href={b.href} target="_blank" rel="noopener noreferrer">{logo}</a> : <div>{logo}</div>}
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+}
+
 // plans: { name, tagline, features, cta: {label, href}, price?, period?, badge?, featured? }
 export function PricingCards({ plans }) {
   return (

@@ -50,6 +50,12 @@ const userSchema = new mongoose.Schema({
     region: { type: String, default: null },
     country: { type: String, default: null },
   },
+  // When they agreed to the Terms and Privacy policy (sign-up checkbox); null
+  // for accounts from before the checkbox
+  termsAcceptedAt: {
+    type: Date,
+    default: null,
+  },
   signupIp: {
     type: String,
     default: null,

@@ -134,6 +134,12 @@
       "alt": "The Kommently project view: a client homepage with numbered pins and an open pin thread with status, priority, assignee, due date, labels and comments"
     }
   },
+  "brands": {
+    "visible": true,
+    "eyebrow": "Our brands",
+    "title": "Trusted by the brands we work with",
+    "lead": "From engineering and energy companies to restaurants, salons and family businesses."
+  },
   "cta": {
     "visible": true,
     "title": "Give each client a home",

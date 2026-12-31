@@ -205,6 +205,9 @@ exports.signup = asyncHandler(async (req, res) => {
   if (!policy.ok) {
     return res.status(400).json({ message: policy.message });
   }
+  if (req.body.acceptTerms !== true) {
+    return res.status(400).json({ message: "Please agree to the Terms of service and Privacy policy to create an account." });
+  }
 
   const emailNorm = email.toLowerCase().trim();
 
@@ -267,6 +270,7 @@ exports.signup = asyncHandler(async (req, res) => {
     passwordHash: password,
     role,
     sessionToken,
+    termsAcceptedAt: now,
     signupIp: clientIp,
     signupLocation: location,
     lastLoginIp: clientIp,
@@ -1062,7 +1066,7 @@ exports.exportOrganization = asyncHandler(async (req, res) => {
   const projectIds = projects.map((p) => p._id);
   const pins = await Pin.find({ project: { $in: projectIds } }).lean();
   const [users, comments, versions, activity, invoices] = await Promise.all([
-    User.find({ organization: org._id }).select("name email role createdAt lastSeen").lean(),
+    User.find({ organization: org._id }).select("name email role createdAt lastSeen termsAcceptedAt").lean(),
     Comment.find({ pin: { $in: pins.map((p) => p._id) } }).lean(),
     Version.find({ project: { $in: projectIds } }).lean(),
     Activity.find({ $or: [{ organization: org._id }, { project: { $in: projectIds } }], 'metadata.actorRole': { $ne: 'superadmin' } }).lean(),

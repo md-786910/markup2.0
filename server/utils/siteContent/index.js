@@ -27,6 +27,7 @@ const OPTIONS = {
 const LIST_SIZES = [
   [/^nav\.products$/, 1, 8], [/^nav\.links$/, 1, 6], [/^footer\.columns$/, 3, 3],
   [/^sections\.items$/, 1, 40], // legal pages
+  [/^brands\.items$/, 1, 60],
   [/^steps\.items$/, 2, 4], [/^why\.items$/, 3, 4], [/^features\.items$/, 1, 12],
   [/^surfaces\.items$/, 3, 3], [/^states\.columns$/, 3, 3], [/^deadlines\.card\.steps$/, 3, 3],
   [/^hero\.events$/, 4, 4], [/^hero\.(workspaces|access)\.items$/, 3, 3],
@@ -39,11 +40,12 @@ function listSize(path) {
 
 // Table cells: true (check mark), false (cross), null ("not stated") or text
 const isCell = (path) => /^(tool\.values|table\.kommently)\.\w+$/.test(path);
-// An empty title hides these small cards; every other title is needed
-const MAY_BE_EMPTY = /(^|\.)(card|slackCard)\.title$/;
+// An empty title hides these small cards; every other title is needed. A brand
+// without a logo is shown by its name.
+const MAY_BE_EMPTY = /(^|\.)(card|slackCard)\.title$|^brands\.items\.\d+\.image\.src$/;
 const REQUIRED = new Set(['title', 'name', 'question', 'answer', 'big', 'src', 'updated',
   // Log in and sign up: labels of fields, buttons and links
-  'subject', 'field', 'step', 'submit', 'busy', 'back', 'upload', 'forgot', 'linkLabel', 'trialButton', 'freeButton', 'paidButton']);
+  'consent', 'subject', 'field', 'step', 'submit', 'busy', 'back', 'upload', 'forgot', 'linkLabel', 'trialButton', 'freeButton', 'paidButton']);
 const SHORT = new Set(['field', 'example', 'step', 'submit', 'busy', 'back', 'upload', 'forgot', 'linkLabel', 'popular', 'trialButton', 'freeButton', 'paidButton']);
 
 // `field` is the path of the field, so the admin form can show `reason` next to it
@@ -87,6 +89,11 @@ function cleanText(value, path, base) {
   }
   if (REQUIRED.has(key) && base && !text && !MAY_BE_EMPTY.test(path)) refuse(path, 'can’t be empty.');
   if (!text) return '';
+  if (key === 'consent') {
+    // The links to the policies are part of what people agree to
+    const missing = (base.match(/\{\w+\}/g) || []).find((word) => !text.includes(word));
+    if (missing) refuse(path, `keep ${missing} in the text: it becomes the link.`);
+  }
   if (key === 'src') return cleanImage(text, path);
   if (key === 'href' || parentKey === 'social' || parentKey === 'sources' && /^\d+$/.test(key)) {
     if (!LINK_RE.test(text)) refuse(path, `"${text.slice(0, 80)}" is not a link. Choose a page from the list, or enter a full address that starts with https://.`);

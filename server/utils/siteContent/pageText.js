@@ -70,6 +70,9 @@ function pageText(page, contents, facts, plans) {
       .map(([id, x]) => `${heading(2, x.name)}<p>${say(x.price > 0 ? `$${x.price} per month. ` : x.price === 0 && id === 'free' ? '$0. ' : '')}${say(c[id].tagline)}</p>`).join(''),
   };
 
+  // The other pages show the list of the home page
+  extra.brands = (c) => list((c.items || contents('home').brands.items).map((b) => b.name));
+
   // Privacy policy, terms and cookie policy: one long text in sections
   const legal = contents(page.key).sections;
   if (legal) extra.contents = () => list(legal.items.map((s) => s.title.replace(/^\d+\.\s/, '')));
@@ -80,8 +83,8 @@ function pageText(page, contents, facts, plans) {
     heading(1, hero.title), p(page.summary), p(hero.lead), p(hero.updated), list(hero.checks), link(hero.primary), link(hero.secondary), p(hero.note),
     // `tool` holds the facts for the table, it is no section of its own
     ...Object.entries(sections).filter(([k, c]) => k !== 'tool' && c.visible !== false).map(([k, c]) => {
-      const isTable = k === 'table' || k === 'plans' || k === 'sections'; // `extra` writes them
-      return block(isTable ? { title: c.title, text: c.text } : c, 2) + (extra[k]?.(c) || '');
+      const isExtra = ['table', 'plans', 'sections', 'brands'].includes(k); // `extra` writes their items
+      return block(isExtra ? { title: c.title, lead: c.lead, text: c.text } : c, 2) + (extra[k]?.(c) || '');
     }),
   ].join('');
 }
