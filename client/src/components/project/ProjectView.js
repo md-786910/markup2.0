@@ -4,8 +4,8 @@ import IframeContainer from "./IframeContainer";
 import { parseDocPageUrl } from "../../utils/docPageUrl";
 import { normalizePageUrl } from "../../utils/pageUrl";
 import PinListSidebar from "./PinListSidebar";
-import SidebarTabs, { isTabLocked } from "./SidebarTabs";
-import LockedFeature from "../common/LockedFeature";
+import SidebarTabs from "./SidebarTabs";
+import { usePlan } from "../../hooks/usePlan";
 import ActivitySidebar from "./ActivitySidebar";
 import VersionSidebar from "./VersionSidebar";
 import InviteMemberModal from "./InviteMemberModal";
@@ -51,7 +51,7 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
   // pin and comment (the server answers 423 FEEDBACK_CLOSED to everyone else)
   const feedbackClosed = Boolean(project.review?.deadlineAt && new Date() > new Date(project.review.deadlineAt));
   const canComment = (project.access === 'comment' || project.access === 'manage') && !orgLocked && (!feedbackClosed || canManageProject);
-  const limits = user?.orgLimits || {};
+  const { has, canShare } = usePlan();
   const { workspaceName } = project;
 
   // Every pin of the project (all pages and devices), from one request. The
@@ -91,9 +91,13 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
   }, [projectPins]);
   const [currentDocPage, setCurrentDocPage] = useState(1);
   const [currentDocIndex, setCurrentDocIndex] = useState(0);
-  const [sidebarTab, setSidebarTab] = useState('pins');
+  const [pickedTab, setSidebarTab] = useState('pins');
+  // A tab or view the plan doesn't include (any more) falls back to the default one
+  const tabFeature = { activity: 'hasActivityLogs', versions: 'hasVersionHistory' }[pickedTab];
+  const sidebarTab = tabFeature && !has(tabFeature) ? 'pins' : pickedTab;
   const [selectedVersion, setSelectedVersion] = useState(null);
-  const [viewLayout, setViewLayout] = useState('canvas'); // 'canvas' | 'board'
+  const [pickedLayout, setViewLayout] = useState('canvas'); // 'canvas' | 'board'
+  const viewLayout = pickedLayout === 'board' && !has('hasTaskWorkflow') ? 'canvas' : pickedLayout;
   // Phones show the page or the comments, switched by a bottom tab bar
   const [mobilePane, setMobilePane] = useState('page');
   const showCommentsOnPhone = () => { if (window.innerWidth < 768) setMobilePane('comments'); };
@@ -602,6 +606,7 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
       {/* 60px Dark Left Rail */}
       <ReviewRail
         active={viewLayout}
+        showBoard={has('hasTaskWorkflow')}
         onNavigate={(target) => {
           if (target === 'projects') navigate('/dashboard');
           else if (target === 'canvas') setViewLayout('canvas');
@@ -638,21 +643,8 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
         ) : (
           <div className="kr-panel h-full overflow-hidden">
             <SidebarTabs active={sidebarTab} onChange={setSidebarTab} />
-            {sidebarTab === 'activity' && (isTabLocked('activity', limits) ? (
-              <LockedFeature
-                title="Activity log"
-                plan="Starter"
-                description="See who added, resolved, and changed feedback in this project, and when."
-              />
-            ) : <ActivitySidebar projectId={project._id} />)}
-            {sidebarTab === 'versions' && isTabLocked('versions', limits) && (
-              <LockedFeature
-                title="Version history"
-                plan="Pro"
-                description="Save a version at the end of each review round and look back at the feedback from any round."
-              />
-            )}
-            {sidebarTab === 'versions' && !isTabLocked('versions', limits) && (
+            {sidebarTab === 'activity' && <ActivitySidebar projectId={project._id} />}
+            {sidebarTab === 'versions' && (
               <VersionSidebar
                 projectId={project._id}
                 selectedVersionId={selectedVersion?._id}
@@ -738,14 +730,14 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
               </div>
             </MembersPresencePopover>
 
-            {canManageProject && (
+            {canManageProject && (canShare || has('hasDeadlines')) && (
               <Button
                 variant="secondary"
-                icon="share"
+                icon={canShare ? 'share' : 'clock'}
                 onClick={() => setShowShare(true)}
-                title="Share with guests"
+                title={canShare ? 'Share with guests' : 'Feedback deadline'}
               >
-                <span className="hidden lg:inline">Share</span>
+                <span className="hidden lg:inline">{canShare ? 'Share' : 'Deadline'}</span>
               </Button>
             )}
 
@@ -789,14 +781,7 @@ export default function ProjectView({ project, proxyToken, onProjectUpdate, init
 
         {/* Content / Stage area */}
         <div className="kr-stage flex-1 min-w-0 relative">
-          {viewLayout === 'board' && !limits.hasTaskWorkflow ? (
-            <LockedFeature
-              className="h-full"
-              title="Board"
-              plan="Starter"
-              description="See this project's feedback as a board and move each pin through your team's steps."
-            />
-          ) : viewLayout === 'board' ? (
+          {viewLayout === 'board' ? (
             <TaskBoard
               projectId={project?._id}
               project={project}

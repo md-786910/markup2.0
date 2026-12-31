@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { usePlan } from '../hooks/usePlan';
 import { useWorkspaces } from '../contexts/WorkspaceContext';
 import { SETTINGS_ALIASES } from '../components/layout/shellNav';
 import GeneralTab from '../components/settings/GeneralTab';
@@ -16,6 +17,7 @@ import ProjectMembersTab from '../components/settings/ProjectMembersTab';
 // Old values keep working: ?tab=workspace → General, ?tab=invoices → Plan and billing.
 export default function SettingsPage() {
   const { isAdmin } = useAuth();
+  const { has } = usePlan();
   const { workspaces } = useWorkspaces();
   const [searchParams] = useSearchParams();
   const requested = searchParams.get('tab') || 'general';
@@ -29,7 +31,9 @@ export default function SettingsPage() {
       // Wait for the workspace list before sending a non-manager back
       return workspaces.length ? <Navigate to="/settings" replace /> : null;
     case 'project-members': return <ProjectMembersTab />;
-    case 'activity': return isAdmin ? <ActivityTab /> : <Navigate to="/settings" replace />;
+    case 'activity':
+      if (!has('hasActivityLogs')) return <Navigate to="/dashboard" replace />;
+      return isAdmin ? <ActivityTab /> : <Navigate to="/settings" replace />;
     case 'data': return <DataPrivacySection />;
     case 'notifications': return <NotificationsTab />;
     case 'security': return <SecurityTab />;

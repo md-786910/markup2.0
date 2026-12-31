@@ -1,6 +1,15 @@
 const Workspace = require('../models/Workspace');
+const Organization = require('../models/Organization');
 
+// Only used when the organization has no usable name
 const DEFAULT_WORKSPACE_NAME = 'General';
+const MAX_WORKSPACE_NAME = 60; // models/Workspace.js
+
+// The first workspace carries the name typed at sign-up (the organization's).
+// Later renames of either one don't change the other.
+function defaultWorkspaceName(orgName) {
+  return String(orgName || '').trim().slice(0, MAX_WORKSPACE_NAME).trim() || DEFAULT_WORKSPACE_NAME;
+}
 
 // The org's default workspace, created on first use (upsert, so concurrent
 // requests can't create two)
@@ -9,10 +18,11 @@ async function ensureDefaultWorkspace(orgId) {
   // every project list request (an upsert is a write each time)
   const existing = await Workspace.findOne({ organization: orgId, isDefault: true });
   if (existing) return existing;
+  const org = await Organization.findById(orgId).select('name').lean();
   try {
     return await Workspace.findOneAndUpdate(
       { organization: orgId, isDefault: true },
-      { $setOnInsert: { name: DEFAULT_WORKSPACE_NAME } },
+      { $setOnInsert: { name: defaultWorkspaceName(org?.name) } },
       { upsert: true, new: true, setDefaultsOnInsert: true },
     );
   } catch (err) {
@@ -83,4 +93,4 @@ async function projectLevelsFor(user, projects) {
   return projects.map((p) => projectLevel(user, p, p.workspace ? byId.get(p.workspace.toString()) : defaultWs));
 }
 
-module.exports = { ensureDefaultWorkspace, projectsInWorkspace, workspaceOfProject, projectLevelFor, projectLevelsFor, visibleProjectsQuery, workspaceMemberUsers, DEFAULT_WORKSPACE_NAME };
+module.exports = { ensureDefaultWorkspace, defaultWorkspaceName, projectsInWorkspace, workspaceOfProject, projectLevelFor, projectLevelsFor, visibleProjectsQuery, workspaceMemberUsers, DEFAULT_WORKSPACE_NAME };

@@ -116,7 +116,9 @@ function HomeView({ support, email, tickets, loading, onNew, onOpen, onChat }) {
           <p className="mt-1 text-body-sm text-gray-600">
             Write to <a href={`mailto:${email}`} className="font-medium text-blue-600 hover:text-blue-700">{email}</a> and we'll get back to you.
           </p>
-          <p className="mt-3 text-caption text-gray-500">In-app requests with reply times start on the Starter plan; Pro adds live chat.</p>
+          {support?.chat && chatAvailable && (
+            <button type="button" onClick={onChat} className="mt-3 rounded-lg border border-gray-200 px-4 py-2.5 text-label text-gray-700 hover:bg-gray-50">Chat with us</button>
+          )}
         </div>
       )}
 

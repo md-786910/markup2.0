@@ -2,10 +2,11 @@
 // page or view inside it. Every item maps to a real route; the active item is
 // derived from the URL, so links, back/forward and reloads all agree.
 
+// `feature` (plan limit key): the item is hidden when the plan doesn't include it
 export const AREAS = [
   { id: 'projects', label: 'Projects', icon: 'grid', to: '/dashboard' },
   { id: 'team', label: 'Team', icon: 'team', to: '/team' },
-  { id: 'integrations', label: 'Integrations', icon: 'link', to: '/integrations', managersOnly: true },
+  { id: 'integrations', label: 'Integrations', icon: 'link', to: '/integrations', managersOnly: true, feature: 'hasIntegrations' },
   { id: 'settings', label: 'Settings', icon: 'gear', to: '/settings' },
 ];
 
@@ -35,7 +36,7 @@ export const SETTINGS_PAGES = [
   { group: 'Organization', id: 'billing', label: 'Plan and billing', icon: 'card', to: '/settings?tab=billing', who: 'admins' },
   { group: 'Organization', id: 'workspaces', label: 'Workspaces', icon: 'layers', to: '/settings?tab=workspaces', who: 'managers' },
   { group: 'Organization', id: 'project-members', label: 'Project members', icon: 'team', to: '/settings?tab=project-members' },
-  { group: 'Organization', id: 'activity', label: 'Activity log', icon: 'activity', to: '/settings?tab=activity', who: 'admins' },
+  { group: 'Organization', id: 'activity', label: 'Activity log', icon: 'activity', to: '/settings?tab=activity', who: 'admins', feature: 'hasActivityLogs' },
   { group: 'Organization', id: 'data', label: 'Data and privacy', icon: 'shield', to: '/settings?tab=data' },
   { group: 'Your account', id: 'profile', label: 'Profile', icon: 'user', to: '/profile' },
   { group: 'Your account', id: 'notifications', label: 'Notifications', icon: 'bell', to: '/settings?tab=notifications' },

@@ -328,7 +328,12 @@ export function Tile({ name, letter, tone = 'blue', size = 28 }) {
 export function useDismiss(ref, open, onClose, triggerRef) {
   useEffect(() => {
     if (!open) return undefined;
-    const onDown = (e) => { if (!ref.current?.contains(e.target) && !e.target.closest?.('[data-float]')) onClose(); };
+    // The trigger counts as inside: it toggles the menu itself, and a menu opened
+    // on mousedown would otherwise be closed by that same event.
+    const onDown = (e) => {
+      if (ref.current?.contains(e.target) || triggerRef?.current?.contains(e.target) || e.target.closest?.('[data-float]')) return;
+      onClose();
+    };
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
       e.stopPropagation();

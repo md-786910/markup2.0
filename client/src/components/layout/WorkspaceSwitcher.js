@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import { usePlan } from '../../hooks/usePlan';
 import { useWorkspaces } from '../../contexts/WorkspaceContext';
 import { toast, toastError } from '../../utils/toast';
 import { Icon, Menu, Tile, tileTone, useDismiss, Button, Input, TILE_TONES } from '../kc';
@@ -43,8 +44,8 @@ export function workspaceTone(target = '', index, workspacesList) {
     }
   }
 
-  // 4. Default to index 0 if it's "General" or first workspace
-  if (name.toLowerCase() === 'general') {
+  // 4. Default to index 0 for the first (default) workspace
+  if (ws?.isDefault || name.toLowerCase() === 'general') {
     return TILE_TONES[0];
   }
 
@@ -68,6 +69,9 @@ export function WorkspaceTile({ name, workspace, index, className = 'w-8 h-8 tex
 export default function WorkspaceSwitcher({ onNavigate }) {
   const { user, canManage } = useAuth();
   const { workspaces, current, select, create } = useWorkspaces();
+  const { canAddWorkspace } = usePlan();
+  // Hidden once the plan's workspace limit is reached
+  const canCreate = canManage && canAddWorkspace(workspaces.length);
   const managesAWorkspace = workspaces.some((w) => w.myLevel === 'manage');
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -121,8 +125,8 @@ export default function WorkspaceSwitcher({ onNavigate }) {
   ];
   if (canManage || managesAWorkspace) {
     items.push({ divider: true });
-    if (canManage && !creating) items.push({ label: 'Create workspace', icon: 'plus', onClick: () => setCreating(true) });
-    if (canManage && creating) {
+    if (canCreate && !creating) items.push({ label: 'Create workspace', icon: 'plus', onClick: () => setCreating(true) });
+    if (canCreate && creating) {
       items.push({
         node: (
           <form onSubmit={handleCreate} style={{ padding: '6px 4px' }}>

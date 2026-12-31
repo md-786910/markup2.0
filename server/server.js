@@ -213,6 +213,11 @@ connectDB()
       console.error("[migrate] retiring workspace review links failed:", err),
     );
 
+    // First workspaces called "General" get their organization's name (once)
+    require("./utils/nameDefaultWorkspaces").nameDefaultWorkspaces().catch((err) =>
+      console.error("[migrate] naming default workspaces failed:", err),
+    );
+
     // Background jobs: email batches (Redis only) and daily billing/trials
     startEmailWorker();
     startBillingScheduler().catch((err) =>

@@ -16,7 +16,7 @@ const Invoice = require("../models/Invoice");
 const asyncHandler = require("../utils/asyncHandler");
 const { sendPasswordResetEmail } = require("../utils/mailer");
 const { ROLE_HIERARCHY } = require("../middleware/roles");
-const { getLimitsForPlanAsync, getNewSignupPlanMode, getSupportForOrg } = require("../config/plans");
+const { getEffectiveLimitsAsync, getNewSignupPlanMode, getSupportForOrg } = require("../config/plans");
 const { supportInbox } = require("../utils/support");
 const { CSRF_COOKIE } = require("../middleware/csrf");
 const { validatePassword } = require("../utils/passwordPolicy");
@@ -83,34 +83,41 @@ const generateToken = (user) => {
 // Subscription and invoice details are for the people who run billing
 const seesBilling = (user) => user.role === "owner" || user.role === "admin";
 
-const userResponse = (user, org, dynamicLimits) => ({
-  id: user._id,
-  name: user.name,
-  email: user.email,
-  role: user.role,
-  avatar: user.avatar || null,
-  organization: user.organization || null,
-  orgLocked: org ? org.isLocked : false,
-  orgLockedReason: org ? org.lockedReason : null,
-  orgDeletionScheduledAt: org ? org.deletionScheduledAt || null : null,
-  orgPlan: org ? org.plan : null,
-  orgName: org ? org.name : null,
-  orgCreatedAt: org ? org.createdAt : null,
-  orgLogo: org ? org.logo || null : null,
-  orgTrialEndsAt: org ? org.trialEndsAt : null,
-  orgTrialDays: org ? org.trialDays : null,
-  orgLimits: dynamicLimits || (org ? org.limits : null),
-  orgSubscription: org && seesBilling(user) ? org.subscription : null,
-  // Attached by callers via attachPendingInvoice(org) before calling userResponse.
-  // null when the org has no pending invoice.
-  orgPendingInvoice: org && org._pendingInvoice && seesBilling(user) ? org._pendingInvoice : null,
-  mutedProjectEmails: (user.mutedProjectEmails || []).map((id) => id.toString()),
-  emailNotificationsEnabled: user.emailNotificationsEnabled !== false,
-  // Support channels of the plan (config/plans.js)
-  orgSupport: org ? getSupportForOrg(org) : null,
-  // Where to email us (SUPPORT_EMAIL; shown in the Help & support panel)
-  supportEmail: supportInbox() || null,
-});
+// The signed-in user as the apps get it. orgLimits are the limits the server
+// enforces (plan, plan settings, the organization's own overrides), so the app
+// shows exactly the features that work.
+const userResponse = async (user, org) => {
+  // First: it also loads the plan settings getSupportForOrg reads
+  const limits = org ? await getEffectiveLimitsAsync(org) : null;
+  return {
+    id: user._id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    avatar: user.avatar || null,
+    organization: user.organization || null,
+    orgLocked: org ? org.isLocked : false,
+    orgLockedReason: org ? org.lockedReason : null,
+    orgDeletionScheduledAt: org ? org.deletionScheduledAt || null : null,
+    orgPlan: org ? org.plan : null,
+    orgName: org ? org.name : null,
+    orgCreatedAt: org ? org.createdAt : null,
+    orgLogo: org ? org.logo || null : null,
+    orgTrialEndsAt: org ? org.trialEndsAt : null,
+    orgTrialDays: org ? org.trialDays : null,
+    orgLimits: limits,
+    orgSubscription: org && seesBilling(user) ? org.subscription : null,
+    // Attached by callers via attachPendingInvoice(org) before calling userResponse.
+    // null when the org has no pending invoice.
+    orgPendingInvoice: org && org._pendingInvoice && seesBilling(user) ? org._pendingInvoice : null,
+    mutedProjectEmails: (user.mutedProjectEmails || []).map((id) => id.toString()),
+    emailNotificationsEnabled: user.emailNotificationsEnabled !== false,
+    // Support channels of the plan (config/plans.js)
+    orgSupport: org ? getSupportForOrg(org) : null,
+    // Where to email us (SUPPORT_EMAIL; shown in the Help & support panel)
+    supportEmail: supportInbox() || null,
+  };
+};
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -172,15 +179,11 @@ const setCookieAndRespond = async (res, user, org, statusCode = 200, extra = {})
   res.clearCookie("markup_token", { path: "/" });
   res.clearCookie(CSRF_COOKIE, { path: "/" });
 
-  let dynamicLimits = null;
-  if (org) {
-    dynamicLimits = await getLimitsForPlanAsync(org.plan);
-    await attachPendingInvoice(org);
-  }
+  await attachPendingInvoice(org);
 
   res
     .status(statusCode)
-    .json({ token, user: userResponse(user, org, dynamicLimits), ...extra });
+    .json({ token, user: await userResponse(user, org), ...extra });
 };
 
 exports.signup = asyncHandler(async (req, res) => {
@@ -273,8 +276,9 @@ exports.signup = asyncHandler(async (req, res) => {
   if (isFirstUser) {
     // Create organization for the first user
     const planFields = await buildSignupPlanFields();
+    const typedName = typeof req.body.orgName === "string" ? req.body.orgName.trim().slice(0, 120) : "";
     org = await Organization.create({
-      name: name + "'s Workspace",
+      name: typedName || name + "'s Workspace",
       owner: user._id,
       ...planFields,
     });
@@ -490,12 +494,8 @@ exports.logout = asyncHandler(async (req, res) => {
 
 exports.getMe = asyncHandler(async (req, res) => {
   const org = req.organization || null;
-  let dynamicLimits = null;
-  if (org) {
-    dynamicLimits = await getLimitsForPlanAsync(org.plan);
-    await attachPendingInvoice(org);
-  }
-  res.json({ user: userResponse(req.user, org, dynamicLimits) });
+  await attachPendingInvoice(org);
+  res.json({ user: await userResponse(req.user, org) });
 });
 
 // Update profile (name, email)
@@ -552,7 +552,7 @@ exports.updateProfile = asyncHandler(async (req, res) => {
   // A password reset link sent to the old address must not work any more
   if (emailChanged) await User.updateOne({ _id: user._id }, { $unset: { resetPasswordToken: 1, resetPasswordExpires: 1 } });
   const org = req.organization || null;
-  res.json({ user: userResponse(user, org) });
+  res.json({ user: await userResponse(user, org) });
 });
 
 // Change password (requires current password)
@@ -610,7 +610,7 @@ exports.uploadAvatar = asyncHandler(async (req, res) => {
   if (previousAvatar && previousAvatar !== user.avatar) deleteStoredFiles([storedUploadPath(previousAvatar)]);
 
   const org = req.organization || null;
-  res.json({ user: userResponse(user, org) });
+  res.json({ user: await userResponse(user, org) });
 });
 
 // Delete account
@@ -839,7 +839,7 @@ exports.updateOrganization = asyncHandler(async (req, res) => {
     });
   }
 
-  res.json({ user: userResponse(req.user, org) });
+  res.json({ user: await userResponse(req.user, org) });
 });
 
 exports.validateEmail = asyncHandler(async (req, res) => {
@@ -1155,7 +1155,7 @@ exports.requestOrganizationDeletion = asyncHandler(async (req, res) => {
   res.json({
     message: "Workspace deletion scheduled",
     deletionScheduledAt: org.deletionScheduledAt,
-    user: userResponse(req.user, org),
+    user: await userResponse(req.user, org),
   });
 });
 
@@ -1186,6 +1186,6 @@ exports.cancelOrganizationDeletion = asyncHandler(async (req, res) => {
   logOrgActivity(org._id, req.user._id, "org.deletion_cancelled", {});
   res.json({
     message: "Workspace deletion cancelled",
-    user: userResponse(req.user, org),
+    user: await userResponse(req.user, org),
   });
 });

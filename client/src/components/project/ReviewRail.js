@@ -11,7 +11,7 @@ function getInitials(name) {
   return name.slice(0, 2).toUpperCase();
 }
 
-export default function ReviewRail({ active = 'canvas', onNavigate, projectId, onSelectPin, user }) {
+export default function ReviewRail({ active = 'canvas', onNavigate, projectId, onSelectPin, user, showBoard = true }) {
   const navigate = useNavigate();
   const avatarColor = getAvatarColor(user?.id || user?._id);
 
@@ -50,7 +50,7 @@ export default function ReviewRail({ active = 'canvas', onNavigate, projectId, o
           <Icon name="expand" size={20} />
         </button>
 
-        <button
+        {showBoard && <button
           type="button"
           onClick={() => onNavigate && onNavigate('board')}
           className={cx('kc-icb lg dark', active === 'board' && 'on')}
@@ -59,7 +59,7 @@ export default function ReviewRail({ active = 'canvas', onNavigate, projectId, o
           aria-current={active === 'board' ? 'page' : undefined}
         >
           <Icon name="board" size={20} />
-        </button>
+        </button>}
       </nav>
 
       <span style={{ flex: 1 }} />

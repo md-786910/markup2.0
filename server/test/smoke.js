@@ -283,6 +283,7 @@ function check(name, cond, extra = '') {
   // plan limit on workspaces
   await Organization.updateOne({ _id: orgB._id }, { $set: { 'limitOverrides.maxWorkspaces': 1 } });
   const overLimit = await call('POST', '/api/workspaces', { user: ownerB, body: { name: 'Second' } });
+  check('the app gets the limits of the organization, with its own overrides', (await call('GET', '/api/auth/me', { user: ownerB })).data?.user?.orgLimits?.maxWorkspaces === 1);
   check('workspace limit is enforced', overLimit.status === 403 && overLimit.data.code === 'WORKSPACE_LIMIT', JSON.stringify(overLimit.data));
   await Organization.updateOne({ _id: orgB._id }, { $unset: { 'limitOverrides.maxWorkspaces': 1 } });
 
@@ -851,6 +852,27 @@ function check(name, cond, extra = '') {
     check('signup with an organization name creates the organization in the same request',
       newOrgRes.status === 201 && newOrgRes.data?.isNewOrg === true && newOrgUser?.role === 'owner' && newOrg?.name === 'Fresh Co' && String(newOrg.owner) === String(newOrgUser._id),
       `${newOrgRes.status} ${newOrgUser?.role} ${newOrg?.name}`);
+    const WorkspaceModel = r('models/Workspace');
+    const { ensureDefaultWorkspace } = r('utils/workspaces');
+    const firstWs = await ensureDefaultWorkspace(newOrg._id);
+    check('the first workspace has the name typed at sign-up', firstWs?.isDefault === true && firstWs.name === 'Fresh Co', firstWs?.name);
+    // Older first workspaces called "General": renamed once, only where it is the only one
+    const { nameDefaultWorkspaces } = r('utils/nameDefaultWorkspaces');
+    const migrations = require('mongoose').connection.collection('migrations');
+    await migrations.deleteOne({ _id: 'name-default-workspaces' });
+    await WorkspaceModel.updateOne({ _id: firstWs._id }, { $set: { name: 'General' } });
+    const twoOrg = await Organization.create({ name: 'Two Spaces', owner: newOrgUser._id, plan: 'trial' });
+    await WorkspaceModel.create([{ organization: twoOrg._id, name: 'General', isDefault: true }, { organization: twoOrg._id, name: 'Client Y' }]);
+    await nameDefaultWorkspaces();
+    const wsName = async (q) => (await WorkspaceModel.findOne(q).lean())?.name;
+    const afterFirst = await wsName({ _id: firstWs._id });
+    const keptGeneral = await wsName({ organization: twoOrg._id, isDefault: true });
+    await WorkspaceModel.updateOne({ _id: firstWs._id }, { $set: { name: 'General' } });
+    await nameDefaultWorkspaces();
+    check('old "General" workspaces get the organization name once, only when it is the only one',
+      afterFirst === 'Fresh Co' && keptGeneral === 'General' && (await wsName({ _id: firstWs._id })) === 'General', `${afterFirst} ${keptGeneral}`);
+    await WorkspaceModel.deleteMany({ organization: twoOrg._id });
+    await Organization.deleteOne({ _id: twoOrg._id });
     const dupRes = await call('POST', '/api/auth/validate-email', { headers: { 'X-Forwarded-For': '10.67.0.61' }, body: { email: 'neworg@e2e.test' } });
     check('a registered email is told to log in instead', dupRes.status === 400 && /Log in instead/.test(dupRes.data?.message || ''), dupRes.data?.message);
 

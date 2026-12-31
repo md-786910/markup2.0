@@ -204,7 +204,7 @@ exports.verifyPayment = asyncHandler(async (req, res) => {
 
   if (invoice.status === 'paid') {
     await attachPendingInvoice(org);
-    return res.json({ message: 'Invoice already paid.', user: userResponse(req.user, org) });
+    return res.json({ message: 'Invoice already paid.', user: await userResponse(req.user, org) });
   }
   if (invoice.status === 'refunded') {
     return res.status(409).json({ message: 'This payment was refunded. Start a new checkout to subscribe again.', code: 'INVOICE_REFUNDED' });
@@ -260,7 +260,7 @@ exports.verifyPayment = asyncHandler(async (req, res) => {
 
   res.json({
     message: 'Payment verified and plan activated successfully!',
-    user: userResponse(req.user, updatedOrg),
+    user: await userResponse(req.user, updatedOrg),
     plan: updatedOrg.plan,
     currentPeriodEnd: settled.periodEnd,
   });
@@ -437,7 +437,7 @@ exports.upgradePlan = asyncHandler(async (req, res) => {
 
   res.json({
     message: `Successfully activated ${mergedPlans[plan]?.name || plan}`,
-    user: userResponse(req.user, org),
+    user: await userResponse(req.user, org),
     plan: org.plan,
   });
 });
@@ -475,7 +475,7 @@ exports.cancelSubscription = asyncHandler(async (req, res) => {
     .catch((err) => console.error('[billing] cancel email failed:', err.message));
 
   await attachPendingInvoice(org);
-  res.json({ message: 'Subscription cancelled', user: userResponse(req.user, org), subscription: org.subscription });
+  res.json({ message: 'Subscription cancelled', user: await userResponse(req.user, org), subscription: org.subscription });
 });
 
 /**
@@ -495,7 +495,7 @@ exports.resumeSubscription = asyncHandler(async (req, res) => {
   await org.save();
   logOrgActivity(org._id, req.user._id, 'org.subscription_resumed', { plan: org.plan });
   await attachPendingInvoice(org);
-  res.json({ message: 'Subscription resumed', user: userResponse(req.user, org), subscription: org.subscription });
+  res.json({ message: 'Subscription resumed', user: await userResponse(req.user, org), subscription: org.subscription });
 });
 
 /**

@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { confirmDialog } from "../utils/confirm";
 import { useAuth } from "../hooks/useAuth";
+import { usePlan } from "../hooks/usePlan";
 import {
   getIntegrationsApi,
   createIntegrationApi,
@@ -97,7 +98,7 @@ function initialForm(existing) {
   };
 }
 
-function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
+function ProviderForm({ provider, existing, onSave, onDelete }) {
   const [form, setForm] = useState(() => initialForm(existing));
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
@@ -172,21 +173,20 @@ function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
         key="disconnect"
         variant="danger-quiet"
         style={{ marginRight: "auto" }}
-        disabled={disabled}
         onClick={() => onDelete(existing._id)}
       >
         Disconnect
       </Button>
     ) : null,
     existing ? (
-      <Button key="test" loading={testing} disabled={disabled} onClick={handleTest}>
+      <Button key="test" loading={testing} onClick={handleTest}>
         Send test message
       </Button>
     ) : null,
-    <Button key="cancel" disabled={disabled || saving} onClick={handleCancel}>
+    <Button key="cancel" disabled={saving} onClick={handleCancel}>
       Cancel
     </Button>,
-    <Button key="save" variant="primary" loading={saving} disabled={disabled} onClick={handleSave}>
+    <Button key="save" variant="primary" loading={saving} onClick={handleSave}>
       {existing ? "Save changes" : `Connect ${provider.name}`}
     </Button>,
   ];
@@ -205,7 +205,6 @@ function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
               value={form.webhookUrl}
               onChange={onInput("webhookUrl")}
               placeholder={provider.placeholder}
-              disabled={disabled}
             />
           </Field>
         ) : (
@@ -216,7 +215,6 @@ function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
                 value={form.domain}
                 onChange={onInput("domain")}
                 placeholder="yourteam.atlassian.net"
-                disabled={disabled}
               />
             </Field>
             <Field id="jiraProjectKey" label="Project key" hint="The short key shown in your Jira issue numbers.">
@@ -225,7 +223,6 @@ function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
                 value={form.projectKey}
                 onChange={onInput("projectKey")}
                 placeholder="PROJ"
-                disabled={disabled}
               />
             </Field>
             <Field id="jiraEmail" label="Email address" hint="The Atlassian account that creates the issues.">
@@ -235,7 +232,6 @@ function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
                 value={form.email}
                 onChange={onInput("email")}
                 placeholder="your@email.com"
-                disabled={disabled}
               />
             </Field>
             <Field
@@ -255,13 +251,11 @@ function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
                   value={form.apiToken}
                   onChange={onInput("apiToken")}
                   placeholder="Your Jira API token"
-                  disabled={disabled}
                   style={{ flex: 1 }}
                 />
                 <Button
                   icon="eye"
                   aria-pressed={showToken}
-                  disabled={disabled}
                   onClick={() => setShowToken((v) => !v)}
                 >
                   {showToken ? "Hide" : "Show"}
@@ -274,7 +268,6 @@ function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
                 value={form.issueType}
                 onChange={onInput("issueType")}
                 options={ISSUE_TYPES}
-                disabled={disabled}
               />
             </Field>
           </>
@@ -293,7 +286,6 @@ function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
               label={evt.label}
               checked={form.notifyOn.includes(evt.key)}
               onChange={(on) => toggleEvent(evt.key, on)}
-              disabled={disabled}
             />
           ))
         ) : (
@@ -302,7 +294,6 @@ function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
             description="The issue links back to the pin in Kommently."
             checked={form.syncPins}
             onChange={set("syncPins")}
-            disabled={disabled}
           />
         )}
         {error ? <Banner tone="danger">{error}</Banner> : null}
@@ -313,11 +304,11 @@ function ProviderForm({ provider, existing, disabled, onSave, onDelete }) {
 }
 
 export default function IntegrationsPage() {
-  const { canManage, user } = useAuth();
-  const navigate = useNavigate();
+  const { canManage } = useAuth();
+  const { has } = usePlan();
   const [params] = useSearchParams();
   const provider = PROVIDERS[params.get("provider")] || PROVIDERS.slack;
-  const included = !!user?.orgLimits?.hasIntegrations;
+  const included = has("hasIntegrations");
   const [integrations, setIntegrations] = useState([]);
   const [loading, setLoading] = useState(included);
 
@@ -393,6 +384,9 @@ export default function IntegrationsPage() {
     </span>
   );
 
+  // Not in the plan: the area is hidden, old links go to the dashboard
+  if (!included) return <Navigate to="/dashboard" replace />;
+
   if (!canManage) {
     return (
       <>
@@ -407,33 +401,16 @@ export default function IntegrationsPage() {
   }
 
   let badge = null;
-  if (included && !loading) {
+  if (!loading) {
     if (!existing) badge = <Badge tone="neutral">Not connected</Badge>;
     else if (existing.enabled === false) badge = <Badge tone="neutral">Paused</Badge>;
     else badge = <Badge tone="approved">Connected</Badge>;
-  } else if (!included) {
-    badge = <Badge tone="neutral">Not connected</Badge>;
   }
 
   return (
     <>
       <PageHeader title={title} subtitle={provider.subtitle} actions={badge} />
       <div className="kc-stack kc-page-narrow">
-        {!included ? (
-          <Banner
-            tone="info"
-            title="Integrations are part of the Starter and Pro plans"
-            action={
-              <Button size="sm" variant="primary" onClick={() => navigate("/settings?tab=billing")}>
-                Choose a plan
-              </Button>
-            }
-          >
-            Your current plan does not include them. Upgrade to send new pins and comments to your
-            team's channels and create Jira issues.
-          </Banner>
-        ) : null}
-
         {loading ? (
           <p className="text-ui" style={{ color: "var(--slate-500)", margin: 0 }}>
             Loading integrations…
@@ -443,7 +420,6 @@ export default function IntegrationsPage() {
             key={`${provider.type}-${existing?._id || "new"}`}
             provider={provider}
             existing={existing}
-            disabled={!included}
             onSave={handleSave}
             onDelete={handleDelete}
           />

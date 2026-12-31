@@ -1,5 +1,4 @@
-import { useAuth } from '../../hooks/useAuth';
-import { Icon } from '../kc';
+import { usePlan } from '../../hooks/usePlan';
 
 const TABS = [
   { id: 'pins', label: 'Feedback' },
@@ -7,15 +6,13 @@ const TABS = [
   { id: 'versions', label: 'Versions', limit: 'hasVersionHistory' },
 ];
 
-// Feedback / Activity / Versions switcher. Tabs not on the current plan stay
-// visible with a lock and open an upgrade panel instead (LockedFeature).
+// Feedback / Activity / Versions switcher. Tabs the plan doesn't include
+// are hidden.
 export default function SidebarTabs({ active, onChange, count }) {
-  const { user } = useAuth();
-  const limits = user?.orgLimits || {};
+  const { has } = usePlan();
   return (
     <div className="kc-tabs shrink-0" role="tablist">
-      {TABS.map((tab) => {
-        const locked = tab.limit && !limits[tab.limit];
+      {TABS.filter((tab) => !tab.limit || has(tab.limit)).map((tab) => {
         const selected = active === tab.id;
         return (
           <button
@@ -30,17 +27,9 @@ export default function SidebarTabs({ active, onChange, count }) {
             {tab.id === 'pins' && typeof count === 'number' && (
               <span className="ct">{count}</span>
             )}
-            {locked && (
-              <Icon name="lock" size={12} className="text-slate-500" />
-            )}
           </button>
         );
       })}
     </div>
   );
-}
-
-export function isTabLocked(tabId, limits = {}) {
-  const tab = TABS.find((t) => t.id === tabId);
-  return !!(tab?.limit && !limits[tab.limit]);
 }

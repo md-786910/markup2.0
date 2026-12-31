@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useWorkspaces } from '../../contexts/WorkspaceContext';
 import { useAuth } from '../../hooks/useAuth';
+import { usePlan } from '../../hooks/usePlan';
 import { workspaceTone } from '../layout/WorkspaceSwitcher';
 import { confirmDialog } from '../../utils/confirm';
 import { toast, toastError } from '../../utils/toast';
@@ -75,6 +76,9 @@ function NameDialog({ title, initial = '', initialColor = '', submitLabel, onSub
 export default function WorkspacesTab() {
   const { workspaces: allWorkspaces, current, create, rename, remove, refresh } = useWorkspaces();
   const { isAdmin } = useAuth();
+  const { canAddWorkspace } = usePlan();
+  // Hidden once the plan's workspace limit is reached
+  const canCreate = isAdmin && canAddWorkspace(allWorkspaces.length);
   const workspaces = isAdmin ? allWorkspaces : allWorkspaces.filter((w) => w.myLevel === 'manage');
   const [membersFor, setMembersFor] = useState(null);
   const [renameFor, setRenameFor] = useState(null);
@@ -171,7 +175,7 @@ export default function WorkspacesTab() {
       <Section
         title="Workspaces"
         description="Members get every project in a workspace."
-        action={isAdmin ? <Button variant="primary" icon="plus" onClick={() => setCreateOpen(true)} style={{ flexShrink: 0 }}>New workspace</Button> : null}
+        action={canCreate ? <Button variant="primary" icon="plus" onClick={() => setCreateOpen(true)} style={{ flexShrink: 0 }}>New workspace</Button> : null}
       >
         {workspaces.length > 4 && (
           <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search workspaces" aria-label="Search workspaces" style={{ maxWidth: 260 }} />

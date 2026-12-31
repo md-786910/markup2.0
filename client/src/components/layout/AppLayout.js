@@ -6,10 +6,11 @@ import NotificationBell from '../common/NotificationBell';
 import TrialBadge from '../common/TrialBadge';
 import WorkspaceSwitcher, { workspaceTone } from './WorkspaceSwitcher';
 import { useAuth } from '../../hooks/useAuth';
+import { usePlan } from '../../hooks/usePlan';
 import { useWorkspaces } from '../../contexts/WorkspaceContext';
 import { ShellProvider, useShell } from '../../contexts/ShellContext';
 import { openSupport } from '../../utils/supportPanel';
-import { openChat, chatAvailable, preloadChat } from '../../utils/supportChat';
+import { openChat, preloadChat } from '../../utils/supportChat';
 import { uploadUrl } from '../../utils/uploadUrl';
 import { getProjectsApi } from '../../services/projectService';
 import { Avatar, Icon, IconButton, Logo, Menu, SearchPalette, Tile, cx, useDismiss } from '../kc';
@@ -31,12 +32,14 @@ export default function AppLayout() {
 
 function useVisibleAreas() {
   const { canManage } = useAuth();
-  return AREAS.filter((a) => !a.managersOnly || canManage);
+  const { has } = usePlan();
+  return AREAS.filter((a) => (!a.managersOnly || canManage) && (!a.feature || has(a.feature)));
 }
 
-// Panel groups for an area: [{ label?, items: [{ id, label, icon, to, count?, dot?, lock? }] }]
+// Panel groups for an area: [{ label?, items: [{ id, label, icon, to, count?, dot? }] }]
 function usePanel(area) {
   const { user, isAdmin } = useAuth();
+  const { has } = usePlan();
   const { workspaces } = useWorkspaces();
   const { counts } = useShell();
   const managesAWorkspace = workspaces.some((w) => w.myLevel === 'manage');
@@ -62,13 +65,12 @@ function usePanel(area) {
     };
   }
   if (area === 'integrations') {
-    const locked = !user?.orgLimits?.hasIntegrations;
     return {
       title: 'Integrations',
-      groups: [{ items: INTEGRATION_PROVIDERS.map((p) => ({ id: p.id, label: p.label, icon: p.icon || p.id, to: `/integrations?provider=${p.id}`, lock: locked })) }],
+      groups: [{ items: INTEGRATION_PROVIDERS.map((p) => ({ id: p.id, label: p.label, icon: p.icon || p.id, to: `/integrations?provider=${p.id}` })) }],
     };
   }
-  const visible = SETTINGS_PAGES.filter((p) => (p.who === 'admins' ? isAdmin : p.who === 'managers' ? isAdmin || managesAWorkspace : true));
+  const visible = SETTINGS_PAGES.filter((p) => (!p.feature || has(p.feature)) && (p.who === 'admins' ? isAdmin : p.who === 'managers' ? isAdmin || managesAWorkspace : true));
   const groups = [];
   visible.forEach((p) => {
     let g = groups.find((x) => x.label === p.group);
@@ -84,6 +86,8 @@ function Shell() {
   const navigate = useNavigate();
   const { user, isAdmin, canManage, orgLocked, logout } = useAuth();
   const { current: workspace, workspaces, select: selectWorkspace } = useWorkspaces();
+  const { has, canChat } = usePlan();
+  const showIntegrations = canManage && has('hasIntegrations');
   const areas = useVisibleAreas();
   const area = areaOf(location.pathname);
   const active = activeItemOf(location.pathname, params);
@@ -92,7 +96,7 @@ function Shell() {
   const [panelOpen, setPanelOpen] = useState(false);
   const [acctOpen, setAcctOpen] = useState(null); // 'rail' | 'bottom' | null
   // Load the chat while the account menu is open, so "Chat with support" opens at once
-  useEffect(() => { if (acctOpen) preloadChat(); }, [acctOpen]);
+  useEffect(() => { if (acctOpen && canChat) preloadChat(); }, [acctOpen, canChat]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchProjects, setSearchProjects] = useState([]);
   const mainRef = useRef(null);
@@ -142,7 +146,7 @@ function Shell() {
       { group: 'Go to', label: 'Approved', icon: 'okc', onClick: () => navigate('/dashboard?view=approved') },
       { group: 'Go to', label: 'Archive', icon: 'archive', onClick: () => navigate('/dashboard?tab=archived') },
       { group: 'Go to', label: 'Team', icon: 'team', kbd: 'G T', onClick: () => navigate('/team') },
-      ...(canManage ? [{ group: 'Go to', label: 'Integrations', icon: 'link', kbd: 'G I', onClick: () => navigate('/integrations') }] : []),
+      ...(showIntegrations ? [{ group: 'Go to', label: 'Integrations', icon: 'link', kbd: 'G I', onClick: () => navigate('/integrations') }] : []),
       { group: 'Go to', label: 'Settings', icon: 'gear', kbd: 'G S', onClick: () => navigate('/settings') },
       ...(isAdmin ? [{ group: 'Go to', label: 'Plan and billing', icon: 'card', onClick: () => navigate('/settings?tab=billing') }] : []),
       { group: 'Go to', label: 'Profile', icon: 'user', onClick: () => navigate('/profile') },
@@ -192,7 +196,7 @@ function Shell() {
         onClick: () => window.open(`/project/${p._id}`, '_blank', 'noopener,noreferrer'),
       })),
     ];
-  }, [navigate, canManage, isAdmin, workspaces, workspace?._id, selectWorkspace, searchProjects]);
+  }, [navigate, canManage, showIntegrations, isAdmin, workspaces, workspace?._id, selectWorkspace, searchProjects]);
 
   // Breadcrumb: Organization / area (or workspace tile and name) / page
   const areaDef = AREAS.find((a) => a.id === area);
@@ -204,7 +208,9 @@ function Shell() {
     if (/^\/project\/[^/]+\/members/.test(location.pathname)) return 'Project members';
     return areaDef?.label;
   })();
-  const crumbs = [user?.orgName || 'Organization'];
+  // The first workspace starts with the organization's name: show it once
+  const sameName = area === 'projects' && workspace && workspace.name === user?.orgName;
+  const crumbs = sameName ? [] : [user?.orgName || 'Organization'];
   if (area === 'projects' && workspace) crumbs.push({ ws: workspace });
   else if (pageLabel !== areaDef?.label) crumbs.push(areaDef?.label);
   crumbs.push(pageLabel);
@@ -231,14 +237,14 @@ function Shell() {
     { divider: true },
     { label: 'Profile', icon: 'user', onClick: () => navigate('/profile') },
     ...(isAdmin ? [{ label: 'Plan and billing', icon: 'card', onClick: () => navigate('/settings?tab=billing') }] : []),
-    {
+    ...(canChat ? [{
       label: 'Chat with support',
       icon: 'chat',
       onClick: async () => {
         const ok = await openChat();
         if (!ok) openSupport();
       },
-    },
+    }] : []),
     { label: 'Help center', icon: 'help', onClick: () => openSupport() },
     { divider: true },
     { label: 'Log out', icon: 'out', tone: 'danger', onClick: () => logout() },
@@ -295,8 +301,7 @@ function Shell() {
                       <Icon name={it.icon} size={16} style={it.id === 'approved' && !on ? { color: 'var(--success-700)' } : undefined} />
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{it.label}</span>
                       {it.dot ? <span className="dot" title="You have an unpaid invoice" /> : null}
-                      {it.lock ? <span className="lock" title="Not in your plan"><Icon name="lock" size={14} /></span> : null}
-                      {!it.dot && !it.lock && it.count != null ? <span className="ct">{it.count}</span> : null}
+                      {!it.dot && it.count != null ? <span className="ct">{it.count}</span> : null}
                     </button>
                   );
                 })}

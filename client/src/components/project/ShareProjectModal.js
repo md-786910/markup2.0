@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { enableShareApi, updateShareApi, disableShareApi, updateReviewSettingsApi } from '../../services/projectService';
+import { usePlan } from '../../hooks/usePlan';
 import { confirmDialog } from '../../utils/confirm';
 import { toast } from '../../utils/toast';
 import Modal from '../common/Modal';
@@ -31,7 +32,10 @@ export default function ShareProjectModal({ isOpen, onClose, project, onProjectU
   const [expiresAt, setExpiresAt] = useState('');
   const [shareUrl, setShareUrl] = useState('');
 
-  const isSharing = project?.shareSettings?.enabled;
+  // A plan can include deadlines without review links: then only the deadline shows
+  const { has, canShare } = usePlan();
+  const canSetDeadline = has('hasDeadlines');
+  const isSharing = canShare && project?.shareSettings?.enabled;
   const hasPassword = !!project?.shareSettings?.hasPassword;
   const savedDeadlineAt = project?.review?.deadlineAt ? toLocalInputValue(project.review.deadlineAt) : '';
   const savedDeadlineMessage = project?.review?.deadlineMessage || '';
@@ -107,10 +111,10 @@ export default function ShareProjectModal({ isOpen, onClose, project, onProjectU
       if (newPassword) shareUpdate.password = newPassword;
       else if (removePassword) shareUpdate.password = null;
       if (expiresAt !== savedExpiresAt) shareUpdate.expiresAt = expiresAt ? new Date(expiresAt).toISOString() : null;
-      const shareRes = await updateShareApi(project._id, shareUpdate);
+      const shareRes = isSharing ? await updateShareApi(project._id, shareUpdate) : null;
       // Deadlines are a plan feature: only save them when they changed, so the
       // other share settings save on plans without it
-      const deadlineChanged = deadlineAt !== savedDeadlineAt || (deadlineAt && deadlineMessage !== savedDeadlineMessage);
+      const deadlineChanged = canSetDeadline && (deadlineAt !== savedDeadlineAt || (deadlineAt && deadlineMessage !== savedDeadlineMessage));
       const reviewRes = deadlineChanged
         ? await updateReviewSettingsApi(project._id, {
           deadlineAt: deadlineAt ? new Date(deadlineAt).toISOString() : null,
@@ -119,10 +123,10 @@ export default function ShareProjectModal({ isOpen, onClose, project, onProjectU
         : null;
       onProjectUpdate({
         ...project,
-        shareSettings: shareRes.data.shareSettings,
+        shareSettings: shareRes ? shareRes.data.shareSettings : project.shareSettings,
         review: reviewRes ? reviewRes.data.review : project.review,
       });
-      toast.success('Review link settings saved.');
+      toast.success(isSharing ? 'Review link settings saved.' : 'Feedback deadline saved.');
       onClose();
     } catch (err) {
       setError(err.response?.data?.message || 'Could not save the settings.');
@@ -147,6 +151,11 @@ export default function ShareProjectModal({ isOpen, onClose, project, onProjectU
       <Button variant="ghost" onClick={onClose} disabled={loading}>Cancel</Button>
       <Button variant="primary" onClick={handleUpdate} loading={loading}>Save settings</Button>
     </>
+  ) : !canShare ? (
+    <>
+      <Button variant="ghost" onClick={onClose} disabled={loading}>Cancel</Button>
+      <Button variant="primary" onClick={handleUpdate} loading={loading}>Save deadline</Button>
+    </>
   ) : (
     <>
       <Button variant="ghost" onClick={onClose} disabled={loading}>Cancel</Button>
@@ -155,9 +164,9 @@ export default function ShareProjectModal({ isOpen, onClose, project, onProjectU
   );
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Share with clients" size="xl" footer={footer}>
+    <Modal isOpen={isOpen} onClose={onClose} title={canShare ? 'Share with clients' : 'Feedback deadline'} size="xl" footer={footer}>
       <div className="max-h-[65vh] overflow-y-auto -mx-5 px-5 space-y-6">
-        {!isSharing && (
+        {canShare && !isSharing && (
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
             <p className="text-ui font-medium text-gray-900">This project isn't shared yet</p>
             <p className="text-ui text-gray-600 mt-1">
@@ -189,7 +198,6 @@ export default function ShareProjectModal({ isOpen, onClose, project, onProjectU
         )}
 
         {isSharing && (
-          <>
             <section className="space-y-4 border-t border-gray-100 pt-5">
               <SectionTitle>Access</SectionTitle>
               <Field
@@ -222,9 +230,11 @@ export default function ShareProjectModal({ isOpen, onClose, project, onProjectU
                 <DatePicker withTime value={expiresAt} onChange={setExpiresAt} placeholder="No end date" ariaLabel="Review link end date" />
               </Field>
             </section>
+        )}
 
-            <section className="space-y-4 border-t border-gray-100 pt-5">
-              <SectionTitle>Feedback deadline</SectionTitle>
+        {canSetDeadline && (isSharing || !canShare) && (
+            <section className={`space-y-4 ${isSharing ? 'border-t border-gray-100 pt-5' : ''}`}>
+              {isSharing && <SectionTitle>Feedback deadline</SectionTitle>}
               <Field label="Close feedback after (optional)" hint="After this time, new pins and comments are refused, except from people who manage the project.">
                 <DatePicker withTime value={deadlineAt} onChange={setDeadlineAt} placeholder="No deadline" ariaLabel="Feedback deadline" />
               </Field>
@@ -239,8 +249,6 @@ export default function ShareProjectModal({ isOpen, onClose, project, onProjectU
                 </Field>
               )}
             </section>
-
-          </>
         )}
 
         {error && <p role="alert" className="text-ui text-red-600">{error}</p>}
